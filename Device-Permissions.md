@@ -2,7 +2,8 @@
 
 Apps that requires access to camera or microphone must be granted access to those devices explicitly by the user before they can access them, otherwise the system will abort the App process. Apps using the Bandyer SDK are no exception, but the SDK is going to take care of it for you automatically the first time it needs to access the camera device or the microphone device. 
 Since iOS 10, app developers are required to add a textual usage description that will be added to the system alerts prompted to the user. 
-You must add `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys with the corresponding strings that will be prompted to the user in your App **Info.plist**
+You must add `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys with the corresponding strings that will be prompted to the user in your App **Info.plist**.
+
 **This is the only step the SDK requires you to do**.
 
 # Notification permissions
