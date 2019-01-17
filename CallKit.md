@@ -27,24 +27,27 @@ Let's pretend, we are configuring the Bandyer SDK in the `UIApplicationDelegate`
     BDKConfig *config = [BDKConfig new];
     config.environment = env;
     
-	//The following statement is going to change the name of the app that is going to be shown by the system call UI.
-	//If you don't set this value during the configuration, the SDK will look for to the value of the //CFBundleDisplayName key (or the CFBundleName, if the former is not available) found in your App Info.plist 
+    //The following statement is going to change the name of the app that is going to be shown by the system call UI.
+    //If you don't set this value during the configuration, the SDK will look for to the value of the 
+    //CFBundleDisplayName key (or the CFBundleName, if the former is not available) found in your App Info.plist 
     config.nativeUILocalizedName = @"My wonderful app";
 
-	//The following statement is going to change the ringtone used by the system call UI when an incoming call
-	//is received. You should provide the name of the sound resource in the app bundle that is going to be used as //ringtone. If you don't set this value, the SDK will use the default system ringtone.
+    //The following statement is going to change the ringtone used by the system call UI when an incoming call
+    //is received. You should provide the name of the sound resource in the app bundle that is going to be used as 
+    //ringtone. If you don't set this value, the SDK will use the default system ringtone.
     config.nativeUIRingToneSound = @"MyRingtoneSound";
 
-	//The following statements are going to change the app icon shown in the system call UI. When the user answers
-	//a call from the lock screen or when the app is not in foreground and a call is in progress, the system 
-	//presents the system call UI to the end user. One of the buttons gives the user the ability to get back into your
-	//app. The following statements allows you to change that icon.
-	//Beware, the configuration object property expects the image as an NSData object. You must provide a side //length 40 points square png image.
-	//It is highly recommended to set this property, otherwise a "question mark" icon placeholder is used instead.
+    //The following statements are going to change the app icon shown in the system call UI. When the user answers
+    //a call from the lock screen or when the app is not in foreground and a call is in progress, the system 
+    //presents the system call UI to the end user. One of the buttons gives the user the ability to get back into your
+    //app. The following statements allows you to change that icon.
+    //Beware, the configuration object property expects the image as an NSData object. You must provide a side 
+    //length 40 points square png image.
+    //It is highly recommended to set this property, otherwise a "question mark" icon placeholder is used instead.
     UIImage *callKitIconImage = [UIImage imageNamed:@"callkit_icon"];
     config.nativeUITemplateIconImageData = UIImagePNGRepresentation(callKitIconImage);
 
-	//Then we initialize the SDK as shown in the "Getting Started" guide.
+    //Then we initialize the SDK as shown in the "Getting Started" guide.
     [BandyerSDK.instance initializeWithApplicationId:APP_ID config:config];
 
     return YES;
@@ -70,14 +73,15 @@ Here we are going to show you how to configure the sdk and how a possible implem
     BDKConfig *config = [BDKConfig new];
     config.environment = env;
     
-	//Previous configuration code [...]
+    //Previous configuration code [...]
 	
-	//This statement is needed to inform CallKit which kind of CXHandle types it should expect
-	config.supportedHandleTypes = [NSSet setWithArray:@[@(CXHandleTypeEmailAddress), @(CXHandleTypeGeneric)]]
+    //This statement is needed to inform CallKit which kind of CXHandle types it should expect
+    config.supportedHandleTypes = [NSSet setWithArray:@[@(CXHandleTypeEmailAddress), @(CXHandleTypeGeneric)]]
+
+    //Here we are pretending an HandleProvider class exists and conforms to BCXHandleProvider protocol. The instance provided to the SDK will be used when the system call UI must be shown to the end-user. 
+    config.handleProvider = [[HandleProvider alloc] init];
 	
-	config.handleProvider
-	
-	//Then we initialize the SDK as shown in the "Getting Started" guide.
+    //Then we initialize the SDK as shown in the "Getting Started" guide.
     [BandyerSDK.instance initializeWithApplicationId:APP_ID config:config];
 
     return YES;
