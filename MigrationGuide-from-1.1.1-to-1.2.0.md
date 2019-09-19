@@ -1,0 +1,547 @@
+# 1.2.0 Migration Guide
+
+Table of contents:
+
+- [VoIP push notifications](#voip-push-notifications)
+- [Call window](#call-window)
+- [Chat](#chat)
+
+This guide discusses migration from BandyerSDK version 1.1.x to version 1.2.0
+
+**RELEASE NOTES**
+
+## VoIP Push Notifications
+
+In order to accomodate requirements changes in the iOS 13.0 SDK the BandyerSDK version 1.2.0 changes the way VoIP push notifications are handled.
+Since version 1.0.0 the burden of handling voip push notifications was one of the application developer responsibility. From version 1.2.0 the BandyerSDK will take that responsiblity handling VoIP push notifications for you. The following steps will guide you through the changes you need to make to your code.
+
+### PKPushRegistry
+
+Starting from version 1.2.0 you don't need to instantiate and configure an instance of [PKPushRegistry](#https://developer.apple.com/documentation/pushkit/pkpushregistry) anymore. The SDK will create an instance of the registry on behalf of your app at the most appropriate time and it will respond to delegate messages received from it. 
+It is likely that you create one registry instance in your AppDelegate or in some other classes retaining the app state. You should remove any code related to [PKPushRegistry](#https://developer.apple.com/documentation/pushkit/pkpushregistry) except for the code handling Push Token registration with your servers (More on that, in the following chapter). 
+
+#### Example
+
+Let's pretend you have some code in your AppDelegate that creates an instance of a PKPushRegistry in your AppDelegate like so:
+
+```objective-c
+#import <PushKit/PushKit.h>
+#import <BandyerSDK/BandyerSDK.h>
+
+#import "AppDelegate.h"
+
+@interface AppDelegate () <PKPushRegistryDelegate>
+
+@property (nonatomic, strong, nullable) PKPushRegistry *registry;
+
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    BDKConfig *config = [BDKConfig new];
+    config.environment = BDKEnvironment.sandbox;
+    [BandyerSDK.instance initializeWithApplicationId:@"YOUR_APP_ID" config:config];
+	
+    //Other configuration code[...]    
+
+    self.registry = [[PKPushRegistry alloc] initWithQueue:dispatch_get_main_queue()];
+    self.registry.delegate = self;
+    self.registry.desiredPushTypes = [NSSet setWithObject:PKPushTypeVoIP];
+
+    return YES;
+}
+
+[...]
+
+@end
+```
+
+```swift
+import UIKit
+import PushKit
+import BandyerSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    var registry: PKPushRegistry?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = BDKConfig()
+        config.environment = .sandbox
+        BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
+
+        //Other configuration code [...]
+
+        registry = PKPushRegistry(queue: .main)
+        registry?.delegate = self
+        registry?.desiredPushTypes = [.voIP]
+        
+        return true
+    }
+    
+    [...]
+}
+
+```
+
+After updating to version 1.2.0 you should get rid of any code related to PKPushRegistry
+
+```objective-c
+#import <PushKit/PushKit.h>
+#import <BandyerSDK/BandyerSDK.h>
+
+#import "AppDelegate.h"
+
+@interface AppDelegate () <PKPushRegistryDelegate>
+
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    BDKConfig *config = [BDKConfig new];
+    config.environment = BDKEnvironment.sandbox;
+    [BandyerSDK.instance initializeWithApplicationId:@"YOUR_APP_ID" config:config];
+	
+    //Other configuration code[...]    
+
+    return YES;
+}
+
+[...]
+
+@end
+```
+
+```swift
+import UIKit
+import PushKit
+import BandyerSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = BDKConfig()
+        config.environment = .sandbox
+        BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
+
+        //Other configuration code [...]
+        
+        return true
+    }
+    
+    [...]
+}
+
+```
+
+
+### PKPushRegistryDelegate
+
+We take for granted you have one class in your code conforming to the [PKPushRegistryDelegate](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol. You can safely remove [pushRegistry(_:didReceiveIncomingPushWith:for:completion:)](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/2875784-pushregistry) and [pushRegistry(_:didReceiveIncomingPushWith:for:)](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614492-pushregistry) methods since push notifications will be handled by the BandyerSDK. You must **NOT** remove neither [pushRegistry(_:didUpdate:for:)](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry) method nor the class conforming to [PKPushRegistryDelegate](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol, because the BandyerSDK is not going to handle the device push token registration with your back-end system for you. You are still responsible for registering the device push token received in [pushRegistry(_:didUpdate:for:)](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry) method with your back-end system. 
+You might be wondering, "How am i supposed to get the device push token, if you made me remove the PKPushRegistry instance from my code?", well, in the nexts chapter you'll find what must be done in order to get those device push tokens.
+
+#### Example:
+
+Let's pretend you have some code in your AppDelegate that looks like the following:
+
+```objective-c
+#import <PushKit/PushKit.h>
+#import <BandyerSDK/BandyerSDK.h>
+
+#import "AppDelegate.h"
+
+@interface AppDelegate () <PKPushRegistryDelegate, BCXCallClientObserver>
+
+@property (nonatomic, strong, nullable) PKPushPayload *pendingPayload;
+
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+	//Application setup code [...]
+    return YES;
+}
+
+- (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
+{
+    //Update push token credential in your back-end system
+    NSLog(@"Updated push credentials %@", pushCredentials.token);
+}
+
+- (void)pushRegistry:(PKPushRegistry *)registry didReceiveIncomingPushWithPayload:(PKPushPayload *)payload forType:(PKPushType)type
+{
+    if (BandyerSDK.instance.callClient.state == BCXCallClientStateRunning)
+    {
+        [self handlePushPayload:payload];
+    } else
+    {
+        self.pendingPayload = payload;
+        [BandyerSDK.instance.callClient resume];
+    }
+}
+
+- (void)handlePushPayload:(PKPushPayload *)payload
+{
+    NSDictionary *dictionaryPayload = payload.dictionaryPayload;
+    NSDictionary *incomingCallPayload = [dictionaryPayload valueForKeyPath:@"KEYPATH_TO_DATA_DICTIONARY"];
+    [BandyerSDK.instance.callClient handleNotification:incomingCallPayload];
+}
+
+[...]
+
+@end
+
+```
+
+```swift
+import UIKit
+import PushKit
+import BandyerSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+    var pendingPayload: PKPushPayload?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        //Application setup code [...]        
+        return true
+    }
+    
+    func handlePushPayload(_ payload:PKPushPayload?){   
+        guard let p = payload else {
+            return
+        }
+     
+        let dictionaryPayload = p.dictionaryPayload as NSDictionary
+        let incomingCallPayload = dictionaryPayload.value(forKeyPath: "KEYPATH_TO_DATA_DICTIONARY") as! [AnyHashable : Any]
+        BandyerSDK.instance().callClient.handleNotification(incomingCallPayload)
+    }
+}
+
+extension AppDelegate : PKPushRegistryDelegate{
+    func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+        let token = pushCredentials.token.map { String(format: "%02.2hhx", $0) }.joined()
+        debugPrint("Push credentials updated \(token), you should send them to your backend system")
+    }
+
+    func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType) {
+        switch BandyerSDK.instance().callClient.state {
+        case .running:
+            //If the client is running we hand it the push payload
+            handlePushPayload(payload)
+        case .paused:
+            pendingPayload = payload
+            BandyerSDK.instance().callClient.resume()      
+        default:
+            pendingPayload = payload
+        }
+    }
+}
+
+[...]
+
+```
+
+After updating to version 1.2.0, your code should look like the following:
+
+```objective-c
+
+#import <PushKit/PushKit.h>
+#import <BandyerSDK/BandyerSDK.h>
+
+#import "AppDelegate.h"
+
+@interface AppDelegate () <PKPushRegistryDelegate, BCXCallClientObserver>
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+	//Application setup code [...]
+    return YES;
+}
+
+[...]
+
+// This is the only method that must be left untouched of your PKPushRegistryDelegate
+- (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
+{
+ 	//Send the device push token to your back-end system.
+    NSLog(@"Updated push credentials %@", pushCredentials.token);
+}
+
+
+```
+
+```swift
+
+import UIKit
+import PushKit
+import BandyerSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        //Application setup code [...]        
+        return true
+    }  
+}
+
+[...]
+
+extension AppDelegate : PKPushRegistryDelegate{
+// This is the only method that must be left untouched of your PKPushRegistryDelegate
+    func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+    	// Send the device push token to your back-end system.
+        let token = pushCredentials.token.map { String(format: "%02.2hhx", $0) }.joined()
+        debugPrint("Push credentials updated \(token), you should send them to your backend system")
+    }
+}
+
+```
+
+### BDKConfig
+
+The BDKConfig class has been updated adding two properties "pushRegistryDelegate" and "notificationPayloadKeyPath". If you are opting-in to support CallKit in your app you must populate those properties before initializing the BandyerSDK, otherwise you'll get a runtime exception. 
+You must provide an object conforming to [PKPushRegistryDelegate](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol, in the "pushRegistryDelegate" property of the configuration object. Whenever the PKPushRegistry notifies the BandyerSDK that a device push token has been updated, the BandyerSDK will notify the object provided accordingly.
+The "notificationPayloadKeyPath" property must contain the key path at which the bandyer payload can be found when a VoIP push notification is received.
+
+#### Example
+
+Same as before let's pretend you configure the BandyerSDK in your AppDelegate like so:
+
+```objective-c
+#import <PushKit/PushKit.h>
+#import <BandyerSDK/BandyerSDK.h>
+
+#import "AppDelegate.h"
+
+@interface AppDelegate () <PKPushRegistryDelegate>
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+	BDKEnvironment *env = BDKEnvironment.sandbox;
+    BDKConfig *config = [BDKConfig new];    
+    config.environment = env;
+    config.callKitEnabled = YES;
+    config.nativeUILocalizedName = @"My wonderful app";
+    config.nativeUITemplateIconImageData = UIImagePNGRepresentation([UIImage imageNamed:@"callkit-icon"]);
+
+    [BandyerSDK.instance initializeWithApplicationId:@"YOUR_APP_ID" config:config];
+
+	//Other configuration code [...]    
+
+    return YES;
+}
+
+[...]
+
+```
+
+```swift
+import UIKit
+import PushKit
+import BandyerSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = BDKConfig()
+        config.environment = .sandbox
+        config.isCallKitEnabled = true 
+        config.nativeUILocalizedName = "My wonderful app"
+        config.nativeUITemplateIconImageData = UIImage(named: "callkit-icon")?.pngData()
+
+        BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
+        
+        //Other configuration code [...]
+        
+        return true
+    }
+    
+    [...]
+}
+
+```
+
+After updating to version 1.2.0 you should your configuration code should look like this:
+
+```objective-c
+#import <PushKit/PushKit.h>
+#import <BandyerSDK/BandyerSDK.h>
+
+#import "AppDelegate.h"
+
+@interface AppDelegate () <PKPushRegistryDelegate>
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    BDKConfig *config = [BDKConfig new];    
+    config.environment = BDKEnvironment.sandbox;
+    config.callKitEnabled = YES;
+    config.nativeUILocalizedName = @"My wonderful app";
+    config.nativeUITemplateIconImageData = UIImagePNGRepresentation([UIImage imageNamed:@"callkit-icon"]);
+    
+    //Here we are telling the BandyerSDK which object must be called when device push tokens are updated
+    config.pushRegistryDelegate = self;
+    
+    //Here we are telling the BandyerSDK where to look for the expected payload in the push notification dictionary payload 
+    config.notificationPayloadKeyPath = @"custom.data"; //This value is fake, it depends on how the notification payload is embedded in the push notification dictionary from your back-end system
+
+    [BandyerSDK.instance initializeWithApplicationId:@"YOUR_APP_ID" config:config];
+
+	//Other configuration code [...]    
+
+    return YES;
+}
+
+[...]
+
+```
+
+```swift
+import UIKit
+import PushKit
+import BandyerSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = BDKConfig()
+        config.environment = .sandbox
+        config.isCallKitEnabled = true 
+        config.nativeUILocalizedName = "My wonderful app"
+        config.nativeUITemplateIconImageData = UIImage(named: "callkit-icon")?.pngData()
+			
+		//Here we are telling the BandyerSDK which object must be called when device push tokens are updated
+	    config.pushRegistryDelegate = self
+	    
+	    //Here we are telling the BandyerSDK where to look for the expected payload in the push notification dictionary payload 
+	    config.notificationPayloadKeyPath = "custom.data" //This value is fake, it depends on how the notification payload is embedded in the push notification dictionary from your back-end system
+
+        BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
+        
+        //Other configuration code [...]
+        
+        return true
+    }
+    
+    [...]
+}
+
+```
+
+The final result should something that looks like this:
+
+
+```objective-c
+
+#import <PushKit/PushKit.h>
+#import <BandyerSDK/BandyerSDK.h>
+
+#import "AppDelegate.h"
+
+@interface AppDelegate () <PKPushRegistryDelegate, BCXCallClientObserver>
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+	BDKConfig *config = [BDKConfig new];    
+    config.environment = BDKEnvironment.sandbox;
+    config.callKitEnabled = YES;
+    config.nativeUILocalizedName = @"My wonderful app";
+    config.nativeUITemplateIconImageData = UIImagePNGRepresentation([UIImage imageNamed:@"callkit-icon"]);
+    
+    //Here we are telling the BandyerSDK which object must be called when device push tokens are updated
+    config.pushRegistryDelegate = self;
+    
+    //Here we are telling the BandyerSDK where to look for the expected payload in the push notification dictionary payload 
+    config.notificationPayloadKeyPath = @"custom.data"; //This value is fake, it depends on how the notification payload is embedded in the push notification dictionary from your back-end system
+
+    [BandyerSDK.instance initializeWithApplicationId:@"YOUR_APP_ID" config:config];
+
+	//Application setup code [...]
+    return YES;
+}
+
+[...]
+
+// This is the only method that must be left untouched of your PKPushRegistryDelegate
+- (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
+{
+ 	//Send the device push token to your back-end system.
+    NSLog(@"Updated push credentials %@", pushCredentials.token);
+}
+
+@end
+
+```
+
+```swift
+
+import UIKit
+import PushKit
+import BandyerSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = BDKConfig()
+        config.environment = .sandbox
+        config.isCallKitEnabled = true 
+        config.nativeUILocalizedName = "My wonderful app"
+        config.nativeUITemplateIconImageData = UIImage(named: "callkit-icon")?.pngData()
+			
+		//Here we are telling the BandyerSDK which object must be called when device push tokens are updated
+	    config.pushRegistryDelegate = self
+	    
+	    //Here we are telling the BandyerSDK where to look for the expected payload in the push notification dictionary payload 
+	    config.notificationPayloadKeyPath = "custom.data" //This value is fake, it depends on how the notification payload is embedded in the push notification dictionary from your back-end system
+
+        BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
+    
+        //Application setup code [...]        
+        return true
+    }  
+}
+
+[...]
+
+extension AppDelegate : PKPushRegistryDelegate{
+// This is the only method that must be left untouched of your PKPushRegistryDelegate
+    func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+    	// Send the device push token to your back-end system.
+        let token = pushCredentials.token.map { String(format: "%02.2hhx", $0) }.joined()
+        debugPrint("Push credentials updated \(token), you should send them to your backend system")
+    }
+}
+
+```
