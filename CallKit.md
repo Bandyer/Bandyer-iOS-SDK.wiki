@@ -1,19 +1,56 @@
 # CallKit
 
-The Bandyer iOS SDK has built-in support for **CallKit** framework. The SDK leverages the power of **CallKit** framework allowing your app to seamlessly integrate with the iOS call system. The SDK will take care of interfacing with CallKit framework without you to know how CallKit works or that it exists at all. Well, sort of... there are a few caveats that must be taken into account. First and foremost, CallKit framework is not a required SDK dependency, so your app must link CallKit if you want to enable the support for it. Second, the iOS call UI requires CallKit clients to provide call parties information to be shown to the end user when making a call or when an incoming call is received. In this document we are going to guide you through the steps that must be taken in order to enable CallKit in the Bandyer SDK.
+The Bandyer iOS SDK has built-in support for [CallKit](#https://developer.apple.com/documentation/callkit) framework. The SDK leverages the power of [CallKit](#https://developer.apple.com/documentation/callkit) framework allowing your app to seamlessly integrate with the iOS call system. The SDK will take care of interfacing with [CallKit](#https://developer.apple.com/documentation/callkit) framework without you to know how it works or that it exists at all. Well, sort of... there are a few caveats that must be taken into account.
 
-## Linking CallKit
+## Table of Contents:
 
-As mentioned early, **CallKit.framework** is an optional SDK dependency. In order for the SDK to be aware of it, you must link your app against **CallKit.framework**. 
-To do so, open up your App project in **Xcode** and select your App .xcodeproj file in the "Project Navigator" panel. Then, under the "General" tab, move to "Linked frameworks and Libraries" and select the "plus" icon. In the dialog panel that has open up, select **CallKit.framework** and click on the "Add" button.
+- [Requirements](#requirements)
+- [Application Setup](#application-setup)
+ 	- [App background modes](#app-background-modes)
+	- [Linking CallKit](#linking-callkit)
+- [SDK Configuration](#sdk-configuration)
+	- [Localized App Name](#localized-app-name)
+	- [App Icon](#app-icon)
+	- [Custom ringtone](#custom-ringtone)
+	- [Contact Handles](#contact-handles)
+	- [Siri Intent](#siri-intent)
+- [Opt-out CallKit](#opt-out-callkit)
+
+## Requirements
+
+- [CallKit](#https://developer.apple.com/documentation/callkit) framework has been introduced in iOS 10.0, so it can be used from iOS 10.0 onward. 
+- Requires you to specify some background application modes in your app configuration.
+
+  Second, the iOS call UI requires [CallKit](#https://developer.apple.com/documentation/callkit) clients to provide call parties information to be shown to the end user when making a call or when an incoming call is received. In this document we are going to guide you through the steps that must be taken in order to enable [CallKit](#https://developer.apple.com/documentation/callkit) in the Bandyer SDK.
+
+## Application Setup
+
+The following steps will guide you through the configuration of your app to enable CallKit support in the BandyerSDK.
+
+### Required App background modes
+
+In order for [CallKit](#https://developer.apple.com/documentation/callkit) to work properly the app background modes must be updated to let the system know that your App supports VOIP communication. This trivial step must be done once and then you can almost forget about it, but it is extremely important otherwise [CallKit](#https://developer.apple.com/documentation/callkit) is not going to work. 
+The easiest way to enable background modes is adding those capabilities through Xcode. Otherwise you can add those capabilities in your App Info.plist file by yourself.
+The required background modes needed to make [CallKit](#https://developer.apple.com/documentation/callkit) work are: `audio` and `voip`. 
+You can enable them in Xcode's Capabilities panel of your App. Make sure "Background modes" switch is on and both "Audio, AirPlay and Picture in Picture" and "Voice over IP" checkboxes are enabled.
+
+![App Background Modes Xcode](img/callkit-background-modes.png)
+
+
+### Linking CallKit
+
+[CallKit](#https://developer.apple.com/documentation/callkit) framework is not a required SDK dependency (it is a weak dependency), so your app must link CallKit if you want to enable the support for it. In order for the SDK to be aware of it, you must link your app against **CallKit.framework**. 
+To do so, open up your App project in **Xcode** and select your App .xcodeproj file in the "Project Navigator" panel. 
+
+![CallKit linking step 1](img/callkit-linking-step1.png)
+
+Then, under the "General" tab, move to "Linked frameworks and Libraries" and select the "plus" icon. In the dialog panel that has open up, select **CallKit.framework** and click on the "Add" button.
+
+![CallKit linking step 2](img/callkit-linking-step2.png)
+
 Now **CallKit.framework** should be listed in the "Linked Frameworks and Libraries" list.
 
-## Required App background modes
-
-In order for CallKit to work properly the app background modes must be updated to let the system know that your App supports VOIP communication. This trivial step must be done once and then you can almost forget about it, but it is extremely important otherwise CallKit is not going to work. 
-The easiest way to enable background modes is adding those capabilities through Xcode. Otherwise you can add those capabilities in your App Info.plist file by yourself.
-The required background modes needed to make CallKit work are: `audio` and `voip`. 
-You can enable them in Xcode's Capabilities panel of your App. Make sure "Background modes" switch is on and both "Audio, AirPlay and Picture in Picture" and "Voice over IP" checkboxes are enabled.
+![CallKit linking step 3](img/callkit-linking-step3.png)
 
 ## Configuring the SDK
 
@@ -23,9 +60,12 @@ Let's pretend, we are configuring the Bandyer SDK in the `UIApplicationDelegate`
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BDKEnvironment *env = BDKEnvironment.production;
     BDKConfig *config = [BDKConfig new];
-    config.environment = env;
+    config.environment = BDKEnvironment.production;
+
+    //On iOS 10 and above this statement is not needed, the default configuration object
+    //enables CallKit by default, it is here for completeness sake    
+    config.callKitEnabled = YES;
     
     //The following statement is going to change the name of the app that is going to be shown by the system call UI.
     //If you don't set this value during the configuration, the SDK will look for to the value of the 
@@ -47,21 +87,171 @@ Let's pretend, we are configuring the Bandyer SDK in the `UIApplicationDelegate`
     UIImage *callKitIconImage = [UIImage imageNamed:@"callkit_icon"];
     config.nativeUITemplateIconImageData = UIImagePNGRepresentation(callKitIconImage);
 
-    //Then we initialize the SDK as shown in the "Getting Started" guide.
+    //The following statement is going to tell CallKit the app supports email address as handles for contacts
+    //For a complete list of handle types see https://developer.apple.com/documentation/callkit/cxhandletype?language=objc
+    config.supportedHandleTypes = [NSSet setWithObject:@(CXHandleTypeEmailAddress)];
+    
+    //The following statement is going to tell the BandyerSDK which handle provider must use to translate caller or callee user alias into CXHandle objects
+    //CXHandle objects are used by CallKit to show user information in the system UI when a call is in progress
+    config.handleProvider = [MyHandleProvider new];
+
     [BandyerSDK.instance initializeWithApplicationId:APP_ID config:config];
 
     return YES;
 }
 
 ```
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = BDKConfig()
+        config.environment = .production
+        
+        //On iOS 10 and above this statement is not needed, the default configuration object
+        //enables CallKit by default, it is here for completeness sake
+        config.isCallKitEnabled = true
+        
+        //The following statement is going to change the name of the app that is going to be shown by the system call UI.
+        //If you don't set this value during the configuration, the SDK will look for to the value of the
+        //CFBundleDisplayName key (or the CFBundleName, if the former is not available) found in your App Info.plist
+        
+        config.nativeUILocalizedName = "My wonderful app"
+        
+        //The following statement is going to change the ringtone used by the system call UI when an incoming call
+        //is received. You should provide the name of the sound resource in the app bundle that is going to be used as
+        //ringtone. If you don't set this value, the SDK will use the default system ringtone.
+        
+        config.nativeUIRingToneSound = @"MyRingtoneSound";
+        
+        //The following statements are going to change the app icon shown in the system call UI. When the user answers
+        //a call from the lock screen or when the app is not in foreground and a call is in progress, the system
+        //presents the system call UI to the end user. One of the buttons gives the user the ability to get back into your
+        //app. The following statements allows you to change that icon.
+        //Beware, the configuration object property expects the image as an NSData object. You must provide a side
+        //length 40 points square png image.
+        //It is highly recommended to set this property, otherwise a "question mark" icon placeholder is used instead.
+        
+        let callKitIcon = UIImage(named: "callkit-icon")
+        config.nativeUITemplateIconImageData = callKitIcon?.pngData()
 
-## Customizing contacts handles
+        //The following statement is going to tell CallKit the app supports email address as handles for contacts
+        //For a complete list of handle types see https://developer.apple.com/documentation/callkit/cxhandle/handletype
+        let handleTypes: Set<NSNumber> = [NSNumber(value: CXHandle.HandleType.emailAddress.rawValue)]
+        config.supportedHandleTypes = handleTypes
+        
+        //The following statement is going to tell the BandyerSDK which handle provider must use to translate caller or callee user alias into CXHandle objects
+        //CXHandle objects are used by CallKit to show user information in the system UI when a call is in progress
+        config.handleProvider = MyHandleProvider()
 
-Bandyer SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Bandyer platform through hers/his "user alias", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information on the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias". This holds also true for CallKit. Whenever the system call UI is presented to the end-user, we must provide it an handle object that has the purpose (in CallKit land) of identifying a contact in the end-user's address book.
+        BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
+                
+        return true
+    }
+```
+### Localized App Name
 
-### TL;DR
+In order to show a localized application name in the system UI, you should provide a value to the "nativeUILocalizedName" property of the BandyerSDK config object. For example if you provide "My Wonderful App" to that property like in the following code:
 
-CallKit needs [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by CallKit, the Bandyer SDK must provide those CXHandle objects to it. In order to create CXHandle objects with meaningful user information, the SDK must be provided an object that is able to create CXHandle objects from "user aliases". The `BCXHandleProvider` protocol serves this purpose. You should create or provide an instance of an object conforming to this protocol when the SDK is being configured. 
+```objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+  	[...]
+
+    config.nativeUILocalizedName = @"My Wonderful App";
+
+    [...]   
+}
+``` 
+
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
+    [...]
+    
+    config.nativeUILocalizedName = "My Wonderful App"
+    
+    [...] 
+}
+```
+
+When an incoming call or an outgoing call is in progress the system UI will be presented like this:
+
+![CallKit Localized App Name](img/callkit-configuration-localized-app-name.jpg)
+
+### App Icon
+
+When a call is in progress and the system UI is presented, the user has the ability to return to your application touching an a button on the right egde of the screen identified by the name of your App. By default the system doesn't show an icon for that button, and it looks very weird as you can see in the image below
+
+![CallKit App Icon 1](img/callkit-app-icon-no-image.jpg)
+
+If you want to show an icon for that button, you must tell the BandyerSDK which image must be shown, like so:
+
+```objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+  	[...]
+
+    UIImage *callKitIconImage = [UIImage imageNamed:@"callkit-icon"];
+    config.nativeUITemplateIconImageData = UIImagePNGRepresentation(callKitIconImage);
+
+    [...]   
+}
+```
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
+    [...]
+    
+	let callKitIcon = UIImage(named: "callkit-icon")
+    config.nativeUITemplateIconImageData = callKitIcon?.pngData()
+    
+    [...] 
+}
+```
+
+> Beware you must provide the raw png data of a 40 points square image. The alpha channel of the image will be used to create a white mask for the native system UI. For more info head over to https://developer.apple.com/documentation/callkit/cxproviderconfiguration/2274376-icontemplateimagedata.
+
+This is the final result when an icon is provided:
+
+![CallKit App Icon 2](img/callkit-app-icon-with-image.jpg)
+
+### Custom ringtone
+
+When an incoming call is received CallKit will play the default system ringtone based on user preferences on the device. If you want to play a different ringtone anytime an incoming call is received you can do so providing the name of the file to reproduce found in your Application Main Bundle.
+
+
+```objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+  	[...]
+
+	config.nativeUIRingToneSound = @"MyRingtoneSound";
+
+    [...]   
+}
+``` 
+
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
+    [...]
+    
+	config.nativeUIRingToneSound = "MyRingtoneSound"
+    
+    [...] 
+}
+```
+
+
+### Contact Handles
+
+Bandyer SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Bandyer platform through hers/his "user alias", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information on the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias". This holds also true for [CallKit](#https://developer.apple.com/documentation/callkit). Whenever the system call UI is presented to the end-user, we must provide it an handle object that has the purpose (in CallKit land) of identifying a contact in the end-user's address book.
+
+The folling image will show how the system looks like if you don't provide an handle provider to the SDK
+
+![CallKit Handle Provider 1](img/callkit-handle-default.jpg)
+
+If you look at the name of the caller in the image above, you'll see that instead of the caller name a weird id appears.
+
+#### TL;DR
+
+[CallKit](#https://developer.apple.com/documentation/callkit) needs [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by [CallKit](#https://developer.apple.com/documentation/callkit), the Bandyer SDK must provide those [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to it. In order to create [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects with meaningful user information, the SDK must be provided an object that is able to create [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects from "user aliases". The `BCXHandleProvider` protocol serves this purpose. You should create or provide an instance of an object conforming to this protocol when the SDK is being configured. 
 Here we are going to show you how to configure the sdk and how a possible implementation of the `BCXHandleProvider` looks like.
 
 ```objective-c
@@ -130,5 +320,26 @@ Here we are going to show you how to configure the sdk and how a possible implem
 @end
 
 ```
-> Beware, the `handleForAliases:completion:` method has about **500 milliseconds** to perform its task. If the completion block is called after  that threshold it will be ignored. 
-> The method is called on a background queue, you should take that into account if you need to access resources that have threading concerns.
+> Beware, the `handleForAliases:completion:` method is called on a background queue, you should take that into account if you need to access resources that have threading concerns.
+
+This is the final result when you implement a custom handle provider:
+
+![CallKit handle provider 2](img/callkit-handle-populated.jpg)
+
+As you might have noticed, the weird id that was appearing as the caller name is now replaced by a meaningful contact name.
+
+## Opt-out CallKit
+
+If you choose to opt-out CallKit altoghether, you can do so telling the BandyerSDK to not use CallKit during the SDK initialization. The "callKitEnabled" property on BDKConfig class serves this purpose.
+
+```objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+	config.callKitEnabled = NO;
+}
+```
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    config.isCallKitEnabled = false
+}
+```  
