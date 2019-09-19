@@ -1,39 +1,114 @@
-If you use the [CallKit framework](https://developer.apple.com/documentation/callkit) it is highly recommended to enable VOIP notifications in your app. 
-Enabling VOIP notifications it's a trivial task, head over to [Apple developer center](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/EnergyGuide-iOS/OptimizeVoIP.html) and follow their guide which explains the steps you should follow to enable VOIP notification capability in your app. 
-Before we show you how VOIP notifications can be handled by the Bandyer SDK it is important to point out that the SDK does not manage the delivery of notifications to your app, nor it handles device push tokens.
-The following snippet of code is going to show you how notification payload can be passed to the SDK.
+# VoIP Push Notifications
+
+Enabling VoIP push notifications is the only way your users can receive incoming calls while your application is not active in the foreground or terminated altogether. In this document we will guide you through the steps needed to enable and support VoIP notifications in your app.
+
+## Table of Contents:
+
+- [Requirements](#requirements)
+- [The server side](#the-server-side)
+- [The client side](#the-client-side)
+	- [SDK configuration](#sdk-configuration)
+	- [Getting the device push token](#getting-the-device-push-token)
+	- [Notification payload key path](#notification-payload-key-path)
+
+## Requirements
+
+VoIP push notifications requires [CallKit framework](https://developer.apple.com/documentation/callkit). If you haven't enabled CallKit in your app yet, head over to our [CallKit integration guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit) before reading any further.
+
+## The server side
+
+The Bandyer platform does not handle the delivery of notifications on behalf of your application. It is up to you how to deliver notifications to your app. The Bandyer platform provides a set of web hooks you can subscribe to with your servers, in order to be notified about call events, such as calls being created, ended and so on.
+Here below you'll find the bare minimum steps your server side code must perform in order to deliver voip push notifications to your app:
+
+- Listen on "on_call_incoming" webhook coming from Bandyer. (Discover how your backend can be notified with upcoming call events registering event hook on_call_incoming [here](https://docs.bandyer.com/Bandyer-RESTAPI/#webhooks))
+- Forward the data you have received via the webhook to APNS
+
+## The client side
+
+On the client side your code must perform only two task. First, configure the BandyerSDK providing the information it needs to handle the notification payload for you. Second, send the device push token received from the operating system to your server.
+
+### SDK configuration
+
+The BDKConfig object contains two properties that you must populate in order to support VoIP push notifications in your app. The first property is "pushRegistryDelegate", it expects an object conforming to [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol; the provided object will be used by the BandyerSDK when setting up VoIP push notifications and it is responsible for handling the device push token received by the operating system. The second property is "notificationPayloadKeyPath", it contains the key path where the BandyerSDK will look for the incoming call information contained within the voip push notification payload.
+
+### Getting the device push token
+
+The object conforming to [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) you provided during BandyerSDK configuration will be called whenever the device push token is updated by the system. It is up to you to deliver the token received to your back-end system. 
+Here a simple snippet of code showing you how the [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) looks like:
 
 ```objective-c
 - (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
 {
     //Send the device token to your notification delivery system
 }
+```
 
-- (void)pushRegistry:(PKPushRegistry *)registry didReceiveIncomingPushWithPayload:(PKPushPayload *)payload forType:(PKPushType)type
+```swift
+func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+    //Send the device token to your notification delivery system
+}
+
+```
+### Notification payload key path
+
+The voip push notification payload received by your app is just a simple dictionary containing the information your server sent to APNS. The BandyerSDK needs to know where to look for the information it cares about. For example, let's pretend your device receives the following payload in a VoIP push notification:
+
+```json
 {
-    //First we check the state of the call client. If the call client is not running it cannot handle the notification
-    //You should make sure the client is up and running before hand it the notification payload
-    if (BandyerSDK.instance.callClient.state == BCXCallClientStateRunning)
-    {
-        //Then we extract the payload the SDK expects
-        NSDictionary *dictionaryPayload = payload.dictionaryPayload;
-        NSDictionary *incomingCallPayload = [dictionaryPayload valueForKeyPath:@"PUT THE KEYPATH TO THE PAYLOAD RECEIVED FROM BANDYER BACKEND SYSTEM HERE"];
-
-        //Finally, we ask the SDK to handle the notification payload
-        [BandyerSDK.instance.callClient handleNotification:incomingCallPayload];
-        
-        //If the notification payload can be handled the client is going to notify its observers 
-        //that an incoming call has been received through the `callClient:didReceiveIncomingCall:` method
-    } else
-    {
-        //If the client is not running it is up to you to choose what to do.
-        //You could store the notification received and make the SDK handle it 
-        //when it has resumed or it has started for example.
-    }
+   "aps":{
+      "alert":"Foo",
+      "badge":9,
+      "sound":"foo.aiff"
+   },
+   "data":{
+      "foo":"bar",
+      "bandyer":{
+         "initiator":"usr_e39b045f215f",
+         "users":[
+            {
+               "user":{
+                  "companyId":"4bf3fe3d-7775-422a-9463-93554a60d2c2",
+                  "userAlias":"enrico_1",
+                  "firstName":"",
+                  "lastName":"",
+                  "email":null,
+                  "image":"",
+                  "role":80,
+                  "status":"online",
+                  "canVideo":true
+               },
+               "status":"invited"
+            },
+            {
+               "user":{
+                  "companyId":"4bf3fe3d-7775-422a-9463-93554a60d2c2",
+                  "userAlias":"usr_e39b045f215f",
+                  "firstName":"",
+                  "lastName":"",
+                  "email":"",
+                  "image":"",
+                  "role":80,
+                  "status":"online",
+                  "canVideo":true
+               },
+               "status":"invited"
+            }
+         ],
+         "roomAlias":"room_d86dc2065fd5",
+         "options":{
+            "duration":0,
+            "record":false,
+            "creationDate":"2019-01-14T15:49:38.752Z",
+            "callType":"audio_video"
+         }
+      }
+   }
 }
 ```
 
-The Bandyer SDK expects the notification payload in the following format:
+The BandyerSDK must be told where to look for the incoming call information it needs to process. Here comes into play the "notificationPayloadKeyPath" property you set when you configured the BandyerSDK. If you set "data.bandyer" as the key path during the SDK configuration, the BandyerSDK will be able to extract the information needed from the notification received, otherwise it won't be able to do it.
+
+The Bandyer cares about information in the following format:
 
 ```json
 {
