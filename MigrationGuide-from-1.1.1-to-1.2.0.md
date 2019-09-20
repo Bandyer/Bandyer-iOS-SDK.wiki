@@ -691,7 +691,7 @@ Inside the callback of the new method shouldPresentCallViewController you should
 
 Starting from version 1.2.0, we introduce a new functionality, the chat, allowing one-to-one messages exchanging.
 
-### Initialisation
+### Initialization
 
 In order to start the Chat Client, you need to call the start method of the chat client from BandyerSDK instance.
 
@@ -842,7 +842,7 @@ let participantId = "" //this is the counterpart id
 let intent = OpenChatIntent.openChat(with: participantId)
 ```
 
-Once you have your intent instance, you can initialise the view controller:
+Once you have your intent instance, you can initialize the view controller:
 
 ```objective-c
 BCHOpenChatIntent *intent; //this is your intent instance
