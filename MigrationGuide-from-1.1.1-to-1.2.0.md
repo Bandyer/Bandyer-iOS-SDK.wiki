@@ -383,7 +383,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ```
 
-After updating to version 1.2.0 you should your configuration code should look like this:
+After updating to version 1.2.0, your configuration code should look like this:
 
 ```objective-c
 #import <PushKit/PushKit.h>
@@ -592,7 +592,7 @@ func presentCallViewController(intent: BDKIntent) {
 }
 ```
 
-Using the call window is almost identical, but we use the window instead of the view controller 
+Using the call window is almost identical, but we use the window instead of the view controller:
 
 ```objective-c
 - (void)presentCallWindow:(id<BDKIntent>)intent 
@@ -688,4 +688,127 @@ func callWindow(_ window: CallWindow, openChatWith intent: OpenChatIntent) {
 	//Present the chat interface [...]
 }
 
+```
+
+Inside the callback of the new method shouldPresentCallViewController you should manage the failure of presentation, i.e. if you try to start a new call while there is an ongoing call whit different caller.
+
+ 
+## Chat
+
+Starting from version 1.2.0, we introduce a new functionality, the chat, allowing one-to-one messages exchanging.
+
+In order to start the Chat Client, you need to call the start method of the chat client from BandyerSDK instance.
+
+```objective-c
+//Here we start the chat client, providing the "user alias" of the current user.
+[BandyerSDK.instance.chatClient start:@"current user alias"];
+```
+
+```swift
+//Here we start the chat client, providing the "user alias" of the current user.
+BandyerSDK.instance().chatClient.start("current user alias")
+```
+
+You can subscribe/unsubscrive to chat client lifecycle adding (and removing) the subscriber to the subscribers, following this snippet:
+
+```objective-c
+//Subscribing
+[BandyerSDK.instance.chatClient addObserver:self queue:dispatch_get_main_queue()];
+//Unsubscribing
+[BandyerSDK.instance.chatClient removeObserver:self];
+
+//-------------------------------------------------------------------------------------------
+#pragma mark - Chat Client observer
+//-------------------------------------------------------------------------------------------
+
+- (void)chatClientWillStart:(id <BCHChatClient>)client
+{
+	//Invoked when the chat client will start.
+}
+
+- (void)chatClientDidStart:(id <BCHChatClient>)client
+{
+	//Invoked when the chat client is started successfully and it is connected to Bandyer platform.
+}
+
+- (void)chatClientWillPause:(id <BCHChatClient>)client
+{
+	//Invoked when the chat client will pause.
+}
+
+- (void)chatClientDidPause:(id <BCHChatClient>)client
+{
+	//Invoked when the chat client did pause.
+}
+
+- (void)chatClientWillStop:(id <BCHChatClient>)client
+{
+	//Invoked when the chat client will stop.
+}
+
+- (void)chatClientDidStop:(id <BCHChatClient>)client
+{
+	//Invoked when the chat client is stopped.
+}
+
+- (void)chatClientWillResume:(id <BCHChatClient>)client
+{
+	//Invoked when the chat client is starting to resume.
+}
+
+- (void)chatClientDidResume:(id <BCHChatClient>)client
+{
+	//Invoked when the chat client did resume successfully.
+}
+
+- (void)chatClient:(id <BCHChatClient>)client didFailWithError:(NSError *)error
+{
+	//Invoked when the chat client fails because of a fatal error.
+}
+
+```
+
+```swift
+//Subscribing
+BandyerSDK.instance().chatClient.add(observer: self, queue: DispatchQueue.main)
+//Unsubscribing
+BandyerSDK.instance().chatClient.remove(observer: self)
+
+//MARK: Chat Client observer
+
+public func chatClientWillStart(_ client: BCHChatClient) {
+	//Invoked when the chat client will start.
+}
+
+public func chatClientDidStart(_ client: BCHChatClient) {
+	//Invoked when the chat client is started successfully and it is connected to Bandyer platform.
+}
+
+public func chatClientWillPause(_ client: BCHChatClient) {
+	//Invoked when the chat client will pause.
+}
+
+public func chatClientDidPause(_ client: BCHChatClient) {
+	//Invoked when the chat client did pause.
+}
+
+public func chatClientWillStop(_ client: BCHChatClient) {
+	//Invoked when the chat client will stop.
+}
+
+public func chatClientDidStop(_ client: BCHChatClient) {
+	//Invoked when the chat client is stopped.
+}
+
+public func chatClientWillResume(_ client: BCHChatClient) {
+	//Invoked when the chat client is starting to resume.
+}
+
+public func chatClientDidResume(_ client: BCHChatClient) {
+	//Invoked when the chat client did resume successfully.
+}
+
+public func chatClient(_ client: BCHChatClient, didFailWithError error: Error) {
+	//Invoked when the chat client fails because of a fatal error.
+}
 ```
