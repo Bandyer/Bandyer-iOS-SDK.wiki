@@ -686,7 +686,112 @@ func callWindow(_ window: CallWindow, openChatWith intent: OpenChatIntent) {
 
 Inside the callback of the new method shouldPresentCallViewController you should manage the failure of presentation, i.e. if you try to start a new call while there is an ongoing call whit different caller.
 
- 
+### Call Banner
+
+When there is an ongoing call, your view controller could show a banner to highlight the presence of that call. 
+
+To enable this feature, you must use the new CallBannerController class.
+
+```objective-c
+//Reference the controller inside your view controller
+@property (nonatomic, strong) BCKCallBannerController *callBannerController;
+
+//Alloc and init it
+- (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if (self)
+    {
+        _callBannerController = [BCKCallBannerController new];
+    }
+
+    return self;
+}
+
+//Setup it inside viewDidLoad
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+
+    self.callBannerController.delegate = self;
+    self.callBannerController.parentViewController = self;
+}
+
+//Manage the possibility to show/hide the banner view
+- (void)viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+
+    [self.callBannerController show];
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+    [super viewWillDisappear:animated];
+    
+    [self.callBannerController hide];
+}
+
+//-------------------------------------------------------------------------------------------
+#pragma mark - Call Banner Controller delegate
+//-------------------------------------------------------------------------------------------
+
+- (void)callBannerController:(BCKCallBannerController *_Nonnull)controller willHide:(BCKCallBannerView *_Nonnull)banner
+{
+   //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance
+}
+
+- (void)callBannerController:(BCKCallBannerController *_Nonnull)controller willShow:(BCKCallBannerView *_Nonnull)banner
+{
+   //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance
+}
+
+- (void)callBannerController:(BCKCallBannerController *_Nonnull)controller didTouch:(BCKCallBannerView *_Nonnull)banner
+{
+   //Here you must present Call View controller
+}
+```
+
+```swift
+//Reference the controller inside your view controller and init it
+private let callBannerController = CallBannerController() 
+
+//Setup it inside viewDidLoad
+override func viewDidLoad() {
+    super.viewDidLoad()
+    
+    callBannerController.delegate = self
+    callBannerController.parentViewController = self
+}
+
+//Manage the possibility to show/hide the banner view
+override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+  
+    callBannerController.show()
+}
+
+ override public func viewDidDisappear(_ animated: Bool) {
+    super.viewDidDisappear(animated)
+
+    callBannerController.hide()
+}
+
+//MARK: Call banner controller delegate
+
+public func callBannerController(_ controller: CallBannerController, willHide banner: CallBannerView) {
+   //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance
+}
+
+public func callBannerController(_ controller: CallBannerController, willShow banner: CallBannerView) {
+   //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance
+}
+
+public func callBannerController(_ controller: CallBannerController, didTouch banner: CallBannerView) {
+   //Here you must present Call View controller
+}
+``` 
+
 ## Chat
 
 Starting from version 1.2.0, we introduce a new functionality, the chat, allowing one-to-one messages exchanging.
