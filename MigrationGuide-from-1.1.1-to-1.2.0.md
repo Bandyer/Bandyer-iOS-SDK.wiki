@@ -987,3 +987,37 @@ To enable this feature, you must use the new MessageNotificationController class
     //Present BCHChannelViewController
 }
 ```
+
+```swift
+//Reference the controller inside your view controller amd init it
+private let messageNotificationController = MessageNotificationController() 
+
+//Setup it inside viewDidLoad
+override func viewDidLoad() {
+    super.viewDidLoad()
+    
+    messageNotificationController.delegate = self
+    messageNotificationController.parentViewController = self
+}
+
+//Manage the possibility to show/hide the notification view
+override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+  
+    messageNotificationController.show()
+}
+
+ override public func viewDidDisappear(_ animated: Bool) {
+    super.viewDidDisappear(animated)
+
+    messageNotificationController.hide()
+}
+
+//MARK: Message notification controller delegate
+
+extension ChannelViewController: MessageNotificationControllerDelegate {
+    public func messageNotificationController(_ controller: MessageNotificationController, didTouch notification: ChatNotification) {
+        //Present ChannelViewController
+    }
+}
+```
