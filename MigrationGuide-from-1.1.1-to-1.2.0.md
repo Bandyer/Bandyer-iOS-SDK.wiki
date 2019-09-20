@@ -691,6 +691,8 @@ Inside the callback of the new method shouldPresentCallViewController you should
 
 Starting from version 1.2.0, we introduce a new functionality, the chat, allowing one-to-one messages exchanging.
 
+###Initialization
+
 In order to start the Chat Client, you need to call the start method of the chat client from BandyerSDK instance.
 
 ```objective-c
@@ -804,5 +806,184 @@ public func chatClientDidResume(_ client: BCHChatClient) {
 
 public func chatClient(_ client: BCHChatClient, didFailWithError error: Error) {
      //Invoked when the chat client fails because of a fatal error.
+}
+```
+
+### Channel view controller
+
+In order to present the ChannelViewController, there are two possibilities, from a ChatNotification instance or from a participant id String.
+
+Following, this is an example of creating a OpenChatIntent with notification and string:
+
+```objective-c
+BCHChatNotification *notification; //this is your notification instance
+
+//here we are creating a BCHOpenChatIntent instance
+BCHOpenChatIntent *intent = [BCHOpenChatIntent openChatFrom:notification];
+```
+
+```objective-c
+NSString * participantId; //this is the counterpart id
+
+//here we are creating a BCHOpenChatIntent instance
+BCHOpenChatIntent *intent = [BCHOpenChatIntent openChatWith: participantId];
+```
+```swift
+let notification: ChatNotification =  //this is your notification instance
+
+//here we are creating a OpenChatIntent instance
+let intent = OpenChatIntent.openChat(from: notification)
+```
+
+```swift
+let participantId = "" //this is the counterpart id
+
+//here we are creating a OpenChatIntent instance
+let intent = OpenChatIntent.openChat(with: participantId)
+```
+
+Once you have your intent instance, you can initialize the view controller:
+
+```objective-c
+BCHOpenChatIntent *intent; //this is your intent instance
+
+BCHChannelViewController *channelViewController = [[BCHChannelViewController alloc] init];
+
+channelViewController.delegate = self;
+channelViewController.intent = intent;
+
+//-------------------------------------------------------------------------------------------
+#pragma mark - Channel view controller delegate
+//-------------------------------------------------------------------------------------------
+
+- (void)channelViewControllerDidFinish:(BCHChannelViewController *)controller
+{
+    //Here you must dismiss BCHChannelViewController
+}
+
+- (void)channelViewController:(BCHChannelViewController *)controller didTapAudioCallWith:(NSArray *)users
+{
+    //Here you must present Call View controller
+}
+
+- (void)channelViewController:(BCHChannelViewController *)controller didTapVideoCallWith:(NSArray *)users
+{
+    //Here you must present Call View controller
+}
+
+- (void)channelViewController:(BCHChannelViewController *)controller didTouchNotification:(BCHChatNotification *)notification
+{
+    //Here you must present Chat View controller
+}
+
+- (void)channelViewController:(BCHChannelViewController *)controller willHide:(BCKCallBannerView *)banner
+{
+    //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance
+}
+
+- (void)channelViewController:(BCHChannelViewController *)controller willShow:(BCKCallBannerView *)banner
+{
+    //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance
+}
+
+- (void)channelViewController:(BCHChannelViewController *)controller didTouchBanner:(BCKCallBannerView *)banner
+{
+    //Here you must present Call View controller
+}
+```
+
+```swift
+let intent: OpenChatIntent = //this is your intent instance
+
+let channelViewController = ChannelViewController()
+
+channelViewController.delegate = self
+channelViewController.intent = intent
+
+//MARK: Channel view controller delegate
+
+public func channelViewControllerDidFinish(_ controller: ChannelViewController) {
+    //Here you must dismiss BCHChannelViewController
+}
+
+public func channelViewController(_ controller: ChannelViewController, didTapAudioCallWith users: [String]) {
+    //Here you must present Call View controller
+}
+
+public func channelViewController(_ controller: ChannelViewController, didTapVideoCallWith users: [String]) {
+    //Here you must present Call View controller
+}
+
+public func channelViewController(_ controller: ChannelViewController, didTouch notification: ChatNotification) {
+	//Here you must present Chat View controller
+}
+
+public func channelViewController(_ controller: ChannelViewController, willHide banner: CallBannerView) {
+   //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance
+}
+
+public func channelViewController(_ controller: ChannelViewController, willShow banner: CallBannerView) {
+   //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance
+}
+   
+public func channelViewController(_ controller: ChannelViewController, didTouch banner: CallBannerView) {
+   //Here you must present Call View controller
+}
+
+```
+
+### In-app message notication
+
+When a message is received, there is the possibility to see a custom in-app notification view.
+
+To enable this feature, you must use the new MessageNotificationController class.
+
+```objective-c
+//Reference the controller inside your view controller
+@property (nonatomic, strong) BCHMessageNotificationController *messageNotificationController;
+
+//Alloc and init it
+- (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if (self)
+    {
+        _messageNotificationController = [BCHMessageNotificationController new];
+    }
+
+    return self;
+}
+
+//Setup it inside viewDidLoad
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+
+    self.messageNotificationController.delegate = self;
+    self.messageNotificationController.parentViewController = self;
+}
+
+//Manage the possibility to show/hide the notification view
+- (void)viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+
+    [self.messageNotificationController show];
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+    [super viewWillDisappear:animated];
+    
+    [self.messageNotificationController hide];
+}
+
+//-------------------------------------------------------------------------------------------
+#pragma mark - Message Notification Controller delegate
+//-------------------------------------------------------------------------------------------
+
+- (void)messageNotificationController:(BCHMessageNotificationController *)controller didTouch:(BCHChatNotification *)notification
+{
+    //Present BCHChannelViewController
 }
 ```
