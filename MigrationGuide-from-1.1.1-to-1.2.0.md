@@ -17,8 +17,8 @@ Since version 1.0.0 the burden of handling voip push notifications was one of th
 
 ### PKPushRegistry
 
-Starting from version 1.2.0 you don't need to instantiate and configure an instance of [PKPushRegistry](#https://developer.apple.com/documentation/pushkit/pkpushregistry) anymore. The SDK will create an instance of the registry on behalf of your app at the most appropriate time and it will respond to delegate messages received from it. 
-It is likely that you create one registry instance in your AppDelegate or in some other classes retaining the app state. You should remove any code related to [PKPushRegistry](#https://developer.apple.com/documentation/pushkit/pkpushregistry) except for the code handling Push Token registration with your servers (More on that, in the following chapter). 
+Starting from version 1.2.0 you don't need to instantiate and configure an instance of [PKPushRegistry](https://developer.apple.com/documentation/pushkit/pkpushregistry) anymore. The SDK will create an instance of the registry on behalf of your app at the most appropriate time and it will respond to delegate messages received from it. 
+It is likely that you create one registry instance in your AppDelegate or in some other classes retaining the app state. You should remove any code related to [PKPushRegistry](https://developer.apple.com/documentation/pushkit/pkpushregistry) except for the code handling Push Token registration with your servers (More on that, in the following chapter). 
 
 #### Example
 
@@ -144,7 +144,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ### PKPushRegistryDelegate
 
-We take for granted you have one class in your code conforming to the [PKPushRegistryDelegate](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol. You can safely remove [pushRegistry(_:didReceiveIncomingPushWith:for:completion:)](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/2875784-pushregistry) and [pushRegistry(_:didReceiveIncomingPushWith:for:)](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614492-pushregistry) methods since push notifications will be handled by the BandyerSDK. You must **NOT** remove neither [pushRegistry(_:didUpdate:for:)](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry) method nor the class conforming to [PKPushRegistryDelegate](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol, because the BandyerSDK is not going to handle the device push token registration with your back-end system for you. You are still responsible for registering the device push token received in [pushRegistry(_:didUpdate:for:)](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry) method with your back-end system. 
+We take for granted you have one class in your code conforming to the [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol. You can safely remove [pushRegistry(_:didReceiveIncomingPushWith:for:completion:)](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/2875784-pushregistry) and [pushRegistry(_:didReceiveIncomingPushWith:for:)](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614492-pushregistry) methods since push notifications will be handled by the BandyerSDK. You must **NOT** remove neither [pushRegistry(_:didUpdate:for:)](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry) method nor the class conforming to [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol, because the BandyerSDK is not going to handle the device push token registration with your back-end system for you. You are still responsible for registering the device push token received in [pushRegistry(_:didUpdate:for:)](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate/1614470-pushregistry) method with your back-end system. 
 You might be wondering, "How am i supposed to get the device push token, if you made me remove the PKPushRegistry instance from my code?", well, in the nexts chapter you'll find what must be done in order to get those device push tokens.
 
 #### Example:
@@ -317,7 +317,7 @@ extension AppDelegate : PKPushRegistryDelegate{
 ### BDKConfig
 
 The BDKConfig class has been updated adding two properties "pushRegistryDelegate" and "notificationPayloadKeyPath". If you are opting-in to support CallKit in your app you must populate those properties before initializing the BandyerSDK, otherwise you'll get a runtime exception. 
-You must provide an object conforming to [PKPushRegistryDelegate](#https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol, in the "pushRegistryDelegate" property of the configuration object. Whenever the PKPushRegistry notifies the BandyerSDK that a device push token has been updated, the BandyerSDK will notify the object provided accordingly.
+You must provide an object conforming to [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol, in the "pushRegistryDelegate" property of the configuration object. Whenever the PKPushRegistry notifies the BandyerSDK that a device push token has been updated, the BandyerSDK will notify the object provided accordingly.
 The "notificationPayloadKeyPath" property must contain the key path at which the bandyer payload can be found when a VoIP push notification is received.
 
 #### Example
@@ -542,6 +542,150 @@ extension AppDelegate : PKPushRegistryDelegate{
         let token = pushCredentials.token.map { String(format: "%02.2hhx", $0) }.joined()
         debugPrint("Push credentials updated \(token), you should send them to your backend system")
     }
+}
+
+```
+
+## Call Window
+
+Starting from version 1.2.0 we introduced a [UIWindow](https://developer.apple.com/documentation/uikit/uiwindow) subclass you can use to present the call UI in front of any content your application is displaying. 
+The migration process to using the BDKCallWindow instead of the BDKCallViewController is straightfoward. The BDKCallWindow has the same public interface of the view controller, so you should have to make very little  changes in your code.
+Let's begin with some code, shall we?
+
+In the previous versions of the SDK whenever you had to present the Bandyer Call UI, whether for an incoming call, an outgoing call or a call initiated from an URL, you had to instantiate a BDKCallViewController, provide it a configuration object and the present it modally on your presenting view controller, like so:
+
+```objective-c
+- (void)presentCallViewController:(id<BDKIntent>)intent
+{
+	BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
+	
+	NSURL *url = [NSURL fileURLWithPath:[[NSBundle mainBundle]
+	                                     pathForResource:@"SampleVideo_640x360_10mb" ofType:@"mp4"]];
+	config.fakeCapturerFileURL = url;
+	
+	    
+	BDKCallViewController *controller = [[BDKCallViewController alloc] init];
+	controller.delegate = self;
+	[controller setConfiguration:config];
+	[controller handleIntent:intent];
+	
+	[self presentViewController:controller animated:YES completion:NULL];
+}
+```
+```swift
+func presentCallViewController(intent: BDKIntent) {
+    let config = CallViewControllerConfiguration()
+    
+    let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4")
+    guard let path = filePath else {
+        fatalError("The fake file for the file capturer could not be found")
+    }
+
+    config.fakeCapturerFileURL = URL(fileURLWithPath:path)
+
+    let controller = CallViewController()
+    controller.delegate = self
+    controller.setConfiguration(config)
+    controller.handle(intent: intent)
+    
+    present(controller, animated: true, completion: nil)
+}
+```
+
+Using the call window is almost identical, but we use the window instead of the view controller 
+
+```objective-c
+- (void)presentCallWindow:(id<BDKIntent>)intent 
+{
+    [self createCallWindowIfNeeded];
+    
+    BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
+    NSURL *url = [NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SampleVideo_640x360_10mb" ofType:@"mp4"]];
+    config.fakeCapturerFileURL = url;
+
+    [self.callWindow setConfiguration:config];
+    
+    [self.callWindow shouldPresentCallViewControllerWithIntent:intent completion:^(BOOL succeeded) {
+		
+    }];
+}
+
+- (void)createCallWindowIfNeeded
+{
+    //You must keep only one reference to the call window in order to avoid the reset of BDKCallViewController.
+    if (self.callWindow)
+    {
+        return;
+    }
+
+    //Please be sure to have in memory only one instance of BDKCallWindow, otherwise an exception will be thrown.
+    if (BDKCallWindow.instance)
+    {
+        self.window = BDKCallWindow.instance;
+    } else
+    {
+        self.window = [[BDKCallWindow alloc] init];
+    }
+
+    self.window.callDelegate = self;
+}
+
+//-------------------------------------------------------------------------------------------
+#pragma mark - Call window delegate
+//-------------------------------------------------------------------------------------------
+
+- (void)callWindowDidFinish:(BDKCallWindow *)window
+{
+	self.callWindow.hidden = YES;
+}
+
+- (void)callWindow:(BDKCallWindow *)window openChatWith:(BCHOpenChatIntent *)intent
+{
+	self.callWindow.hidden = YES;
+
+
+   //Present the chat interface [...]
+}
+
+```
+
+```swift
+lazy var callWindow: CallWindow = {
+    var window: CallWindow
+    if CallWindow.instance != nil {
+        window = CallWindow.instance!
+    } else {
+        window = CallWindow()
+    }
+    window.callDelegate = self
+    return window
+}()
+
+func presentCallWindow(intent: BDKIntent){
+    let config = CallViewControllerConfiguration()
+
+    let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4")
+
+    guard let path = filePath else {
+        fatalError("The fake file for the file capturer could not be found")
+    }
+
+    config.fakeCapturerFileURL = URL(fileURLWithPath:path)
+
+    callWindow.setConfiguration(config)
+    callWindow.shouldPresentCallViewController(intent: intent) { success in
+
+    }
+}
+
+//MARK: Call window delegate
+
+func callWindowDidFinish(_ window: CallWindow) {
+    window.isHidden = true
+}
+
+func callWindow(_ window: CallWindow, openChatWith intent: OpenChatIntent) {
+	//Present the chat interface [...]
 }
 
 ```
