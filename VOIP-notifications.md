@@ -5,7 +5,7 @@ Enabling VoIP push notifications is the only way your users can receive incoming
 This guide shows you how to enable VoIP push notifications with the BandyerSDK version 1.2.0
 If you need the guide for the previous versions of the BandyerSDK please refer to old revisions of this guide.
 
-## Table of Contents:
+## Table of Contents:
 
 - [Requirements](#requirements)
 - [The server side](#the-server-side)
