@@ -989,7 +989,7 @@ To enable this feature, you must use the new MessageNotificationController class
 ```
 
 ```swift
-//Reference the controller inside your view controller amd init it
+//Reference the controller inside your view controller and init it
 private let messageNotificationController = MessageNotificationController() 
 
 //Setup it inside viewDidLoad
@@ -1015,9 +1015,7 @@ override func viewWillAppear(_ animated: Bool) {
 
 //MARK: Message notification controller delegate
 
-extension ChannelViewController: MessageNotificationControllerDelegate {
-    public func messageNotificationController(_ controller: MessageNotificationController, didTouch notification: ChatNotification) {
-        //Present ChannelViewController
-    }
+public func messageNotificationController(_ controller: MessageNotificationController, didTouch notification: ChatNotification) {
+    //Present ChannelViewController
 }
 ```
