@@ -8,8 +8,6 @@ Table of contents:
 
 This guide discusses migration from BandyerSDK version 1.1.x to version 1.2.0
 
-**RELEASE NOTES**
-
 ## VoIP Push Notifications
 
 In order to accomodate requirements changes in the iOS 13.0 SDK the BandyerSDK version 1.2.0 changes the way VoIP push notifications are handled.
@@ -709,7 +707,7 @@ In order to start the Chat Client, you need to call the start method of the chat
 BandyerSDK.instance().chatClient.start("current user alias")
 ```
 
-You can subscribe/unsubscrive to chat client lifecycle adding (and removing) the subscriber to the subscribers, following this snippet:
+You can subscribe/unsubscribe to chat client lifecycle adding (and removing) the subscriber to the subscribers, following this snippet:
 
 ```objective-c
 //Subscribing
@@ -723,47 +721,47 @@ You can subscribe/unsubscrive to chat client lifecycle adding (and removing) the
 
 - (void)chatClientWillStart:(id <BCHChatClient>)client
 {
-	//Invoked when the chat client will start.
+    //Invoked when the chat client will start.
 }
 
 - (void)chatClientDidStart:(id <BCHChatClient>)client
 {
-	//Invoked when the chat client is started successfully and it is connected to Bandyer platform.
+    //Invoked when the chat client is started successfully and it is connected to Bandyer platform.
 }
 
 - (void)chatClientWillPause:(id <BCHChatClient>)client
 {
-	//Invoked when the chat client will pause.
+    //Invoked when the chat client will pause.
 }
 
 - (void)chatClientDidPause:(id <BCHChatClient>)client
 {
-	//Invoked when the chat client did pause.
+    //Invoked when the chat client did pause.
 }
 
 - (void)chatClientWillStop:(id <BCHChatClient>)client
 {
-	//Invoked when the chat client will stop.
+    //Invoked when the chat client will stop.
 }
 
 - (void)chatClientDidStop:(id <BCHChatClient>)client
-{
-	//Invoked when the chat client is stopped.
+{ 
+    //Invoked when the chat client is stopped.
 }
 
 - (void)chatClientWillResume:(id <BCHChatClient>)client
 {
-	//Invoked when the chat client is starting to resume.
+    //Invoked when the chat client is starting to resume.
 }
 
 - (void)chatClientDidResume:(id <BCHChatClient>)client
 {
-	//Invoked when the chat client did resume successfully.
+    //Invoked when the chat client did resume successfully.
 }
 
 - (void)chatClient:(id <BCHChatClient>)client didFailWithError:(NSError *)error
 {
-	//Invoked when the chat client fails because of a fatal error.
+    //Invoked when the chat client fails because of a fatal error.
 }
 
 ```
@@ -777,38 +775,38 @@ BandyerSDK.instance().chatClient.remove(observer: self)
 //MARK: Chat Client observer
 
 public func chatClientWillStart(_ client: BCHChatClient) {
-	//Invoked when the chat client will start.
+     //Invoked when the chat client will start.
 }
 
 public func chatClientDidStart(_ client: BCHChatClient) {
-	//Invoked when the chat client is started successfully and it is connected to Bandyer platform.
+     //Invoked when the chat client is started successfully and it is connected to Bandyer platform.
 }
 
 public func chatClientWillPause(_ client: BCHChatClient) {
-	//Invoked when the chat client will pause.
+     //Invoked when the chat client will pause.
 }
 
 public func chatClientDidPause(_ client: BCHChatClient) {
-	//Invoked when the chat client did pause.
+     //Invoked when the chat client did pause.
 }
 
 public func chatClientWillStop(_ client: BCHChatClient) {
-	//Invoked when the chat client will stop.
+     //Invoked when the chat client will stop.
 }
 
 public func chatClientDidStop(_ client: BCHChatClient) {
-	//Invoked when the chat client is stopped.
+     //Invoked when the chat client is stopped.
 }
 
 public func chatClientWillResume(_ client: BCHChatClient) {
-	//Invoked when the chat client is starting to resume.
+     //Invoked when the chat client is starting to resume.
 }
 
 public func chatClientDidResume(_ client: BCHChatClient) {
-	//Invoked when the chat client did resume successfully.
+     //Invoked when the chat client did resume successfully.
 }
 
 public func chatClient(_ client: BCHChatClient, didFailWithError error: Error) {
-	//Invoked when the chat client fails because of a fatal error.
+     //Invoked when the chat client fails because of a fatal error.
 }
 ```
