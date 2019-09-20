@@ -165,7 +165,7 @@ Let's pretend you have some code in your AppDelegate that looks like the followi
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	//Application setup code [...]
+    //Application setup code [...]
     return YES;
 }
 
@@ -267,7 +267,7 @@ After updating to version 1.2.0, your code should look like the following:
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	//Application setup code [...]
+    //Application setup code [...]
     return YES;
 }
 
@@ -276,7 +276,7 @@ After updating to version 1.2.0, your code should look like the following:
 // This is the only method that must be left untouched of your PKPushRegistryDelegate
 - (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
 {
- 	//Send the device push token to your back-end system.
+    //Send the device push token to your back-end system.
     NSLog(@"Updated push credentials %@", pushCredentials.token);
 }
 
@@ -335,7 +335,7 @@ Same as before let's pretend you configure the BandyerSDK in your AppDelegate li
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	BDKEnvironment *env = BDKEnvironment.sandbox;
+    BDKEnvironment *env = BDKEnvironment.sandbox;
     BDKConfig *config = [BDKConfig new];    
     config.environment = env;
     config.callKitEnabled = YES;
@@ -344,7 +344,7 @@ Same as before let's pretend you configure the BandyerSDK in your AppDelegate li
 
     [BandyerSDK.instance initializeWithApplicationId:@"YOUR_APP_ID" config:config];
 
-	//Other configuration code [...]    
+    //Other configuration code [...]    
 
     return YES;
 }
@@ -410,7 +410,7 @@ After updating to version 1.2.0, your configuration code should look like this:
 
     [BandyerSDK.instance initializeWithApplicationId:@"YOUR_APP_ID" config:config];
 
-	//Other configuration code [...]    
+    //Other configuration code [...]    
 
     return YES;
 }
@@ -435,11 +435,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         config.nativeUILocalizedName = "My wonderful app"
         config.nativeUITemplateIconImageData = UIImage(named: "callkit-icon")?.pngData()
 			
-		//Here we are telling the BandyerSDK which object must be called when device push tokens are updated
-	    config.pushRegistryDelegate = self
+	//Here we are telling the BandyerSDK which object must be called when device push tokens are updated
+	config.pushRegistryDelegate = self
 	    
-	    //Here we are telling the BandyerSDK where to look for the expected payload in the push notification dictionary payload 
-	    config.notificationPayloadKeyPath = "custom.data" //This value is fake, it depends on how the notification payload is embedded in the push notification dictionary from your back-end system
+	//Here we are telling the BandyerSDK where to look for the expected payload in the push notification dictionary payload 
+	config.notificationPayloadKeyPath = "custom.data" //This value is fake, it depends on how the notification payload is embedded in the push notification dictionary from your back-end system
 
         BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
         
@@ -470,7 +470,7 @@ The final result should something that looks like this:
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	BDKConfig *config = [BDKConfig new];    
+    BDKConfig *config = [BDKConfig new];    
     config.environment = BDKEnvironment.sandbox;
     config.callKitEnabled = YES;
     config.nativeUILocalizedName = @"My wonderful app";
@@ -484,7 +484,7 @@ The final result should something that looks like this:
 
     [BandyerSDK.instance initializeWithApplicationId:@"YOUR_APP_ID" config:config];
 
-	//Application setup code [...]
+    //Application setup code [...]
     return YES;
 }
 
@@ -493,7 +493,7 @@ The final result should something that looks like this:
 // This is the only method that must be left untouched of your PKPushRegistryDelegate
 - (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
 {
- 	//Send the device push token to your back-end system.
+    //Send the device push token to your back-end system.
     NSLog(@"Updated push credentials %@", pushCredentials.token);
 }
 
@@ -518,11 +518,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         config.nativeUILocalizedName = "My wonderful app"
         config.nativeUITemplateIconImageData = UIImage(named: "callkit-icon")?.pngData()
 			
-		//Here we are telling the BandyerSDK which object must be called when device push tokens are updated
-	    config.pushRegistryDelegate = self
+	//Here we are telling the BandyerSDK which object must be called when device push tokens are updated
+	config.pushRegistryDelegate = self
 	    
-	    //Here we are telling the BandyerSDK where to look for the expected payload in the push notification dictionary payload 
-	    config.notificationPayloadKeyPath = "custom.data" //This value is fake, it depends on how the notification payload is embedded in the push notification dictionary from your back-end system
+	//Here we are telling the BandyerSDK where to look for the expected payload in the push notification dictionary payload 
+	config.notificationPayloadKeyPath = "custom.data" //This value is fake, it depends on how the notification payload is embedded in the push notification dictionary from your back-end system
 
         BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
     
@@ -555,19 +555,17 @@ In the previous versions of the SDK whenever you had to present the Bandyer Call
 ```objective-c
 - (void)presentCallViewController:(id<BDKIntent>)intent
 {
-	BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-	
-	NSURL *url = [NSURL fileURLWithPath:[[NSBundle mainBundle]
+    BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
+    NSURL *url = [NSURL fileURLWithPath:[[NSBundle mainBundle]
 	                                     pathForResource:@"SampleVideo_640x360_10mb" ofType:@"mp4"]];
-	config.fakeCapturerFileURL = url;
-	
+    config.fakeCapturerFileURL = url;
 	    
-	BDKCallViewController *controller = [[BDKCallViewController alloc] init];
-	controller.delegate = self;
-	[controller setConfiguration:config];
-	[controller handleIntent:intent];
-	
-	[self presentViewController:controller animated:YES completion:NULL];
+    BDKCallViewController *controller = [[BDKCallViewController alloc] init];
+    controller.delegate = self;
+    [controller setConfiguration:config];
+    [controller handleIntent:intent];
+
+    [self presentViewController:controller animated:YES completion:NULL];
 }
 ```
 ```swift
@@ -634,14 +632,12 @@ Using the call window is almost identical, but we use the window instead of the 
 
 - (void)callWindowDidFinish:(BDKCallWindow *)window
 {
-	self.callWindow.hidden = YES;
+    self.callWindow.hidden = YES;
 }
 
 - (void)callWindow:(BDKCallWindow *)window openChatWith:(BCHOpenChatIntent *)intent
 {
-	self.callWindow.hidden = YES;
-
-
+    self.callWindow.hidden = YES;
    //Present the chat interface [...]
 }
 
@@ -683,7 +679,7 @@ func callWindowDidFinish(_ window: CallWindow) {
 }
 
 func callWindow(_ window: CallWindow, openChatWith intent: OpenChatIntent) {
-	//Present the chat interface [...]
+    //Present the chat interface [...]
 }
 
 ```
