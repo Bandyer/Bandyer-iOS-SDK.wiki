@@ -21,8 +21,6 @@ The Bandyer iOS SDK has built-in support for [CallKit](https://developer.apple.c
 - [CallKit](https://developer.apple.com/documentation/callkit) framework has been introduced in iOS 10.0, so it can be used from iOS 10.0 onward. 
 - Requires you to specify some background application modes in your app configuration.
 
-  Second, the iOS call UI requires [CallKit](https://developer.apple.com/documentation/callkit) clients to provide call parties information to be shown to the end user when making a call or when an incoming call is received. In this document we are going to guide you through the steps that must be taken in order to enable [CallKit](https://developer.apple.com/documentation/callkit) in the Bandyer SDK.
-
 ## Application Setup
 
 The following steps will guide you through the configuration of your app to enable CallKit support in the BandyerSDK.
