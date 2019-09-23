@@ -1,5 +1,3 @@
-# CallKit
-
 The Bandyer iOS SDK has built-in support for [CallKit](https://developer.apple.com/documentation/callkit) framework. The SDK leverages the power of [CallKit](https://developer.apple.com/documentation/callkit) framework allowing your app to seamlessly integrate with the iOS call system. The SDK will take care of interfacing with [CallKit](https://developer.apple.com/documentation/callkit) framework without you to know how it works or that it exists at all. Well, sort of... there are a few caveats that must be taken into account.
 
 ## Table of Contents:
