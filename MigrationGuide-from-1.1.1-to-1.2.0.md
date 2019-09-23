@@ -1,12 +1,10 @@
-# 1.2.0 Migration Guide
+This guide discusses migration from BandyerSDK version 1.1.x to version 1.2.0
 
-Table of contents:
+## Table of contents:
 
 - [VoIP push notifications](#voip-push-notifications)
 - [Call window](#call-window)
 - [Chat](#chat)
-
-This guide discusses migration from BandyerSDK version 1.1.x to version 1.2.0
 
 ## VoIP Push Notifications
 
