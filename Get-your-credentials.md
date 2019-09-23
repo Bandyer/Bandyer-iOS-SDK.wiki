@@ -1,0 +1,2 @@
+Before you can start integrating the Bandyer SDK in your app, you first need to obtain the credentials that will grant you access to the Bandyer platform. 
+Please, contact our sales department at info@bandyer.com to get your credentials. 
