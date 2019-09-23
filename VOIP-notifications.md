@@ -11,6 +11,7 @@ If you need the guide for the previous versions of the BandyerSDK please refer t
 	- [SDK configuration](#sdk-configuration)
 	- [Getting the device push token](#getting-the-device-push-token)
 	- [Notification payload key path](#notification-payload-key-path)
+- [Sample apps](#sample-apps)
 
 ## Requirements
 
@@ -153,3 +154,8 @@ The Bandyer cares about information in the following format:
     }
 }
 ```
+
+## Sample apps
+
+We created two apps, one in [objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example) and one in [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example) to show you how to integrate the BandyerSDK with support for VoIP push notifications in your app. The two apps show you how to enable CallKit and VoIP push notifications because they go hand to hand. Starting from iOS 13, VoIP push notifications require CallKit to work.
+
