@@ -1,6 +1,4 @@
-# VoIP Push Notifications
-
-Enabling VoIP push notifications is the only way your users can receive incoming calls while your application is not active in the foreground or terminated altogether. In this document we will guide you through the steps needed to enable and support VoIP notifications in your app.
+Enabling VoIP push notifications is the only way your users can receive incoming calls while your application is not active in the foreground or suspended. In this document we will guide you through the steps needed to enable and support VoIP notifications in your app.
 
 This guide shows you how to enable VoIP push notifications with the BandyerSDK version 1.2.0
 If you need the guide for the previous versions of the BandyerSDK please refer to old revisions of this guide.
