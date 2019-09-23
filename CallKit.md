@@ -13,6 +13,7 @@ The Bandyer iOS SDK has built-in support for [CallKit](https://developer.apple.c
 	- [Contact Handles](#contact-handles)
 	- [Video Button](#video-button)
 - [Opt-out CallKit](#opt-out-callkit)
+- [Sample apps](#sample-apps)
 
 ## Requirements
 
@@ -450,3 +451,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```  
 
 > If your app is targeting iOS 9.0 CallKit support is not available. CallKit framework is available from iOS 10.0.  
+
+## Sample apps
+
+We created two sample apps, one in [objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example) and one in [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example) to show you how to integrate the BandyerSDK in your app with CallKit support enabled.
