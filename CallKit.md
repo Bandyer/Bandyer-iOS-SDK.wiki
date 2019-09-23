@@ -443,11 +443,13 @@ If you choose to opt-out CallKit altoghether, you can do so telling the BandyerS
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	config.callKitEnabled = NO;
+    config.callKitEnabled = NO;
 }
 ```
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     config.isCallKitEnabled = false
 }
+
+If your app is targeting iOS 9.0 CallKit support is not available. CallKit framework is available from iOS 10.0.  
 ```  
