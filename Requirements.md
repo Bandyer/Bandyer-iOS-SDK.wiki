@@ -39,9 +39,9 @@ The SDK also requires you to link your app against the following frameworks if y
 
 Several third-party libraries are used within BandyerSDK, and must be linked and refenced in order to make your app compile and link without errors:
 
-1. [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift) version >= 14.0
-2. [Starscream](https://github.com/daltoniam/starscream) version >= 3.0.6
-3. [TwilioChatClient](https://www.twilio.com/chat) version >= 2.4.6
+1. [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift) version >= 15.1
+2. [Starscream](https://github.com/daltoniam/starscream) version >= 3.1.0
+3. [TwilioChatClient](https://www.twilio.com/chat) version >= 2.6.2
 
 ## Permissions
 
