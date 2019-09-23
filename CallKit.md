@@ -101,49 +101,49 @@ Let's pretend, we are configuring the Bandyer SDK in the `UIApplicationDelegate`
 ```
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config = BDKConfig()
-        config.environment = .production
+    let config = BDKConfig()
+    config.environment = .production
         
-        //On iOS 10 and above this statement is not needed, the default configuration object
-        //enables CallKit by default, it is here for completeness sake
-        config.isCallKitEnabled = true
+    //On iOS 10 and above this statement is not needed, the default configuration object
+    //enables CallKit by default, it is here for completeness sake
+    config.isCallKitEnabled = true
         
-        //The following statement is going to change the name of the app that is going to be shown by the system call UI.
-        //If you don't set this value during the configuration, the SDK will look for to the value of the
-        //CFBundleDisplayName key (or the CFBundleName, if the former is not available) found in your App Info.plist
+    //The following statement is going to change the name of the app that is going to be shown by the system call UI.
+    //If you don't set this value during the configuration, the SDK will look for to the value of the
+    //CFBundleDisplayName key (or the CFBundleName, if the former is not available) found in your App Info.plist
         
-        config.nativeUILocalizedName = "My wonderful app"
+    config.nativeUILocalizedName = "My wonderful app"
         
-        //The following statement is going to change the ringtone used by the system call UI when an incoming call
-        //is received. You should provide the name of the sound resource in the app bundle that is going to be used as
-        //ringtone. If you don't set this value, the SDK will use the default system ringtone.
+    //The following statement is going to change the ringtone used by the system call UI when an incoming call
+    //is received. You should provide the name of the sound resource in the app bundle that is going to be used as
+    //ringtone. If you don't set this value, the SDK will use the default system ringtone.
         
-        config.nativeUIRingToneSound = @"MyRingtoneSound";
+    config.nativeUIRingToneSound = @"MyRingtoneSound";
         
-        //The following statements are going to change the app icon shown in the system call UI. When the user answers
-        //a call from the lock screen or when the app is not in foreground and a call is in progress, the system
-        //presents the system call UI to the end user. One of the buttons gives the user the ability to get back into your
-        //app. The following statements allows you to change that icon.
-        //Beware, the configuration object property expects the image as an NSData object. You must provide a side
-        //length 40 points square png image.
-        //It is highly recommended to set this property, otherwise a "question mark" icon placeholder is used instead.
+    //The following statements are going to change the app icon shown in the system call UI. When the user answers
+    //a call from the lock screen or when the app is not in foreground and a call is in progress, the system
+    //presents the system call UI to the end user. One of the buttons gives the user the ability to get back into your
+    //app. The following statements allows you to change that icon.
+    //Beware, the configuration object property expects the image as an NSData object. You must provide a side
+    //length 40 points square png image.
+    //It is highly recommended to set this property, otherwise a "question mark" icon placeholder is used instead.
         
-        let callKitIcon = UIImage(named: "callkit-icon")
-        config.nativeUITemplateIconImageData = callKitIcon?.pngData()
+    let callKitIcon = UIImage(named: "callkit-icon")
+    config.nativeUITemplateIconImageData = callKitIcon?.pngData()
 
-        //The following statement is going to tell CallKit the app supports email address as handles for contacts
-        //For a complete list of handle types see https://developer.apple.com/documentation/callkit/cxhandle/handletype
-        let handleTypes: Set<NSNumber> = [NSNumber(value: CXHandle.HandleType.emailAddress.rawValue)]
-        config.supportedHandleTypes = handleTypes
+    //The following statement is going to tell CallKit the app supports email address as handles for contacts
+    //For a complete list of handle types see https://developer.apple.com/documentation/callkit/cxhandle/handletype
+    let handleTypes: Set<NSNumber> = [NSNumber(value: CXHandle.HandleType.emailAddress.rawValue)]
+    config.supportedHandleTypes = handleTypes
         
-        //The following statement is going to tell the BandyerSDK which handle provider must use to translate caller or callee user alias into CXHandle objects
-        //CXHandle objects are used by CallKit to show user information in the system UI when a call is in progress
-        config.handleProvider = MyHandleProvider()
+    //The following statement is going to tell the BandyerSDK which handle provider must use to translate caller or callee user alias into CXHandle objects
+    //CXHandle objects are used by CallKit to show user information in the system UI when a call is in progress
+    config.handleProvider = MyHandleProvider()
 
-        BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
+    BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
                 
-        return true
-    }
+    return true
+}
 ```
 ### Localized App Name
 
@@ -152,7 +152,7 @@ In order to show a localized application name in the system UI, you should provi
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-  	[...]
+    [...]
 
     config.nativeUILocalizedName = @"My Wonderful App";
 
@@ -185,7 +185,7 @@ If you want to show an icon for that button, you must tell the BandyerSDK which 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-  	[...]
+    [...]
 
     UIImage *callKitIconImage = [UIImage imageNamed:@"callkit-icon"];
     config.nativeUITemplateIconImageData = UIImagePNGRepresentation(callKitIconImage);
@@ -197,7 +197,7 @@ If you want to show an icon for that button, you must tell the BandyerSDK which 
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
     [...]
     
-	let callKitIcon = UIImage(named: "callkit-icon")
+    let callKitIcon = UIImage(named: "callkit-icon")
     config.nativeUITemplateIconImageData = callKitIcon?.pngData()
     
     [...] 
@@ -218,9 +218,9 @@ When an incoming call is received CallKit will play the default system ringtone 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-  	[...]
+    [...]
 
-	config.nativeUIRingToneSound = @"MyRingtoneSound";
+    config.nativeUIRingToneSound = @"MyRingtoneSound";
 
     [...]   
 }
@@ -230,12 +230,11 @@ When an incoming call is received CallKit will play the default system ringtone 
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
     [...]
     
-	config.nativeUIRingToneSound = "MyRingtoneSound"
+    config.nativeUIRingToneSound = "MyRingtoneSound"
     
     [...] 
 }
 ```
-
 
 ### Contact Handles
 
@@ -353,7 +352,7 @@ The following code will show you how to handle those intents.
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	[...]
+    [...]
 
     return YES;
 }
@@ -364,7 +363,7 @@ The following code will show you how to handle those intents.
     {
         if ([userActivity.interaction.intent isKindOfClass:INStartCallIntent.class])
         {
-        	  //It is up to you to get the Bandyer view controller
+            //It is up to you to get the Bandyer view controller
             BDKCallViewController *callViewController = [self getTheCallViewController];
 
             [callViewController handleINStartCallIntent:(INStartCallIntent *) userActivity.interaction.intent];
@@ -377,7 +376,7 @@ The following code will show you how to handle those intents.
         {
             if ([userActivity.interaction.intent isKindOfClass:INStartVideoCallIntent.class])
             {
-            	  //It is up to you to get the Bandyer view controller
+            	 //It is up to you to get the Bandyer view controller
                 BDKCallViewController *callViewController = [self getTheCallViewController];
 
                 [callViewController handleINStartVideoCallIntent:(INStartVideoCallIntent *) userActivity.interaction.intent];
@@ -405,14 +404,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     
-		  [...]        
+        [...]        
         return true
     }    
 }
 
 extension AppDelegate {
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
-		 if #available(iOS 13.0, *){
+        if #available(iOS 13.0, *){
             if userActivity.interaction?.intent is INStartCallIntent{
                 let callController = getCallViewController()
                 
