@@ -1,9 +1,9 @@
-# Getting started
-
-To begin making calls to the Bandyer platform, you need first to obtain credentials for your app. In order to do so, you must contact our sales department. Head over to our [website](#https://www.bandyer.com) or contact us at <mailto:info@bandyer.com>.
+This guide will show you the basic steps you need to make in order to integrate the BandyerSDK in your iOS app. From now on we are assuming you already have obtained your Bandyer credentials, you have read the previous "getting started" guides.
 
 ## SDK configuration
-Once you obtained your credentials, you must set up and initialize the sdk singleton in your app. Below, we are going to show you how to initialize the sdk singleton in your AppDelegate, but you can initialize it wherever you want to.
+The first thing we need to do in order to use the BandyerSDK is configuring and initializing it. In the code samples below, we are going to initialize the BandyerSDK in our sample AppDelegate. We do it there for convenience but you are not required to do so, you can initialize the BandyerSDK in any point of your code, just make sure to do it only once.
+ 
+You must create a configuration object the SDK will read to configure itself during initialization. Once this object is created you should start setting the environment in which the SDK will run. In the following examples we tell the SDK to connect to the sandbox environment.
 
 ``` objective-c
 //Import the sdk umbrella header
@@ -11,16 +11,22 @@ Once you obtained your credentials, you must set up and initialize the sdk singl
 
 @implementation AppDelegate
 
-#define APP_ID @"PUT_YOUR_APP_ID_HERE"
-
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	 //The default environment is production
-    BDKEnvironment *env = BDKEnvironment.sandbox;
+	//The sdk needs a configuration object where it is specified which environment the sdk should work in
     BDKConfig *config = [BDKConfig new];
-    config.environment = env;
+    
+    //Here we are telling the SDK we want to work in a sandbox environment.
+    //Beware the default environment is production, we strongly recommend to test your app in a sandbox environment. 
+    config.environment = BDKEnvironment.sandbox;
+    
+    //Here we are disabling CallKit support for the moment.
+    config.callKitEnabled = NO;
 
-    [BandyerSDK.instance initializeWithApplicationId:APP_ID config:config];
+    //Now we are ready to initialize the SDK providing the app id token identifying your app in Bandyer platform.
+    //You must provide the APP_ID you got from our sales departement
+
+    [BandyerSDK.instance initializeWithApplicationId:@"PUT YOUR APP ID HERE" config:config];
 
     return YES;
 }
@@ -28,111 +34,122 @@ Once you obtained your credentials, you must set up and initialize the sdk singl
 @end
 
 ```
+
+```swift
+import UIKit
+import BandyerSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        
+        //The sdk needs a configuration object where it is specified which environment the sdk should work in
+        let config = BDKConfig()
+
+        //Here we are telling the SDK we want to work in a sandbox environment.
+        //Beware the default environment is production, we strongly recommend to test your app in a sandbox environment.
+        config.environment = .sandbox
+
+        //Here we are disabling CallKit support
+        config.isCallKitEnabled = false
+        
+        //Now we are ready to initialize the SDK providing the app id token identifying your app in Bandyer platform.
+    	 //You must provide the APP_ID you got from our sales departement
+        BandyerSDK.instance().initialize(withApplicationId: "PUT YOUR APP ID HERE", config: config)
+        
+        return true
+    }
+
+}
+```
+
+As you might have noticed, once we set all the flags and configuration needed on the configuration object, we told the SDK to initialize itself providing it an "App Id" and the configuration object created previously. This step, sets up the SDK internally, but you won't start receiving incoming calls nor you can make outgoing calls yet. We must start the call client before we can do anything.
 
 ## Starting the call client
 
-Once the SDK has been initialized, you must start the call client in order to be able to receive incoming calls, or make outgoing calls. Again, we show you how to do it in the AppDelegate, but you can do it wherever you want to.
+Once the SDK has been initialized, you must start the call client in order to be able to receive incoming calls, or make outgoing calls. The call client is the object responsible for connecting to the Bandyer platform, and for making and receiving calls. 
+To start the call client you must call the "start" method on it providing the "user alias" of the user that is connecting to the Bandyer platform. 
+Beware the "user alias" it's an identifier identifying a particular user on the Bandyer platform; the user alias must exist on the Bandyer platform otherwise the call client won't be able to connect and authenticate with our servers. So do not try to start the client with a dummy value. 
+
+Let's pretend we are writing an app that has some kind of authentication mechanism. After we have authenticated our user (either she/he has provided hers/his authentication credential on a login screen or we resumed her/his user session) we show her/him our wonderful app main screen. There we are going to start the call client, listening for its events.  
 
 ```objective-c
-//Import the SDK umbrella header
-#import <BandyerSDK/BandyerSDK.h>
+@implementation MainViewController
 
-@implementation AppDelegate
-
-#define APP_ID @"PUT_YOUR_APP_ID_HERE"
-
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+- (void)viewDidLoad
 {
-	 //The default environment is production
-    BDKEnvironment *env = BDKEnvironment.sandbox;
-    BDKConfig *config = [BDKConfig new];
-    config.environment = env;
+    [super viewDidLoad];
 
-    [BandyerSDK.instance initializeWithApplicationId:APP_ID config:config];
-    
-    //Before starting the call client, you should register as an observer 
-    //in order to receive notifications about the call client changing state or 
-    //when an incoming call has been received
+    //We are registering as a call client observer in order to be notified when the client changes its state.
+    //We are also providing the main queue telling the SDK onto which queue should notify the observer provided,
+    //otherwise the SDK will notify the observer onto its background internal queue.
     [BandyerSDK.instance.callClient addObserver:self queue:dispatch_get_main_queue()];
-    
-    //In order to start the call client you must provide a user alias identifying the 
-    //user in Bandyer platform. 
-    [BandyerSDK.instance.callClient start:@"PUT_YOUR_USER_ALIAS_HERE"];
 
-    return YES;
+    //Then we start the call client providing the "user alias" of the user selected.
+    [BandyerSDK.instance.callClient start:@"PUT THE USER ALIAS HERE"];
 }
-
-// Call client observer method
-- (void)callClientDidStart:(id <BCXCallClient>)client
-{
-	//When this method is invoked your app is ready to receive or make calls.
-}
-
 
 @end
 
 ```
-When the call client notifies its observers that it has started, your app is ready to receive incoming calls or make outgoing calls.
 
-## Making an outgoing call
+```swift
 
-In order to make an outgoing call, you must instantiate a `BDKCallViewController`, either programmatically or via storyboard, and hand it a `BDKMakeCallIntent`. The following snippet shows you how to do it, we are pretending this snippet is used in a view controller.
+class MainViewController: UIViewController {
 
-```objective-c
+	override func viewDidLoad() {
+        super.viewDidLoad()
 
-// 1 - First we create a configuration object for the controller. This object can be used to customize the behaviour of the view controller we are about to create.
-BDKCallViewControllerConfiguration *config = [[BDKCallViewControllerConfiguration alloc] init];
+        //We are registering as a call client observer in order to be notified when the client changes its state.
+        //We are also providing the main queue telling the SDK onto which queue should notify the observer provided,
+        //otherwise the SDK will notify the observer onto its background internal queue.
+        BandyerSDK.instance().callClient.add(observer: self, queue: .main)
 
-// 2 - Then we create the view controller. You are not constrained to create it programmatically, you might want to create it in your storyboard for example.
-BDKCallViewController *controller = [[BDKCallViewController alloc] init];
-
-// 3 - We register as the view controller delegate, in order to be notified when we should dismiss it.
-controller.delegate = self;
-
-// 4 - We pass the configuration object to the view controller before the controller's view has been loaded.
-[controller setConfiguration:config];
-
-// 5 - We make the intent object which will encapsulate all the data needed to start an outgoing call.
-BDKMakeCallIntent *intent = [BDKMakeCallIntent intentWithCallee:@[@"callee1",@"callee2"] type:BDKAudioVideoCallType record:NO maximumDuration:0];
-
-// 6 - We signal the view controller that it should handle the intent provided. We must provide an intent before the view controller's view has been loaded.
-[controller handleIntent:self.intent];
-
-// 7 - Finally, we present the view controller.
-[self presentViewController:controller animated:YES completion:NULL];
-
-``` 
-It should be noted that the client must be **started** and in `running` state before an outgoing call can be made.
-
-## Receiving Incoming calls
-
-Incoming calls can be received while the application is in foreground and active, or when the application is not active in background or suspended. In the former case the sdk client will receive an incoming call event when it is connected with Bandyer back-end server. In the latter case, it will receive a VOIP notification through APNS (more on this later). It does worth noting that handling voip notifications requires you to setup communication with APNS from your back-end system, which is beyond the scope of this document. We will show you only how to handle VOIP notifications on client side on a dedicated section of this document. 
-Here, we are going to show you how to handle incoming call while the app is in foreground and active.
-
-```objective-c
-- (void)callClient:(id <BCXCallClient>)client didReceiveIncomingCall:(id <BCXCall>)call
-{
-	// 1 - First we create a configuration object for the controller. This object can be used to customize the behaviour of the view controller we are about to create.
-	BDKCallViewControllerConfiguration *config = [[BDKCallViewControllerConfiguration alloc] init];
-	
-	// 2 - Then we create the view controller. You are not constrained to create it programmatically, you might want to create it in your storyboard for example.
-	BDKCallViewController *controller = [[BDKCallViewController alloc] init];
-	
-	// 3 - We register as the view controller delegate, in order to be notified when we should dismiss it.
-	controller.delegate = self;
-	
-	// 4 - We pass the configuration object to the view controller before the controller's view has been loaded.
-	[controller setConfiguration:config];
-	
-	// 5 - We make an incoming call intent object 
-	BDKIncomingCallHandlingIntent *intent = [[BDKIncomingCallHandlingIntent alloc] init];
-	
-	// 6 - We signal the view controller that it should handle the intent provided. We must provide an intent before the view controller's view has been loaded.
-	[controller handleIntent:self.intent];
-	
-	// 7 - Finally, we present the view controller.
-	[self presentViewController:controller animated:YES completion:NULL];
+        //Then we start the call client providing the "user alias" of the user selected.        
+        BandyerSDK.instance().callClient.start("PUT THE USER ALIAS HERE")
+    }
 }
 
-``` 
-It should be noted that the client must be **started** and in `running` state before an incoming call can be answered.
+```
+As you might have noticed we done two things: we started the call client calling the "start" method on it, but first we registered as a client observer. Any action requested to the call client will be executed asynchronously on a private background queue, so in order to be notified when the client changes it state or when an event is received the first thing you must do is subscribe as a client observer.
+
+## Responding to call client events
+
+The call client will notify its observers anytime it changes its state or when an incoming call has been received. Let's see if we can connect to Bandyer successfully. We are going to conform the view controller we created to the `BCXCallClientObserver` protocol. When the client starts successfully the `callClientDidStart:` method will be invoked. If an error occurs the `callClient:didFailWithError:` method will be invoked instead.
+
+```objective-c
+
+- (void)callClientDidStart:(id <BCXCallClient>)client
+{
+   NSLog(@"Bandyer call client has started");
+}
+
+- (void)callClient:(id <BCXCallClient>)client didFailWithError:(NSError *)error
+{
+   NSLog(@"Bandyer call client has failed because of error %@", error);   
+}
+
+```
+
+```swift
+extension MainViewController : BCXCallClientObserver{
+    public func callClientDidStart(_ client: BCXCallClient) {
+    	print("Bandyer call client has started")
+    }
+
+    public func callClient(_ client: BCXCallClient, didFailWithError error: Error) {
+    	print("Bandyer call client has failed because of error \(error)")
+    }
+}
+
+```
+
+## Where to go from here
+
+Now that you have a basic implementation that can connect to the Bandyer platform you are ready to start making outgoing calls or receive incoming calls. We also recommend you to take a look at the [call client lifecycle]() guide that will explain you how to respond to the call client state change events.
+
+## What's next
+* [Call client lifecycle]()
+* [Making an outgoing call]()
+* [Receiving an incoming call]()
