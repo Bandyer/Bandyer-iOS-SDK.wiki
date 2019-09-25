@@ -52,7 +52,7 @@ In the following code we are going to show you how to create a `BDKMakeCallInten
 
 - (void)startOutgoingCall:(NSArray<NSString *>*)callee
 {
-	BDKMakeCallIntent *intent = [BDKMakeCallIntent intentWithCallee:callee type:BDKCallTypeAudioVideo];
+    BDKMakeCallIntent *intent = [BDKMakeCallIntent intentWithCallee:callee type:BDKCallTypeAudioVideo];
 }
 
 @end
@@ -61,9 +61,9 @@ In the following code we are going to show you how to create a `BDKMakeCallInten
 ```swift
 class MyViewController: UIViewController {
 
-	func startOutgoingCall(callee: [String]) {
-		let intent = BDKMakeCallIntent(callee: callee, type: .audioVideo)
-	}
+    func startOutgoingCall(callee: [String]) {
+	let intent = BDKMakeCallIntent(callee: callee, type: .audioVideo)
+    }
 }
 ```
 
@@ -86,38 +86,38 @@ The following code will show you these three steps:
 //The call window instance must be created only once and kept alive keeping a reference to it
 - (BDKCallWindow *)callWindow
 {
-	if (!_callWindow)
+    if (!_callWindow)
+    {
+	if (BDKCallWindow.instance)
 	{
-		if (BDKCallWindow.instance)
-		{
-			_callWindow = BDKCallWindow.instance;
-		} else
-		{
-			//This will automatically save the new instance inside BDKCallWindow.instance.
-			_callWindow = [[BDKCallWindow alloc] init];
-		}
-		_callWindow.delegate = self;
+             _callWindow = BDKCallWindow.instance;
+	} else
+	{
+             //This will automatically save the new instance inside BDKCallWindow.instance.
+             _callWindow = [[BDKCallWindow alloc] init];
 	}
-	return _callWindow;	
+	_callWindow.delegate = self;
+    }
+
+    return _callWindow;	
 }
 
 - (void)startOutgoingCall:(NSArray<NSString *>*)callee
 {
-	//First we create the view controller configuration object
+    //First we create the view controller configuration object
     BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
 
     NSURL *url = [NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SIMULATOR MP4 VIDEO" ofType:@"mp4"]];
     config.fakeCapturerFileURL = url;
     
-	//Then we set the configuration object on the call window   
-	[self.callWindow setConfiguration:config];
+    //Then we set the configuration object on the call window   
+    [self.callWindow setConfiguration:config];
 
-	//We create the call intent
-	BDKMakeCallIntent *intent = [BDKMakeCallIntent intentWithCallee:callee type:BDKCallTypeAudioVideo];
+    //We create the call intent
+    BDKMakeCallIntent *intent = [BDKMakeCallIntent intentWithCallee:callee type:BDKCallTypeAudioVideo];
 
-	//Finally, we present the call view controller on the window
-	[self.callWindow shouldPresentCallViewControllerWithIntent:intent completion:^(BOOL succeeded) {
-
+    //Finally, we present the call view controller on the window
+    [self.callWindow shouldPresentCallViewControllerWithIntent:intent completion:^(BOOL succeeded) {
         if (!succeeded)
         {
             UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Warning" message:@"Another call is already in progress." preferredStyle:UIAlertControllerStyleAlert];
@@ -137,47 +137,47 @@ The following code will show you these three steps:
 ```swift
 class MyViewController: UIViewController {
 
-	//The call window instance must be created only once and kept alive keeping a reference to it
-	lazy var callWindow: CallWindow = {
-	    var window: CallWindow
-	    if CallWindow.instance != nil {
-	        window = CallWindow.instance!
-	    } else {
-	        window = CallWindow()
-	    }
-	    window.callDelegate = self
-	    return window
-	}()
-	
-	func startOutgoingCall(callee: [String]) {
-	
-		//First we create the view controller configuration object
-		let config = CallViewControllerConfiguration()
-		let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
-
-		guard let path = filePath else {
-		    fatalError("The fake file for the file capturer could not be found")
-		}
-		
-		config.fakeCapturerFileURL = URL(fileURLWithPath:path)
-		
-		//Then we set the configuration object on the call window
-		callWindow.setConfiguration(config)
-		
-		//We create the call intent
-		let intent = BDKMakeCallIntent(callee: callee, type: .audioVideo)
-		
-		//Finally, we present the call view controller on the window
-		callWindow.shouldPresentCallViewController(intent: intent) { success in
-		    if !success {
-		        let alert = UIAlertController(title: "Warning", message: "Another call is already in progress", preferredStyle: .alert)
-		        let defaultAction = UIAlertAction(title: "Ok", style: .default, action: nil)
-		        alert.addAction(defaultAction)
-		        present(alert, animated: true, completion: nil)
-		    }
-		}
+    //The call window instance must be created only once and kept alive keeping a reference to it
+    lazy var callWindow: CallWindow = {
+        var window: CallWindow
+	if CallWindow.instance != nil {
+	    window = CallWindow.instance!
+	} else {
+	    window = CallWindow()
 	}
 
+	window.callDelegate = self
+	return window
+    }()
+	
+    func startOutgoingCall(callee: [String]) {
+	
+        //First we create the view controller configuration object
+	let config = CallViewControllerConfiguration()
+	let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
+
+	guard let path = filePath else {
+             fatalError("The fake file for the file capturer could not be found")
+	}
+	
+        config.fakeCapturerFileURL = URL(fileURLWithPath:path)
+		
+	//Then we set the configuration object on the call window
+	callWindow.setConfiguration(config)
+		
+	//We create the call intent
+	let intent = BDKMakeCallIntent(callee: callee, type: .audioVideo)
+		
+	//Finally, we present the call view controller on the window
+	callWindow.shouldPresentCallViewController(intent: intent) { success in
+            if !success {
+                let alert = UIAlertController(title: "Warning", message: "Another call is already in progress", preferredStyle: .alert)
+		let defaultAction = UIAlertAction(title: "Ok", style: .default, action: nil)
+		alert.addAction(defaultAction)
+		present(alert, animated: true, completion: nil)
+            }
+	}
+    }
 }
 ```
 The code listing above shows you how to present and start an outgoing call along with the call user interface. It doesn't show you how to dismiss the call user interface once the call has ended. To do that you must register as the call window delegate and implement the required methods of the protocol.
@@ -190,38 +190,39 @@ In the following code listing we implement the CallWindowDelegate, and we dismis
 
 - (BDKCallWindow *)callWindow
 {
-	if (!_callWindow)
-	{
-		if (BDKCallWindow.instance)
-		{
-			_callWindow = BDKCallWindow.instance;
-		} else
-		{
-			//This will automatically save the new instance inside BDKCallWindow.instance.
-			_callWindow = [[BDKCallWindow alloc] init];
-		}
+    if (!_callWindow)
+    {
+         if (BDKCallWindow.instance)
+	 {
+	     _callWindow = BDKCallWindow.instance;
+	 } else
+	 {
+	     //This will automatically save the new instance inside BDKCallWindow.instance.
+	     _callWindow = [[BDKCallWindow alloc] init];
+	 }
 		
-		//Here we are registering as the call window delegate
-		_callWindow.delegate = self;
-	}
-	return _callWindow;	
+	 //Here we are registering as the call window delegate
+	 _callWindow.delegate = self;
+    }
+
+    return _callWindow;	
 }
 
 - (void)startOutgoingCall:(NSArray<NSString *>*)callee
 {
-	//....
+    //....
 }
 
 #pragma mark - Call window delegate
 
 - (void)callWindowDidFinish:(BDKCallWindow *)window
 {
-	self.callWindow.hidden = YES;
+    self.callWindow.hidden = YES;
 }
 
 - (void)callWindow:(BDKCallWindow *)window openChatWith:(BCHOpenChatIntent *)intent
 {
-	NSLog(@"Open chat with intent %@", intent);
+    NSLog(@"Open chat with intent %@", intent);
 }
 
 @end
@@ -231,25 +232,26 @@ In the following code listing we implement the CallWindowDelegate, and we dismis
 ```swift
 class MyViewController: UIViewController {
 
-	//The call window instance must be created only once and kept alive keeping a reference to it
-	lazy var callWindow: CallWindow = {
-	    var window: CallWindow
-	    if CallWindow.instance != nil {
-	        window = CallWindow.instance!
-	    } else {
-	        window = CallWindow()
-	    }
-	    window.callDelegate = self
-	    return window
-	}()
-	
-	func startOutgoingCall(callee: [String]) {
-		// .....
+    //The call window instance must be created only once and kept alive keeping a reference to it
+    lazy var callWindow: CallWindow = {
+        var window: CallWindow
+	if CallWindow.instance != nil {
+	    window = CallWindow.instance!
+	} else {
+	    window = CallWindow()
 	}
+	
+        window.callDelegate = self
+	return window
+    }()
+	
+    func startOutgoingCall(callee: [String]) {
+	// .....
+    }
 }
 
 extension MyViewController: CallWindowDelegate {
-	func callWindowDidFinish(_ window: CallWindow) {
+    func callWindowDidFinish(_ window: CallWindow) {
         window.isHidden = true
     }
 
