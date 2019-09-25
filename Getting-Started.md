@@ -147,9 +147,9 @@ extension MainViewController : BCXCallClientObserver{
 
 ## Where to go from here
 
-Now that you have a basic implementation that can connect to the Bandyer platform you are ready to start making outgoing calls or receive incoming calls. We also recommend you to take a look at the [call client lifecycle]() guide that will explain you how to respond to the call client state change events.
+Now that you have a basic implementation that can connect to the Bandyer platform you are ready to start making outgoing calls or receive incoming calls. We also recommend you to take a look at the [call client lifecycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-lifecycle) guide that will explain you how to respond to the call client state change events.
 
 ## What's next
-* [Call client lifecycle]()
-* [Making an outgoing call]()
-* [Receiving an incoming call]()
+* [Call client lifecycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-lifecycle)
+* [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call)
+* [Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call)
