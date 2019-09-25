@@ -14,6 +14,8 @@ The Bandyer iOS SDK has built-in support for [CallKit](https://developer.apple.c
 	- [Video Button](#video-button)
 - [Opt-out CallKit](#opt-out-callkit)
 - [Sample apps](#sample-apps)
+- [Where to go from here](#where-to-go-from-here)
+- [What's next](#what-s-next)
 
 ## Requirements
 
@@ -455,3 +457,11 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ## Sample apps
 
 We created two sample apps, one in [objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example) and one in [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example) to show you how to integrate the BandyerSDK in your app with CallKit support enabled.
+
+## Where to go from here
+
+Now that you have configured your app to handle CallKit you should take a look at our VoIP notifications guide which will show you how to integrate VoIP nofications enabling your app to receive calls even when the app is suspended or in background. 
+
+## What's next
+
+* [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
