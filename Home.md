@@ -6,7 +6,7 @@
 
 -
 
-Bandyer is an in-cloud collaborative solution for corporates, featuring a rich set of tools for enabling videoconferencing in your product. The BandyerSDK for iOS makes it easy to embed one to one, many to many high-quality voice and video calls into your mobile app, with a seamless integration with the iOS operating system. It features a fully fledged set of collaborative tools comprehensive of messaging, screen sharing, remote snapshot, collaborative interactive board capabilities.
+Bandyer is an in-cloud collaborative solution for corporates, featuring a rich set of tools for enabling videoconferencing in your product. The BandyerSDK for iOS makes it easy to embed one to one, many to many high-quality voice and video calls into your mobile app, with a seamless integration with the iOS operating system. It features a fully fledged set of collaborative tools comprehensive of messaging, screen sharing, remote snapshot, collaborative interactive board and call recording capabilities.
 
 
 ## Contents
@@ -44,9 +44,26 @@ $ pod install
 
 ## Guides
 
-We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. Below you'll find a list of the guides available for you. You can also find this list in the sidebar on the right side of the wiki page. We recommend you to start with the [getting started guide](), it will teach you the basic interaction with our SDK.
+We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. Below you'll find a list of the guides available for you. You can also find this list in the sidebar on the right side of the wiki page. We recommend you to start with the [getting started guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started), it will teach you the basic interaction with our SDK.
 
-GUIDE LIST!!!
+- Getting started
+	- [Get your credentials](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials)
+	- [Requirements](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements)
+	- [Installation](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation)
+	- [Device permissions](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions)
+	- [Basic integration](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started)
+- Making and receiving calls
+	- [Call client lifecycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-lifecycle)
+	- [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call)
+	- [Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call)
+- Advanced topics
+	- [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) 
+	- [CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit)
+	- [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
+	- [Call from URL](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL)
+- Migration guides
+	- [Migrating from 1.1.x to 1.2.0](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
+
 
 ## News
 
@@ -54,7 +71,7 @@ GUIDE LIST!!!
 BandyerSDK 1.2.0-beta version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
 > **Warning** this revision contains **breaking changes** in the SDK public API.
  
-* [Release notes]()
+* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.0-beta)
 * [Migration guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
 
 **[Release of BandyerSDK 1.1.1]**
