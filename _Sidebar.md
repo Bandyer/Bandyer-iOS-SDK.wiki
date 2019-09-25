@@ -1,3 +1,6 @@
+# Introduction
+[Home](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki)
+
 # Getting started
 [Get your credentials](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials)
 
