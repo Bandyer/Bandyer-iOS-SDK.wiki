@@ -1,12 +1,23 @@
+This guide will show you how to make an outgoing call with the BandyerSDK and how to present the call UI.
+
+## Table of contents:
+- [Overview](#overview)
+- [The BDKMakeCallIntent](#the-bdkmakecallintent)
+- [The BDKCallWindow](#the-bdkcallwindow)
+- [Where to go from here](#where-to-go-from-here)
+- [What's next](#what-s-next)
+
+## Overview
+
 Making an outgoing call with the BandyerSDK is a simple and straightforward process. It requires you to do make few simple steps in your code to setup the call and Bandyer will take care of the rest.
-From now on we are assuming you read the previous guides regarding the call client initialization and lifecycle. We are also assuming the Bandyer call client is started.
+From now on we are assuming you read the previous guides regarding the call client initialization and its lifecycle. We are also assuming the Bandyer call client is started.
 
-The steps required to place an outgoing call are: 
+The steps required to place an outgoing call are the following: 
 
-- Start the call client and wait until it is running
-- Create an intent containing the information needed to place the call
-- Create or retrieve the call window
-- Provide the intent to the call window 
+1. **Start the call client and wait until it is running**
+1. **Create an intent containing the information needed to place the call**
+1. **Create or retrieve the call window**
+1. **Provide the intent to the call window**
 
 ## The BDKMakeCallIntent
 
