@@ -1,20 +1,29 @@
 # Getting started
-	- [Get your credentials](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials)
-	- [Requirements](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements)
-	- [Installation](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation)
-	- [Device permissions](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions)
-	- [Basic integration](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started)
+[Get your credentials](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials)
+
+[Requirements](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements)
+
+[Installation](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation)
+
+[Device permissions](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions)
+
+[Basic integration](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started)
 
 # Making and receiving calls
-	- [Call client lifecycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-lifecycle)
-	- [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call)
-	- [Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call)
+[Call client lifecycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-lifecycle)
+
+[Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call)
+
+[Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call)
 
 # Advanced topics
-	- [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) 
-	- [CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit)
-	- [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
-	- [Call from URL](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL)
+[Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) 
+
+[CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit)
+
+[VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
+
+[Call from URL](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL)
 
 # Migration guides
-	- [Migrating from 1.1.x to 1.2.0](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
+[Migrating from 1.1.x to 1.2.0](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
