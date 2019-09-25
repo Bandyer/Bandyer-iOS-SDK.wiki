@@ -1,14 +1,13 @@
 This guide will show you how to handle incoming calls and how to show the Bandyer call UI in your app.
 
-## Table of contents
-
+## Table of contents
 - [Overview](#overview)
 - [The BDKIncomingCallHandlingIntent](#the-bdkincomingcallhandlingintent)
 - [The BDKCallWindow](#the-bdkcallwindow)
 - [CallKit](#CallKit)
 - [VoIP notifications](#voip-notifications)
 - [Where to go from here](#where-to-go-from-here)
-- [What's next](#what-s-next)
+- [What's next](#whats-next)
 
 ## Overview
 
@@ -38,19 +37,20 @@ The code listing below are the same presented in the [Making an outgoing call](h
 //The call window instance must be created only once and kept alive keeping a reference to it
 - (BDKCallWindow *)callWindow
 {
-	if (!_callWindow)
+    if (!_callWindow)
+    {
+	if (BDKCallWindow.instance)
 	{
-		if (BDKCallWindow.instance)
-		{
-			_callWindow = BDKCallWindow.instance;
-		} else
-		{
-			//This will automatically save the new instance inside BDKCallWindow.instance.
-			_callWindow = [[BDKCallWindow alloc] init];
-		}
-		_callWindow.delegate = self;
+	    _callWindow = BDKCallWindow.instance;
+	} else
+	{
+	    //This will automatically save the new instance inside BDKCallWindow.instance.
+	    _callWindow = [[BDKCallWindow alloc] init];
 	}
-	return _callWindow;	
+	_callWindow.delegate = self;
+    }
+	
+    return _callWindow;	
 }
 
 - (void)viewDidLoad
@@ -65,27 +65,26 @@ The code listing below are the same presented in the [Making an outgoing call](h
 
 - (void)callClient:(id <BCXCallClient>)client didReceiveIncomingCall:(id <BCXCall>)call
 {
-	//When the call client notify an incoming call is received we handle it showing the user interface for it
-	[self handleIncomingCall];
+    //When the call client notify an incoming call is received we handle it showing the user interface for it
+    [self handleIncomingCall];
 }
 
 - (void)handleIncomingCall
 {
-	//First we create the view controller configuration object
+    //First we create the view controller configuration object
     BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
 
     NSURL *url = [NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SIMULATOR MP4 VIDEO" ofType:@"mp4"]];
     config.fakeCapturerFileURL = url;
     
-	//Then we set the configuration object on the call window   
-	[self.callWindow setConfiguration:config];
+    //Then we set the configuration object on the call window   
+    [self.callWindow setConfiguration:config];
 
-	//We create the incoming call handling intent
-	BDKIncomingCallHandlingIntent* intent = [[BDKIncomingCallHandlingIntent alloc] init];
+    //We create the incoming call handling intent
+    BDKIncomingCallHandlingIntent* intent = [[BDKIncomingCallHandlingIntent alloc] init];
 
-	//Finally, we present the call view controller on the window
-	[self.callWindow shouldPresentCallViewControllerWithIntent:intent completion:^(BOOL succeeded) {
-
+    //Finally, we present the call view controller on the window
+    [self.callWindow shouldPresentCallViewControllerWithIntent:intent completion:^(BOOL succeeded) {
         if (!succeeded)
         {
             UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Warning" message:@"Another call is already in progress." preferredStyle:UIAlertControllerStyleAlert];
@@ -102,12 +101,12 @@ The code listing below are the same presented in the [Making an outgoing call](h
 
 - (void)callWindowDidFinish:(BDKCallWindow *)window
 {
-	self.callWindow.hidden = YES;
+    self.callWindow.hidden = YES;
 }
 
 - (void)callWindow:(BDKCallWindow *)window openChatWith:(BCHOpenChatIntent *)intent
 {
-	NSLog(@"Open chat with intent %@", intent);
+    NSLog(@"Open chat with intent %@", intent);
 }
 
 @end
@@ -117,62 +116,62 @@ The code listing below are the same presented in the [Making an outgoing call](h
 ```swift
 class MyViewController: UIViewController, BCXCallClientObserver {
 
-	//The call window instance must be created only once and kept alive keeping a reference to it
-	lazy var callWindow: CallWindow = {
-	    var window: CallWindow
-	    if CallWindow.instance != nil {
-	        window = CallWindow.instance!
-	    } else {
-	        window = CallWindow()
-	    }
-	    window.callDelegate = self
-	    return window
-	}()
-	
-	override func viewDidLoad() {
-	    super.viewDidLoad()
-	
-	    //When the view loads we register as a client observer, in order to receive notifications about incoming calls received and client state changes.
-	    BandyerSDK.instance().callClient.add(observer: self, queue: .main)
-	}
-	
-	public func callClient(_ client: BCXCallClient, didReceiveIncomingCall call: BCXCall) {
-		//When the call client notify an incoming call is received we handle it showing the user interface for it
-	    handleIncomingCall()
-	}
-	
-	func handleIncomingCall() {
-	
-		//First we create the view controller configuration object
-		let config = CallViewControllerConfiguration()
-		let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
+    //The call window instance must be created only once and kept alive keeping a reference to it
+    lazy var callWindow: CallWindow = {
+        var window: CallWindow
+        if CallWindow.instance != nil {
+            window = CallWindow.instance!
+        } else {
+            window = CallWindow()
+        }
 
-		guard let path = filePath else {
-		    fatalError("The fake file for the file capturer could not be found")
-		}
-		
-		config.fakeCapturerFileURL = URL(fileURLWithPath:path)
-		
-		//Then we set the configuration object on the call window
-		callWindow.setConfiguration(config)
-		
-		//We create the incoming call handling intent
-		let intent = BDKIncomingCallHandlingIntent()
-		
-		//Finally, we present the call view controller on the window
-		callWindow.shouldPresentCallViewController(intent: intent) { success in
-		    if !success {
-		        let alert = UIAlertController(title: "Warning", message: "Another call is already in progress", preferredStyle: .alert)
-		        let defaultAction = UIAlertAction(title: "Ok", style: .default, action: nil)
-		        alert.addAction(defaultAction)
-		        present(alert, animated: true, completion: nil)
-		    }
-		}
+        window.callDelegate = self
+        return window
+    }()
+	
+    override func viewDidLoad() {
+        super.viewDidLoad()
+	
+        //When the view loads we register as a client observer, in order to receive notifications about incoming calls received and client state changes.
+        BandyerSDK.instance().callClient.add(observer: self, queue: .main)
+    }
+	
+    public func callClient(_ client: BCXCallClient, didReceiveIncomingCall call: BCXCall) {
+	//When the call client notify an incoming call is received we handle it showing the user interface for it
+        handleIncomingCall()
+    }
+	
+    func handleIncomingCall() {
+	//First we create the view controller configuration object
+	let config = CallViewControllerConfiguration()
+	let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
+
+	guard let path = filePath else {
+	    fatalError("The fake file for the file capturer could not be found")
 	}
+		
+	config.fakeCapturerFileURL = URL(fileURLWithPath:path)
+		
+	//Then we set the configuration object on the call window
+	callWindow.setConfiguration(config)
+		
+	//We create the incoming call handling intent
+	let intent = BDKIncomingCallHandlingIntent()
+		
+	//Finally, we present the call view controller on the window
+	callWindow.shouldPresentCallViewController(intent: intent) { success in
+	    if !success {
+	        let alert = UIAlertController(title: "Warning", message: "Another call is already in progress", preferredStyle: .alert)
+	        let defaultAction = UIAlertAction(title: "Ok", style: .default, action: nil)
+	        alert.addAction(defaultAction)
+	        present(alert, animated: true, completion: nil)
+	    }
+	}
+    }
 }
 
 extension MyViewController: CallWindowDelegate {
-	func callWindowDidFinish(_ window: CallWindow) {
+    func callWindowDidFinish(_ window: CallWindow) {
         window.isHidden = true
     }
 
