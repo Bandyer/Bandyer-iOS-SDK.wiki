@@ -5,7 +5,7 @@ This guide will show you how to make an outgoing call with the BandyerSDK and ho
 - [The BDKMakeCallIntent](#the-bdkmakecallintent)
 - [The BDKCallWindow](#the-bdkcallwindow)
 - [Where to go from here](#where-to-go-from-here)
-- [What's next](#what-s-next)
+- [What's next](#whats-next)
 
 ## Overview
 
