@@ -47,7 +47,7 @@ The code listing below are the same presented in the [Making an outgoing call](h
 	    //This will automatically save the new instance inside BDKCallWindow.instance.
 	    _callWindow = [[BDKCallWindow alloc] init];
 	}
-	_callWindow.delegate = self;
+	_callWindow.callDelegate = self;
     }
 	
     return _callWindow;	
