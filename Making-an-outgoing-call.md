@@ -96,7 +96,7 @@ The following code will show you these three steps:
              //This will automatically save the new instance inside BDKCallWindow.instance.
              _callWindow = [[BDKCallWindow alloc] init];
 	}
-	_callWindow.delegate = self;
+	_callWindow.callDelegate = self;
     }
 
     return _callWindow;	
@@ -202,7 +202,7 @@ In the following code listing we implement the CallWindowDelegate, and we dismis
 	 }
 		
 	 //Here we are registering as the call window delegate
-	 _callWindow.delegate = self;
+	 _callWindow.callDelegate = self;
     }
 
     return _callWindow;	
