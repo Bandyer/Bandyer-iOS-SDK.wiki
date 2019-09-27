@@ -5,7 +5,7 @@ The BandyerSDK call client is the component responsible for establishing and man
 - [Lifecycle](#lifecyle)
 - [State changes](#state-changes)
 - [Incoming calls](#incoming-calls)
-- [Start / Stop](#start-stop)
+- [Start / Stop](#start--stop)
 - [What's next](#whats-next)
 
 ## Lifecycle
