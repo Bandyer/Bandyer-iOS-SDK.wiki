@@ -15,7 +15,7 @@ Bandyer is an in-cloud collaborative solution for corporates, featuring a rich s
 - [Guides](#guides)
 - [News](#news)
 - [Sample apps](#sample-apps)
-- [Looking for other platforms?](#looking-for-other-platforms?)
+- [Looking for other platforms?](#looking-for-other-platforms)
 
 ## Installation
 
