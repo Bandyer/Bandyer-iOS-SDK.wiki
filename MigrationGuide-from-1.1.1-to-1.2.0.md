@@ -9,7 +9,7 @@ This guide discusses migration from BandyerSDK version 1.1.x to version 1.2.0
 ## VoIP Push Notifications
 
 In order to accomodate requirements changes in the iOS 13.0 SDK the BandyerSDK version 1.2.0 changes the way VoIP push notifications are handled.
-Since version 1.0.0 the burden of handling voip push notifications was one of the application developer responsibility. From version 1.2.0 the BandyerSDK will take that responsiblity handling VoIP push notifications for you. The following steps will guide you through the changes you need to make to your code.
+Since version 1.0.0 the burden of handling VoIP push notifications was one of the application developer responsibility. From version 1.2.0 the BandyerSDK will take that responsibility, handling VoIP push notifications for you, although you are still responsible for registering the device push token with your back-end system and for sending the push notification payload from your back-end to APNS. The following steps will guide you through the changes you need to make to your code.
 
 ### PKPushRegistry
 
@@ -545,7 +545,7 @@ extension AppDelegate : PKPushRegistryDelegate{
 ## Call Window
 
 Starting from version 1.2.0 we introduced a [UIWindow](https://developer.apple.com/documentation/uikit/uiwindow) subclass you can use to present the call UI in front of any content your application is displaying. 
-The migration process to using the BDKCallWindow instead of the BDKCallViewController is straightfoward. The BDKCallWindow has the same public interface of the view controller, so you should have to make very little  changes in your code.
+The migration process to using the BDKCallWindow instead of the BDKCallViewController is straightforward. The BDKCallWindow has the same public interface of the view controller, so you should have to make very little  changes in your code.
 Let's begin with some code, shall we?
 
 In the previous versions of the SDK whenever you had to present the Bandyer Call UI, whether for an incoming call, an outgoing call or a call initiated from an URL, you had to instantiate a BDKCallViewController, provide it a configuration object and the present it modally on your presenting view controller, like so:
@@ -794,7 +794,7 @@ public func callBannerController(_ controller: CallBannerController, didTouch ba
 
 Starting from version 1.2.0, we introduce a new functionality, the chat, allowing one-to-one messages exchanging.
 
-### Initialization
+### Initialisation
 
 In order to start the Chat Client, you need to call the start method of the chat client from BandyerSDK instance.
 
@@ -945,7 +945,7 @@ let participantId = "" //this is the counterpart id
 let intent = OpenChatIntent.openChat(with: participantId)
 ```
 
-Once you have your intent instance, you can initialize the view controller:
+Once you have your intent instance, you can initialise the view controller:
 
 ```objective-c
 BCHOpenChatIntent *intent; //this is your intent instance
