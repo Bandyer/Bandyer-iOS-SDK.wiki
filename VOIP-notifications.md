@@ -8,6 +8,7 @@ If you need the guide for the previous versions of the BandyerSDK please refer t
 - [Requirements](#requirements)
 - [The server side](#the-server-side)
 - [The client side](#the-client-side)
+	- [Project setup](#project-setup)
 	- [SDK configuration](#sdk-configuration)
 	- [Getting the device push token](#getting-the-device-push-token)
 	- [Notification payload key path](#notification-payload-key-path)
@@ -29,6 +30,24 @@ Here below you'll find the bare minimum steps your server side code must perform
 ## The client side
 
 On the client side your code must perform only two task. First, configure the BandyerSDK providing the information it needs to handle the notification payload for you. Second, send the device push token received from the operating system to your server.
+
+### Project setup
+
+First of all, you must setup your project adding to your app target the push notification capability. You must enable push notification capability even if your app does not support regular push notifications, otherwise you won't receive VoIP push notifications either. If you have already set up your app to support regular push notifications, you can skip this chapter altogether. 
+
+To enable push notifications in your app, open Xcode and select your app project file in the "project navigator" panel on the left side of your screen. Then, select your app target in Xcode main panel and select the "Signing & Capabilities" tab.
+
+![push-notifications-step-1](img/push-notifications-step-1.png)
+
+Then click on the "+ Capability" button in the upper left corner of the "Signing & Capabilities" tab, it should appear a dialog with a list of capabilities you can add to your app (if "Push Notifications" is not listed in the capabilities dialog, then you have already added the Push Notifications capability to your app). 
+Finally double click on the "Push Notifications" entry and you are good to go.
+
+![push-notifications-step-2](img/push-notifications-step-2.png) 
+
+Eventually an entitlement file should have been added to your project and a "Push Notifications" capability entry should have been added in Xcode's "Signing & Capabilities" tab, like in the following screenshot.
+
+![push-notifications-step-3](img/push-notifications-step-3.png)
+
 
 ### SDK configuration
 
