@@ -26,7 +26,7 @@ The Bandyer iOS SDK has built-in support for [CallKit](https://developer.apple.c
 
 The following steps will guide you through the configuration of your app to enable CallKit support in the BandyerSDK.
 
-### Required App background modes
+### App background modes
 
 In order for [CallKit](https://developer.apple.com/documentation/callkit) to work properly the app background modes must be updated to let the system know that your App supports VOIP communication. This trivial step must be done once and then you can almost forget about it, but it is extremely important otherwise [CallKit](https://developer.apple.com/documentation/callkit) is not going to work. 
 The easiest way to enable background modes is adding those capabilities through Xcode. Otherwise you can add those capabilities in your App Info.plist file by yourself.
@@ -51,7 +51,7 @@ Now **CallKit.framework** should be listed in the "Linked Frameworks and Librari
 
 ![CallKit linking step 3](img/callkit-linking-step3.png)
 
-## Configuring the SDK
+## SDK Configuration
 
 Although linking the **CallKit.framework** should be sufficient to enable support in the SDK, you might need to customize the system call UI, to do that you should provide your custom data to the SDK Configuration object. We will show you how to do it in the code section below.
 Let's pretend, we are configuring the Bandyer SDK in the `UIApplicationDelegate`'s `application:didFinishLaunchingWithOptions:` method. The following snippet of code will help you customize the system call UI:
@@ -175,7 +175,7 @@ When an incoming call or an outgoing call is in progress the system UI will be p
 
 ![CallKit Localized App Name](img/callkit-configuration-localized-app-name.jpg)
 
-### App Icon
+### App Icon
 
 When a call is in progress and the system UI is presented, the user has the ability to return to your application touching an a button on the right egde of the screen identified by the name of your App. By default the system doesn't show an icon for that button, and it looks very weird as you can see in the image below
 
