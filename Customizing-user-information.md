@@ -12,7 +12,7 @@ Bandyer SDKs are designed to work with the bare minimum information about a user
 
 ![custom-user-info-1](img/custom-user-info-1.png)
 
-As you can see from the image above, when the call user interface is presented to the user, the BandyerSDK will show the user alias of the user by default, because it doesn't have any other information about the user is being called.
+As you can see from the image above, when the call user interface is presented to the user, the BandyerSDK will show the user alias of the user by default, because it doesn't have any other information to show about the user being called.
 In order for the SDK to show some other user information it must be given those information and it must be told how to present them.  
 
 ## Fetching user information
@@ -125,24 +125,24 @@ Below, we are going to show you how to provide the "UserInfoFetcher" instance to
     //Here we are setting a user info fetcher instance to be used by the call view controller
     config.userInfoFetcher = [[UserInfoFetcher alloc] initWithAddressBook:self.addressBook];
     
-	//Then present the call view controller
-	...
+    //Then present the call view controller
+    ...
 }
 ```
 
 ```swift
 func startOutgoingCall(callee: [String]) {
-	let config = CallViewControllerConfiguration()
-	let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4")
-	guard let path = filePath else { fatalError("The fake file for the file capturer could not be found") }
+    let config = CallViewControllerConfiguration()
+    let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4")
+    guard let path = filePath else { fatalError("The fake file for the file capturer could not be found") }
 
-	config.fakeCapturerFileURL = URL(fileURLWithPath:path)
+    config.fakeCapturerFileURL = URL(fileURLWithPath:path)
 
-	//Here we are setting a user info fetcher instance to be used by the call view controller
-	config.userInfoFetcher = UserInfoFetcher(addressBook)
+    //Here we are setting a user info fetcher instance to be used by the call view controller
+    config.userInfoFetcher = UserInfoFetcher(addressBook)
     
-	//Then present the call view controller
-	...
+    //Then present the call view controller
+    ...
 }
 ```  
 Eventually, the final result looks like this:
