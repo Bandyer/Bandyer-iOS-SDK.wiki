@@ -172,9 +172,9 @@ class MyViewController: UIViewController {
 	callWindow.shouldPresentCallViewController(intent: intent) { success in
             if !success {
                 let alert = UIAlertController(title: "Warning", message: "Another call is already in progress", preferredStyle: .alert)
-		let defaultAction = UIAlertAction(title: "Ok", style: .default, action: nil)
+		let defaultAction = UIAlertAction(title: "Ok", style: .default, handler: nil)
 		alert.addAction(defaultAction)
-		present(alert, animated: true, completion: nil)
+		self.present(alert, animated: true, completion: nil)
             }
 	}
     }
