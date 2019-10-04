@@ -4,6 +4,7 @@ This guide will discuss how you can customize the appeareance of the BandyerSDK 
 
 - [User alias](#user-alias)
 - [Fetching user information](#fetching-user-information)
+- [CallKit contact handles](#callkit-contact-handles)
 - [What's next](#whats-next)
 
 ## User alias
@@ -17,8 +18,8 @@ In order for the SDK to show some other user information it must be given those 
 
 ## Fetching user information
 
-The BandyerSDK provides a protocol named [BDKUserInfoFetcher](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html) which serve the purpose of "fetching" the user information to be displayed when the call or the chat user interface is displayed to the end-user. In order for the BandyerSDK to use it, you must conform one of your class to the `BDKUserInfoFetcher` protocol and provide an instance of that class to the BandyerSDK before initializing it or to the call (or chat) view controller configuration object before presenting it. 
-The following snippet of code shows how the BDKUserInfoFetcher protocol can be implemented:
+The BandyerSDK provides a protocol named [BDKUserInfoFetcher](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html) which serve the purpose of "fetching" the user information to be displayed when the call or the chat user interface is displayed to the end-user. In order for the BandyerSDK to use it, you must conform one of your class to the [BDKUserInfoFetcher](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html) protocol and provide an instance of that class to the BandyerSDK before initializing it or to the call (or chat) view controller configuration object before presenting it. 
+The following snippet of code shows how the [BDKUserInfoFetcher](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html) protocol can be implemented:
 
 ```objective-c
 #import <BandyerSDK/BandyerSDK.h>
@@ -148,6 +149,11 @@ func startOutgoingCall(callee: [String]) {
 Eventually, the final result looks like this:
 
 ![custom-user-info-2](img/custom-user-info-2.png)
+
+## CallKit contact handles
+
+As you might have noticed, even if the BandyerSDK call interface is updated with the user information your 
+[BDKUserInfoDisplayItem](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKUserInfoDisplayItem.html) provides, the native system UI is not. To update the system native call UI with your user information you must implement another protocol named [BCXHandleProvider](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html). If you are interested in updating the system native call UI head over to our [CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit) guide and look for the [Contact handles section](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit#contact-handles).
 
 ## What's next
 
