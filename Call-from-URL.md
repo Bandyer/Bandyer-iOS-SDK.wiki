@@ -65,9 +65,9 @@ Beware, the json file must be named "apple-app-site-association" without the fil
 
 ### App Delegate
 
-Now that you have set up your "two-way" association between your app and your website by means of your app entitlements and the apple-app-site-association file, you should be ready to open URLs pointing to resources of your website in your app. To do that, you must implement the `application(_:continue:restorationHandler:)` method (`application:continueUserActivity:restorationHandler:`, in objective-c) in your AppDelegate. 
+Now that you have set up your "two-way" association between your app and your website by means of your app entitlements and the apple-app-site-association file, you should be ready to open URLs pointing to resources of your website in your app. To do that, you must implement the `application(_:continue:restorationHandler:)` method (`application:continueUserActivity:restorationHandler:`, in objective-c) in your [AppDelegate](https://developer.apple.com/documentation/uikit/uiapplicationdelegate). 
 This methow will be invoked by the operating system when a user taps on an a link with an URL your app claimed it can handle. 
-The code listing below shows you how to retrieve the URL from the `NSUserActivity` object provided in that method
+The code listing below shows you how to retrieve the URL from the [NSUserActivity](https://developer.apple.com/documentation/foundation/nsuseractivity) object provided in that method
 
 ```objective-c
 @implementation AppDelegate
@@ -129,8 +129,8 @@ In order for BandyerSDK to open the URL you must make sure the URL you are passi
 
 ### The BDKJoinURLIntent
 
-As you might recall from our [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call) guide, in order to start a call with the BandyerSDK you must create an intent before presenting the call user interface. Once created, the intent can be passed to the call window for showing the call user interface. Don't forget to start the call client and wait until it's running before handing the intent to the BandyerSDK.
-The following code listing will show how to present a call window when your app receives an open URL request from the system. We are doing it in the AppDelegate only for keeping this sample code simple and short, in a real app it is very unlikely that you are going to present the call window from the AppDelegate. 
+As you might recall from our [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call) guide, in order to start a call with the BandyerSDK you must create an intent before presenting the call user interface. Once created, the [BDKJoinURLIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKJoinURLIntent.html) can be passed to the call window for showing the call user interface. Don't forget to start the [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html) and wait until it's running before handing the intent to the BandyerSDK.
+The following code listing will show how to present a [call window](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/CallWindow.html) when your app receives an open URL request from the system. We are doing it in the AppDelegate only for keeping this sample code simple and short, in a real app it is very unlikely that you are going to present the call window from the AppDelegate. 
 
 ```objective-c
 @implementation AppDelegate
@@ -225,7 +225,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 ```
-Beware, the code listing above omits any initialization code for the BandyerSDK and the call client. You are required to do it, otherwise the call won't start. So, remember to initialize the BandyerSDK first, and then when you are ready to start the call client and wait until it is running, only then you can create an intent and hand it to the call window.
+Beware, the code listing above omits any initialization code for the BandyerSDK and the call client. You are required to do it, otherwise the call won't start. So, remember to initialize the BandyerSDK first, and then when you are ready to start the call client and wait until it is running, only then you can create an intent and hand it to the [call window](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/CallWindow.html).
 
 ## What's next
 
