@@ -51,7 +51,7 @@ Eventually an entitlement file should have been added to your project and a "Pus
 
 ### SDK configuration
 
-The BDKConfig object contains two properties that you must populate in order to support VoIP push notifications in your app. The first property is "pushRegistryDelegate", it expects an object conforming to [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol; the provided object will be used by the BandyerSDK when setting up VoIP push notifications and it is responsible for handling the device push token received by the operating system. The second property is "notificationPayloadKeyPath", it contains the key path where the BandyerSDK will look for the incoming call information contained within the voip push notification payload.
+The [BDKConfig](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html) object contains two properties that you must populate in order to support VoIP push notifications in your app. The first property is [pushRegistryDelegate](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)pushRegistryDelegate), it expects an object conforming to [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol; the provided object will be used by the BandyerSDK when setting up VoIP push notifications and it is responsible for handling the device push token received by the operating system. The second property is [notificationPayloadKeyPath](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath), it contains the key path where the BandyerSDK will look for the incoming call information contained within the voip push notification payload.
 
 ### Getting the device push token
 
@@ -128,7 +128,7 @@ The voip push notification payload received by your app is just a simple diction
 }
 ```
 
-The BandyerSDK must be told where to look for the incoming call information it needs to process. Here comes into play the "notificationPayloadKeyPath" property you set when you configured the BandyerSDK. If you set "data.bandyer" as the key path during the SDK configuration, the BandyerSDK will be able to extract the information needed from the notification received, otherwise it won't be able to do it.
+The BandyerSDK must be told where to look for the incoming call information it needs to process. Here comes into play the [notificationPayloadKeyPath](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath) property you set when you configured the BandyerSDK. If you set "data.bandyer" as the key path during the SDK configuration, the BandyerSDK will be able to extract the information needed from the notification received, otherwise it won't be able to do it.
 
 The Bandyer cares about information in the following format:
 
