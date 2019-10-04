@@ -64,7 +64,8 @@ We created a collection of tutorials that will guide you to easily integrate our
 	- [Call from URL](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL)
 - Migration guides
 	- [Migrating from 1.1.x to 1.2.0](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
-
+- Diagnostics
+	- [dSYMs](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/dSYMs)
 
 ## News
 
