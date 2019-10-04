@@ -23,7 +23,7 @@ The steps required to handle an incoming call are the following:
 
 ## The BDKIncomingCallHandlingIntent
 
-When making an outgoing call you are required to create an intent that will contain all the information the SDK needs to place the outgoing call. The same is true when you need to handle an incoming call. The BandyerSDK provides a `BDKIncomingCallHandlingIntent` you must instantiate and give to the Call window before the UI can be presented. The difference between a `BDKMakeCallIntent` and a `BDKIncomingCallHandlingIntent` is that the latter doesn't provide any properties you can set on it. 
+When making an outgoing call you are required to create an intent that will contain all the information the SDK needs to place the outgoing call. The same is true when you need to handle an incoming call. The BandyerSDK provides a [BDKIncomingCallHandlingIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKIncomingCallHandlingIntent.html) you must instantiate and give to the Call window before the UI can be presented. The difference between a [BDKMakeCallIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKMakeCallIntent.html) and a [BDKIncomingCallHandlingIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKIncomingCallHandlingIntent.html) is that the latter doesn't provide any properties you can set on it. 
 
 ## The BDKCallWindow
 
@@ -185,7 +185,7 @@ extension MyViewController: CallWindowDelegate {
 
 ## CallKit
 
-As a side note, if you have enabled CallKit support in the SDK, when an incoming call is received the native system UI will be always displayed even if your application is in foreground and active.
+As a side note, if you have enabled [CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit) support in the SDK, when an incoming call is received the native system UI will be always displayed even if your application is in foreground and active.
 
 ## VoIP notifications
 
