@@ -1,6 +1,6 @@
 If you need dSYMs files for our SDKs versions you can find the here:
 
-## Versions
+## Versions
 
 - [1.2.0](#1.2.0)
 - [1.2.0-beta](#1.2.0-beta)
