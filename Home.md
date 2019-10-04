@@ -15,6 +15,7 @@ Bandyer is an in-cloud collaborative solution for corporates, featuring a rich s
 - [Guides](#guides)
 - [News](#news)
 - [Sample apps](#sample-apps)
+- [Code documentation](#code-documentation)
 - [Looking for other platforms?](#looking-for-other-platforms)
 
 ## Installation
@@ -111,6 +112,10 @@ together with the code accompanying the user guides presented in this wiki:
 
 - [Objective-c samples](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples)
 - [Swift samples](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift)
+
+## Code documentation
+
+You can find our code documentation [here](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/index.html)
 
 ## Looking for other platforms?
 
