@@ -10,14 +10,14 @@ The BandyerSDK call client is the component responsible for establishing and man
 
 ## Lifecycle
 
-The lifecycle of the BandyerSDK call client is simple and straightforward, you should have little to no problem grasping it. The call client can be seen as a very small finite state machine. It begins its lifecyle in the stopped state, transitions to the starting state when you ask it to start and it moves to the running state when it has successfully connected with the Bandyer platform.
-While in the running state, the call client can place outgoing calls, receive incoming calls, and it can handle the state of any ongoing call. Whereas, while in any other state, it can't do such things, so outgoing calls cannot be started, incoming calls won't be received, and so on. Easy peasy.
-The call client has some other intermediate states it can transition to, which you have to take care of. When your app goes in background, the call client is paused automatically, closing any connection to Bandyer platform (unless there's a call in progress), and it resumes automatically when your app returns in foreground. As you might expect, while in those states the call client cannot perform any task, nor it can receive incoming calls (unless you have integrated [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications) in your app). You don't have to explicitly pause or resume the call client when your app goes in background or returns in the active state, we'll take care of it for you, but you must check the client state and make sure it is running, before asking it to perform any task, otherwise you'll get a failure.
+The lifecycle of the BandyerSDK [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html) is simple and straightforward, you should have little to no problem grasping it. The call client can be seen as a very small finite state machine. It begins its lifecyle in the stopped state, transitions to the starting state when you ask it to start and it moves to the running state when it has successfully connected with the Bandyer platform.
+While in the running state, the [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html) can place outgoing calls, receive incoming calls, and it can handle the state of any ongoing call. Whereas, while in any other state, it can't do such things, so outgoing calls cannot be started, incoming calls won't be received, and so on. Easy peasy.
+The call client has some other [intermediate states](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCXCallClientState.html) it can transition to, which you have to take care of. When your app goes in background, the call client is paused automatically, closing any connection to Bandyer platform (unless there's a call in progress), and it resumes automatically when your app returns in foreground. As you might expect, while in those states the call client cannot perform any task, nor it can receive incoming calls (unless you have integrated [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications) in your app). You don't have to explicitly pause or resume the call client when your app goes in background or returns in the active state, we'll take care of it for you, but you must check the client state and make sure it is running, before asking it to perform any task, otherwise you'll get a failure.
 
 ## State changes
 
-In order to be notified about call client state changes, you can and you should subscribe as a call client observer conforming to the `BCXCallClientObserver` protocol. This protocol contains a list of optional method you can implement to be notified about call client state changes.
-The following code listing will show you how to subscribe as an observer to the call client:
+In order to be notified about call client state changes, you can and you should subscribe as a call client observer conforming to the [BCXCallClientObserver](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClientObserver.html) protocol. This protocol contains a list of optional method you can implement to be notified about call client state changes.
+The following code listing will show you how to subscribe as an observer to the [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html):
 
 ```objective-c
 - (void)subscribeAsCallClientObserver
@@ -35,12 +35,12 @@ There are two things to notice here. First, the call client will keep a weak ref
 
 ## Incoming calls
 
-The `BCXCallClientObserver` protocol lists one method that is not related to call client state changes, this method is `callClient:didReceiveIncomingCall:` `callClient(_, didReceiveIncomingCall:) in swift`. This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
+The [BCXCallClientObserver](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClientObserver.html) protocol lists one method that is not related to call client state changes, this method is `callClient:didReceiveIncomingCall:` `callClient(_, didReceiveIncomingCall:) in swift`. This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
 This method will be called even when an incoming call is received through a VoIP notification.
 
 ## Start / Stop
 
-Before the call client can perform any task, you must start it. The call client provides the `start:` method (`start(_)` in swift) you must call once the BandyerSDK has been initialized. This method has one parameter which represent the "user_alias" of the currently logged user in your app. Once the call client notifies your observer that has started running you can perform any task, like starting an outgoing call.
+Before the call client can perform any task, you must start it. The [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html) provides the `start:` method (`start(_)` in swift) you must call once the BandyerSDK has been initialized. This method has one parameter which represent the "user_alias" of the currently logged user in your app. Once the [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html) notifies your observer that has started running you can perform any task, like starting an outgoing call.
 Remember also to stop the client when you log out your user or your app is going to be terminated.
 
 ## What's next
