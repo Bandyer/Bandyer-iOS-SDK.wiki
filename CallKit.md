@@ -249,8 +249,8 @@ If you look at the name of the caller in the image above, you'll see that instea
 
 #### TL;DR
 
-[CallKit](https://developer.apple.com/documentation/callkit) needs [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by [CallKit](https://developer.apple.com/documentation/callkit), the Bandyer SDK must provide those [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to it. In order to create [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects with meaningful user information, the SDK must be provided an object that is able to create [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects from "user aliases". The `BCXHandleProvider` protocol serves this purpose. You should create or provide an instance of an object conforming to this protocol when the SDK is being configured. 
-Here we are going to show you how to configure the sdk and how a possible implementation of the `BCXHandleProvider` looks like.
+[CallKit](https://developer.apple.com/documentation/callkit) needs [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by [CallKit](https://developer.apple.com/documentation/callkit), the Bandyer SDK must provide those [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to it. In order to create [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects with meaningful user information, the SDK must be provided an object that is able to create [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects from "user aliases". The [BCXHandleProvider](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html) protocol serves this purpose. You should create or provide an instance of an object conforming to this protocol when the SDK is being configured. 
+Here we are going to show you how to configure the sdk and how a possible implementation of the [BCXHandleProvider](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html) looks like.
 
 ```objective-c
 
@@ -438,7 +438,7 @@ extension AppDelegate {
 
 ## Opt-out CallKit
 
-If you choose to opt-out CallKit altoghether, you can do so telling the BandyerSDK to not use CallKit during the SDK initialization. The "callKitEnabled" property on BDKConfig class serves this purpose.
+If you choose to opt-out CallKit altoghether, you can do so telling the BandyerSDK to not use CallKit during the SDK initialization. The "callKitEnabled" property on [BDKConfig](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html) class serves this purpose.
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
