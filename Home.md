@@ -67,6 +67,13 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**[Release of BandyerSDK 1.2.0]**
+BandyerSDK 1.2.0 version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
+> **Warning** this revision contains **breaking changes** in the SDK public API.
+ 
+* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.0)
+* [Migration guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
+
 **[Release of BandyerSDK 1.2.0-beta]**
 BandyerSDK 1.2.0-beta version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
 > **Warning** this revision contains **breaking changes** in the SDK public API.
