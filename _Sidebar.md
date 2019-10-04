@@ -30,3 +30,6 @@
 
 # Migration guides
 [Migrating from 1.1.x to 1.2.0](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
+
+# Diagnostics
+[dSYMs](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/dSYMs)
