@@ -3,7 +3,7 @@ This guide will show you the basic steps you need to make in order to integrate 
 ## SDK configuration
 The first thing we need to do in order to use the BandyerSDK is configuring and initializing it. In the code samples below, we are going to initialize the BandyerSDK in our sample AppDelegate. We do it there for convenience but you are not required to do so, you can initialize the BandyerSDK in any point of your code, just make sure to do it only once.
  
-You must create a configuration object the SDK will read to configure itself during initialization. Once this object is created you should start setting the environment in which the SDK will run. In the following examples we tell the SDK to connect to the sandbox environment.
+You must create a [configuration object](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html) the SDK will read to configure itself during initialization. Once this object is created you should start setting the environment in which the SDK will run. In the following examples we tell the SDK to connect to the sandbox environment.
 
 ``` objective-c
 //Import the sdk umbrella header
@@ -13,7 +13,7 @@ You must create a configuration object the SDK will read to configure itself dur
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	//The sdk needs a configuration object where it is specified which environment the sdk should work in
+    //The sdk needs a configuration object where it is specified which environment the sdk should work in
     BDKConfig *config = [BDKConfig new];
     
     //Here we are telling the SDK we want to work in a sandbox environment.
@@ -116,7 +116,7 @@ As you might have noticed we done two things: we started the call client calling
 
 ## Responding to call client events
 
-The call client will notify its observers anytime it changes its state or when an incoming call has been received. Let's see if we can connect to Bandyer successfully. We are going to conform the view controller we created to the `BCXCallClientObserver` protocol. When the client starts successfully the `callClientDidStart:` method will be invoked. If an error occurs the `callClient:didFailWithError:` method will be invoked instead.
+The call client will notify its observers anytime it changes its state or when an incoming call has been received. Let's see if we can connect to Bandyer successfully. We are going to conform the view controller we created to the [BCXCallClientObserver](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClientObserver.html) protocol. When the client starts successfully the `callClientDidStart:` method will be invoked. If an error occurs the `callClient:didFailWithError:` method will be invoked instead.
 
 ```objective-c
 
