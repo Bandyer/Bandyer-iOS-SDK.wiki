@@ -2,6 +2,7 @@ If you need dSYMs files for our SDKs versions you can find the here:
 
 ## Versions
 
+- [1.2.2](#1.2.2)
 - [1.2.1](#1.2.1)
 - [1.2.0](#1.2.0)
 - [1.2.0-beta](#1.2.0-beta)
@@ -9,6 +10,12 @@ If you need dSYMs files for our SDKs versions you can find the here:
 - [1.1.0](#1.1.0)
 - [1.0.1](#1.0.1)
 - [1.0.0](#1.0.0)
+
+## 1.2.2
+
+[BandyerSDK](https://static.bandyer.com/corporate/iOS/dSYM/1_2_2/BandyerSDK.framework.dSYM.zip)
+
+[WebRTC](https://static.bandyer.com/corporate/iOS/dSYM/1_2_1/WebRTC.dSYM.zip)
 
 ## 1.2.1
 
