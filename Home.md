@@ -69,6 +69,11 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**[Release of BandyerSDK 1.2.2]**
+BandyerSDK 1.2.2 version is out. This new version fixes some bugs and add some small improvements.
+
+* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.2)
+
 **[Release of BandyerSDK 1.2.1]**
 BandyerSDK 1.2.1 version is out. This new version fixes some bugs.
 
