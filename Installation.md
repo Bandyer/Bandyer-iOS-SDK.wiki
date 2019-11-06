@@ -21,7 +21,7 @@ platform :ios, '9.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'BandyerSDK', :git => 'https://github.com/Bandyer/Bandyer-iOS-SDK.git'
+    pod 'Bandyer', :git => 'https://github.com/Bandyer/Bandyer-iOS-SDK.git'
 end
 ```
 
@@ -37,7 +37,7 @@ $ pod install
 
 1. Clone or download the SDK
 2. Then drag and drop the following frameworks into you XCode project
-  	* `BandyerSDK.framework`
+  	* `Bandyer.framework`
 	* `WebRTC.framework`
 
 3. Then drag and drop the following projects into your XCode project: 
@@ -51,7 +51,7 @@ $ pod install
  	* `TwilioChatClient`
 	  
 5. Then find the "General" tab and under the "Embedded Binaries" section add:
-  	* `BandyerSDK.framework`
+  	* `Bandyer.framework`
 	* `WebRTC.framework`
 	* `Socket.IO-Client-Swift`
 	* `Starscream`
@@ -81,5 +81,5 @@ $ pod install
 	
 9. In the "Build Settings" tab, check that **Enable bitcode** is set to **NO**, and if your app doesn't contain any swift code, set **Always Embed Swift Standard Libraries** to **YES**.
 
-10. Last thing, **BandyerSDK.framework**, **WebRTC.framework** are Fat frameworks and they contain x86 and x64 slices that must be **removed** before submitting your app to the App Store, otherwise your binary won't pass through the AppStore validation checks, and your binary **will be rejected**. 
+10. Last thing, **Bandyer.framework**, **WebRTC.framework** are Fat frameworks and they contain x86 and x64 slices that must be **removed** before submitting your app to the App Store, otherwise your binary won't pass through the AppStore validation checks, and your binary **will be rejected**. 
 For an example of how to remove unsupported architecture see https://dzone.com/articles/creating-a-universal-framework-in-xcode-9

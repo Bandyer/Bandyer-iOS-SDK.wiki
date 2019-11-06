@@ -31,7 +31,7 @@ platform :ios, '9.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'BandyerSDK', :git => 'https://github.com/Bandyer/Bandyer-iOS-SDK.git'
+    pod 'Bandyer', :git => 'https://github.com/Bandyer/Bandyer-iOS-SDK.git'
 end
 ```
 

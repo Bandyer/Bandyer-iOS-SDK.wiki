@@ -7,7 +7,7 @@ You must create a [configuration object](https://docs.bandyer.com/Bandyer-iOS-SD
 
 ``` objective-c
 //Import the sdk umbrella header
-#import <BandyerSDK/BandyerSDK.h>
+#import <Bandyer/Bandyer.h>
 
 @implementation AppDelegate
 
@@ -37,7 +37,7 @@ You must create a [configuration object](https://docs.bandyer.com/Bandyer-iOS-SD
 
 ```swift
 import UIKit
-import BandyerSDK
+import Bandyer
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {

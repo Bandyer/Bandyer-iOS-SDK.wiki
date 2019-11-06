@@ -22,7 +22,7 @@ The BandyerSDK provides a protocol named [BDKUserInfoFetcher](https://docs.bandy
 The following snippet of code shows how the [BDKUserInfoFetcher](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html) protocol can be implemented:
 
 ```objective-c
-#import <BandyerSDK/BandyerSDK.h>
+#import <Bandyer/Bandyer.h>
 
 #import "UserInfoFetcher.h"
 #import "Contact.h"
@@ -78,7 +78,7 @@ The following snippet of code shows how the [BDKUserInfoFetcher](https://docs.ba
 ```
 ```swift
 import Foundation
-import BandyerSDK
+import Bandyer
 
 class UserInfoFetcher: NSObject, BDKUserInfoFetcher {
     private let addressBook: AddressBook

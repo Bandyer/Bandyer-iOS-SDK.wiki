@@ -341,7 +341,7 @@ The following code will show you how to handle those intents.
 ```objective-c
 
 #import <Intents/Intents.h>
-#import <BandyerSDK/BandyerSDK.h>
+#import <Bandyer/Bandyer.h>
 
 #import "AppDelegate.h"
 
@@ -396,7 +396,7 @@ The following code will show you how to handle those intents.
 
 ```swift
 import UIKit
-import BandyerSDK
+import Bandyer
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
