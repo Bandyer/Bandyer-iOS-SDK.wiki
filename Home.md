@@ -63,11 +63,19 @@ We created a collection of tutorials that will guide you to easily integrate our
 	- [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
 	- [Call from URL](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL)
 - Migration guides
+ 	- [Migrating from 1.2.0 to 1.3.0](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0)
 	- [Migrating from 1.1.x to 1.2.0](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
 - Diagnostics
 	- [dSYMs](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/dSYMs)
 
 ## News
+
+**[Release of BandyerSDK 1.3.0]**
+Bandyer SDK 1.3.0 version is out. This new version rename the BandyerSDK module to "Bandyer", and enable swift libraries interoperability.
+> **Warning** this revision contains **breaking changes**.
+
+* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.3.0)
+* [Migration guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0)
 
 **[Release of BandyerSDK 1.2.2]**
 BandyerSDK 1.2.2 version is out. This new version fixes some bugs and add some small improvements.
