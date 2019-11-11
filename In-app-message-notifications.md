@@ -18,15 +18,15 @@ To enable this feature, you must use the [MessageNotificationController](https:/
 
 ## The MessageNotificationController
 
-Inside next code snippet
+Inside next code snippets you can find all the implementation required to enable the feature.
 
 ```objective-c
 @implementation MyViewController
 
-//Reference the controller
+//Reference the controller.
 @property (nonatomic, strong) BCHMessageNotificationController *messageNotificationController;
 
-//Alloc and init it
+//Alloc and init it.
 - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil
 {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
@@ -38,7 +38,7 @@ Inside next code snippet
     return self;
 }
 
-//Setup it inside viewDidLoad
+//Setup it inside viewDidLoad.
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -47,7 +47,7 @@ Inside next code snippet
     self.messageNotificationController.parentViewController = self;
 }
 
-//Manage the possibility to show/hide the notification view
+//Manage the possibility to show/hide the notification view.
 - (void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
@@ -77,18 +77,18 @@ Inside next code snippet
 
 ```swift
 class MyViewController: UIViewController {
-    //Reference the controller and init it
+    //Reference the controller and init it.
     private let messageNotificationController = MessageNotificationController() 
 
-    //Setup it inside viewDidLoad
+    //Setup it inside viewDidLoad.
     override func viewDidLoad() {
         super.viewDidLoad()
     
         messageNotificationController.delegate = self
         messageNotificationController.parentViewController = self
-   }
+    }
 
-    //Manage the possibility to show/hide the notification view
+    //Manage the possibility to show/hide the notification view.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
   
