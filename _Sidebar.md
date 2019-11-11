@@ -19,6 +19,8 @@
 
 [Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call)
 
+[Call banner](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-banner)
+
 # Sending and receiving messages
 [Chat client life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-lifecycle)
 
