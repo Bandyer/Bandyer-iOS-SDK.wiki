@@ -225,7 +225,7 @@ extension MyViewController: ChannelViewControllerDelegate {
 
 ## Where to go from here
 
-The next guide [In-app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications) will show you how show a notification every time a message is received. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples) [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift)) to see how to start sending/receiving messages in a real app.
+The next guide [In-app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications) will teach you how to show a notification every time a message is received. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples) [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift)) to see how to start sending/receiving messages in a real app.
 
 ## What's next 
 
