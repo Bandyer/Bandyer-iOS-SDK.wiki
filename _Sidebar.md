@@ -19,6 +19,10 @@
 
 [Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call)
 
+# Making and receiving messages
+
+[Chat client lifecycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-lifecycle)
+
 # Advanced topics
 [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) 
 
