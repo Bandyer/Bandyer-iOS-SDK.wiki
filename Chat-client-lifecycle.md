@@ -58,5 +58,5 @@ Whenever you don't need anymore the chat services, you must stop the client, usi
 
 ## What's next
 
-- [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call)
-- [Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call)
+-[Channel](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Channel)
+-[Chat notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-notifications)
