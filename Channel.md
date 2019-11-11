@@ -122,36 +122,43 @@ Once you have your intent instance (please note this is required) and your confi
 
 - (void)channelViewControllerDidFinish:(BCHChannelViewController *)controller
 {
+    //This delegate method is invoked when the Channel View Controller has finish his job.
     //Here you must dismiss BCHChannelViewController.
 }
 
 - (void)channelViewController:(BCHChannelViewController *)controller didTapAudioCallWith:(NSArray *)users
 {
+    //This delegate method is invoked when the user press on the audio call button on the NavigationBar.
     //Here you must present Call View controller.
 }
 
 - (void)channelViewController:(BCHChannelViewController *)controller didTapVideoCallWith:(NSArray *)users
 {
+    //This delegate method is invoked when the user press on the video call button on the NavigationBar.
     //Here you must present Call View controller.
 }
 
 - (void)channelViewController:(BCHChannelViewController *)controller didTouchNotification:(BCHChatNotification *)notification
 {
+    //This delegate method is invoked when the user press on in-app message notification.
     //Here you must present Chat View controller.
 }
 
 - (void)channelViewController:(BCHChannelViewController *)controller willHide:(BCKCallBannerView *)banner
 {
+    //This delegate method is invoked when the call banner view is going to be hidden.
     //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
 }
 
 - (void)channelViewController:(BCHChannelViewController *)controller willShow:(BCKCallBannerView *)banner
 {
+    //This delegate method is invoked when the call banner view is going to be shown.
     //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
 }
 
 - (void)channelViewController:(BCHChannelViewController *)controller didTouchBanner:(BCKCallBannerView *)banner
 {
+    //This delegate method is invoked when the user press on call banner view.
     //Here you must present Call View controller.
 }
 @end
@@ -178,30 +185,37 @@ class MyViewController: UIViewController {
 extension MyViewController: ChannelViewControllerDelegate {
 
     public func channelViewControllerDidFinish(_ controller: ChannelViewController) {
+        //This delegate method is invoked when the Channel View Controller has finish his job.
         //Here you must dismiss BCHChannelViewController.
     }
 
     public func channelViewController(_ controller: ChannelViewController, didTapAudioCallWith users: [String]) {
+        //This delegate method is invoked when the user press on the audio call button on the NavigationBar.
         //Here you must present Call View controller.
     }
 
     public func channelViewController(_ controller: ChannelViewController, didTapVideoCallWith users: [String]) {
+        //This delegate method is invoked when the user press on the video call button on the NavigationBar.
         //Here you must present Call View controller.
     }
 
     public func channelViewController(_ controller: ChannelViewController, didTouch notification: ChatNotification) {
+        //This delegate method is invoked when the user press on in-app message notification.
 	    //Here you must present Chat View controller.
     }
 
     public func channelViewController(_ controller: ChannelViewController, willHide banner: CallBannerView) {
+       //This delegate method is invoked when the call banner view is going to be hidden.
        //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
     }
 
     public func channelViewController(_ controller: ChannelViewController, willShow banner: CallBannerView) {
+       //This delegate method is invoked when the call banner view is going to be shown.
        //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
     }
    
     public func channelViewController(_ controller: ChannelViewController, didTouch banner: CallBannerView) {
+       //This delegate method is invoked when the user press on call banner view.
        //Here you must present Call View controller.
     }
 }
