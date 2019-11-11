@@ -20,14 +20,21 @@ Errors could happen to everyone, so there is also a [failure state](https://docs
 In order to be notified about chat client state changes, you should subscribe as a call client observer conforming to the [BCHChatClientObserver](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCHChatClientObserver.html) protocol. To subscribe as an observer, you chan use this code snippet:
 
 ```objective-c
+@implementation MyViewController
+
 - (void)subscribeAsChatClientObserver
 {
     [BandyerSDK.instance.chatClient addObserver:self queue:dispatch_get_main_queue()];
 }
+
+@end
 ```
 ```swift
-func subscribeAsChatClientObserver() {
-    BandyerSDK.instance().chatClient.add(observer: self, queue: .main)
+class MyViewController: UIViewController {
+
+    func subscribeAsChatClientObserver() {
+        BandyerSDK.instance().chatClient.add(observer: self, queue: .main)
+    }
 }
 ```
 
@@ -36,14 +43,21 @@ The chat client will keep a weak reference to its observers, so you don't have t
 You can also subscribe as observer passing `nil` to the queue parameter, or equivalently: 
 
 ```objective-c
+@implementation MyViewController
+
 - (void)subscribeAsChatClientObserver
 {
     [BandyerSDK.instance.chatClient addObserver:self];
 }
+
+@end
 ```
 ```swift
-func subscribeAsChatClientObserver() {
-    BandyerSDK.instance().chatClient.add(observer: self)
+class MyViewController: UIViewController {
+
+    func subscribeAsChatClientObserver() {
+        BandyerSDK.instance().chatClient.add(observer: self)
+    }
 }
 ```
 
