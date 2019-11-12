@@ -229,5 +229,5 @@ The next guide [In-app message notifications](https://github.com/Bandyer/Bandyer
 
 ## What's next 
 
-- [In-app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications)
+- [In‐app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In‐app-message-notifications)
 - [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information)
