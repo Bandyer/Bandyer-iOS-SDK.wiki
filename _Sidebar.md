@@ -26,7 +26,7 @@
 
 [Channel](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Channel)
 
-[In-app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In--app-message-notifications)
+[In‐app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In‐app-message-notifications)
 
 # Advanced topics
 [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) 
