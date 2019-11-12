@@ -14,7 +14,7 @@ To enable this feature, you must use the [CallBannerController](https://docs.ban
 3. **Setup it inside viewDidLoad.**
 4. **Call show/hide methods.**
 
-## The MessageNotificationController
+## The CallBannerController
 
 Inside next code snippets you can find all the implementation required to enable the feature.
 

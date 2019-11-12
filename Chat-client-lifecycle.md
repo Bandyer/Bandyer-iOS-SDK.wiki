@@ -72,5 +72,5 @@ Whenever you don't need anymore the chat services, you must stop the client, usi
 
 ## What's next
 
--[Channel](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Channel)
--[Chat notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-notifications)
+- [Channel](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Channel)
+- [Chat notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-notifications)

@@ -13,7 +13,7 @@
 [Basic integration](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started)
 
 # Making and receiving calls
-[Call client life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-lifecycle)
+[Call client life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle)
 
 [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call)
 
@@ -22,11 +22,11 @@
 [Call banner](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-banner)
 
 # Sending and receiving messages
-[Chat client life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-lifecycle)
+[Chat client life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle)
 
 [Channel](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Channel)
 
-[In-app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications)
+[In-app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In--app-message-notifications)
 
 # Advanced topics
 [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) 
