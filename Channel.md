@@ -18,7 +18,7 @@ The [Channel view controller](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSD
 3. **Configure the navigation bar appearance** (Optional)**.**
 4. **Provide the intent and the configuration to the channel.**
 
-From now on we are assuming you read the previous guides regarding the [chat client life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-lifecycle).
+From now on we are assuming you read the previous guides regarding the [chat client life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle).
 
 ## The OpenChat Intent
 

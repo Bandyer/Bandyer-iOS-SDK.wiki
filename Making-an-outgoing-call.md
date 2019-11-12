@@ -10,7 +10,7 @@ This guide will show you how to make an outgoing call with the BandyerSDK and ho
 ## Overview
 
 Making an outgoing call with the BandyerSDK is a simple and straightforward process. It requires you to do make few simple steps in your code to setup the call and Bandyer will take care of the rest.
-From now on we are assuming you read the previous guides regarding the [call client initialization and its life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-lifecycle). We are also assuming the Bandyer [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html) is started.
+From now on we are assuming you read the previous guides regarding the [call client initialization and its life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle). We are also assuming the Bandyer [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html) is started.
 
 The steps required to place an outgoing call are the following: 
 

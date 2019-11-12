@@ -11,7 +11,7 @@ This guide will show you how to handle incoming calls and how to show the Bandye
 
 ## Overview
 
-From now on we are assuming you read the previous guides regarding the call client initialization and its lifecycle. We are also assuming the Bandyer call client is started.
+From now on we are assuming you read the previous guides regarding the call client initialization and its [lifecycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle). We are also assuming the Bandyer call client is started.
 
 The steps required to handle an incoming call are the following: 
 
