@@ -155,7 +155,7 @@ The following code listing will show how to present a [call window](https://docs
 
 - (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler
 {
-    if (userActivity.activityType == NSUserActivityTypeBrowsingWeb)
+    if ([userActivity.activityType isEqualToString:NSUserActivityTypeBrowsingWeb])
     {
         NSURL *url = userActivity.webpageURL;
 
