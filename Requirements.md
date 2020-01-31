@@ -37,7 +37,7 @@ The SDK also requires you to link your app against the following frameworks if y
 2. **Intents.framework** (needed if you want to support CallKit features)
 3. **PushKit.framework** (needed if you want to support VoIP push notifications feature)
 
-Several third-party libraries are used within BandyerSDK, and must be linked and refenced in order to make your app compile and link without errors:
+Several third-party libraries are used within BandyerSDK, and must be linked and referenced in order to make your app compile and link without errors:
 
 1. [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift) version >= 15.1
 2. [Starscream](https://github.com/daltoniam/starscream) version >= 3.1.0
@@ -46,7 +46,8 @@ Several third-party libraries are used within BandyerSDK, and must be linked and
 ## Permissions
 
 The Bandyer SDK requires Camera and Microphone permissions. Camera and Microphone permissions system alerts are prompted to the user automatically the first time the SDK is accessing camera or microphone devices. If you want to have more control about when those system alerts are prompted to the user, you must take care of that before the SDK view controller is presented to the user. 
-**Beware**, your app **Info.plist** must contain `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys along with the associated localized string messages that will be prompted to the user. Failing to do so will result in an app crash when the framework will try to capture video frames from the camera or audio frames from the microphone. For more information head over to our [permission guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions)
+**Beware**, your app **Info.plist** must contain `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys along with the associated localized string messages that will be prompted to the user. Failing to do so will result in an app crash when the framework will try to capture video frames from the camera or audio frames from the microphone. You might also need to add the `NSPhotoLibraryUsageDescription` key along with the associated localized string message to your app **Info.plist** file if you are targeting iOS 10.0 or below.
+For more information head over to our [permission guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions)
 
 ## ARC
 
@@ -70,7 +71,7 @@ Make sure to disable bitcode for your project: Go to your project's settings and
 1. **x64**
 1. **x86** 
 
-> Beware, **Bandyer** is a Fat dynamic framework. It contains slices for x86 and x64 architectures. If you are submitting your app to the Apple App Store, linking **Bandyer** without removing those slices, your binary will be rejected because contains unsupported architectures.  
+> WARNING, **Bandyer** is a Fat dynamic framework. It contains slices for x86 and x64 architectures. If you are submitting your app to the Apple App Store, you must make sure to remove the x86 and x64 architectures slices from the **Bandyer** framework embedded in your binary, otherwise your binary will be rejected because contains unsupported architectures.  
 
 ## Swift
 
