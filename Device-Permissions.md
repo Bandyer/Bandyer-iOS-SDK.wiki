@@ -1,4 +1,10 @@
-# Camera and Microphone permissions
+## Table of contents
+
+- [Camera and Microphone](#camera-and-microphone)
+- [Photo Library](#photo-library)
+- [Push Notifications](#push-notifications)
+
+## Camera and Microphone
 
 Apps that requires access to camera or microphone must be granted access to those devices explicitly by the user before they can access them, otherwise the system will abort the App process. Apps using the Bandyer SDK are no exception, but the SDK is going to take care of it for you automatically the first time it needs to access the camera device or the microphone device. 
 Since iOS 10, app developers are required to add a textual usage description that will be added to the system alerts prompted to the user. 
@@ -24,7 +30,12 @@ Now do the same steps selecting "Privacy - Microphone Usage Description" this ti
 
 ![Permissions 4](img/permissions-camera-microphone-usage-description-4.png) 
 
+## Photo Library 
 
-# Notification permissions
+The **Bandyer** sdk provides collaboration features that enables you to share files with other peers during a call. In order to access the files a user wants to share, the SDK might need the permission to access the user's photo library. The **Bandyer** sdk makes use of UIImagePickerController, which requires you to add the `NSPhotoLibraryUsageDescription` key alongside with a localized message into your App **Info.plist**, if you are targeting iOS 10.0 or below. Failing to do so will result in a runtime crash (on devices running iOS 10.0 or below) when the user triggers an access to hers/his photo library. 
+
+Adding the `NSPhotoLibraryUsageDescription` to your App **Info.plist** it's an easy task. You should follow the same steps you did before when adding the `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys to the Info.plist file.
+
+## Push Notifications
 
 If your app relies on the features provided by the [CallKit](https://developer.apple.com/documentation/callkit) framework, it is highly recommended you also enable [VOIP notifications](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/EnergyGuide-iOS/OptimizeVoIP.html) in your app, making it able to receive incoming calls even when your app is not in foreground. At the time of this writing, VOIP notifications don't require you to request explicit permission to the end-user. This is not true for standard push notifications though.
