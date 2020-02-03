@@ -75,4 +75,4 @@ Make sure to disable bitcode for your project: Go to your project's settings and
 
 ## Swift
 
-The Bandyer SDK uses Swift 5.0.
+The Bandyer SDK uses Swift 5.1.
