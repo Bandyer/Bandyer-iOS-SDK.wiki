@@ -74,6 +74,11 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**[Release of BandyerSDK 1.4.0]**
+Bandyer SDK 1.4.0 version is out. This new version introduces in-app screensharing and fixes some bugs.
+
+* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.4.0)
+
 **[Release of BandyerSDK 1.3.0]**
 Bandyer SDK 1.3.0 version is out. This new version rename the BandyerSDK module to "Bandyer", and enable swift libraries interoperability.
 > **Warning** this revision contains **breaking changes**.
@@ -129,7 +134,7 @@ BandyerSDK 1.0.0 version is out. The first release of our SDK contains support f
 
 ## Sample apps
 
-As developers we know that the most effective way to understand any piece of tecnology it's getting "your hands dirty" on it. We created two repositories containing a set of sample apps that will show you and teach you how to integrate our SDK in your mobile app.Both repositories contain the same sample apps, the only difference is in the language in which those apps are written. We chose to showcase the SDK capabilities both in objective-c and in swift making easy for developers, not used to one language or another, to see BandyerSDK in action in their language of choice. 
+As developers we know that the most effective way to understand any piece of tecnology it's getting "your hands dirty" on it. We created two repositories containing a set of sample apps that will show you and teach you how to integrate our SDK in your mobile app. Both repositories contain the same sample apps, the only difference is in the language in which those apps are written. We chose to showcase the SDK capabilities both in objective-c and in swift making easy for developers, not used to one language or another, to see BandyerSDK in action in their language of choice. 
 In these repositories you'll find the code both for the basic and for the most advanced usage of our SDK 
 together with the code accompanying the user guides presented in this wiki:
 
