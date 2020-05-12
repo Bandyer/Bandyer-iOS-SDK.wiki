@@ -2,6 +2,7 @@
 
 - [Camera and Microphone](#camera-and-microphone)
 - [Photo Library](#photo-library)
+- [iCloud](#icloud)
 - [Push Notifications](#push-notifications)
 
 ## Camera and Microphone
@@ -35,6 +36,22 @@ Now do the same steps selecting "Privacy - Microphone Usage Description" this ti
 The **Bandyer** sdk provides collaboration features that enables you to share files with other peers during a call. In order to access the files a user wants to share, the SDK might need the permission to access the user's photo library. The **Bandyer** sdk makes use of UIImagePickerController, which requires you to add the `NSPhotoLibraryUsageDescription` key alongside with a localized message into your App **Info.plist**, if you are targeting iOS 10.0 or below. Failing to do so will result in a runtime crash (on devices running iOS 10.0 or below) when the user triggers an access to hers/his photo library. 
 
 Adding the `NSPhotoLibraryUsageDescription` to your App **Info.plist** it's an easy task. You should follow the same steps you did before when adding the `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys to the Info.plist file.
+
+## iCloud
+
+**Bandyer** collaboration features require iCloud entitlements to be present in your app. If you are targeting iOS 10 or earlier, this is a required step. Otherwise if you don't add this entitlement and your user opens the Bandyer filesharing panel trying to select a file, your app will crash. We cannot check whether the app is properly entitled at runtime, so you must take care of this caveat to avoid runtime crashes. Enabling iCloud entitlements is easy:
+
+First open your App.xcodeproj file in the project navigator panel, then select your app target and the "Signing & Capabilites" panel. Your screen should be displaying something like this:
+
+![Permission 5](img/permissions-icloud-entitlements-1.png)
+
+Click on the "+ Capability" button and from the drop down select "iCloud"
+
+![Permission 6](img/permissions-icloud-entitlements-2.png)
+
+Finally enable the "key-value" storage checkmark, and when prompted select the development team you will be using to sign your app
+
+![Permission 7](img/permissions-icloud-entitlements-3.png)
 
 ## Push Notifications
 
