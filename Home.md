@@ -20,9 +20,9 @@ Bandyer is an in-cloud collaborative solution for corporates, featuring a rich s
 
 ## Installation
 
-Before installing the BandyerSDK in your project, we strongly advice you to checkout our [requirements guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements). You should also get your credentials to get access to the Bandyer platform. Head over to the [credentials guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials) for more info about that.
+Before installing the BandyerSDK in your project, we strongly advice you to checkout our [requirements guide][requirements]. You should also get your credentials to get access to the Bandyer platform. Head over to the [credentials guide][credentials] for more info about that.
 
-The most straightforward way to add the BandyerSDK to your app is using the [CocoaPods](http://cocoapods.org/) dependency manager. If you're new to CocoaPods, head over to their [website](http://cocoapods.org/) where you can find a lot of helpful documentation to get you started with it.
+The most straightforward way to add the BandyerSDK to your app is using the [CocoaPods][cocoapods] dependency manager. If you're new to CocoaPods, head over to their [website][cocoapods] where you can find a lot of helpful documentation to get you started with it.
 
 To integrate the SDK into your Xcode project using CocoaPods, you just need to specify it in your Podfile, like so:
 
@@ -45,67 +45,67 @@ $ pod install
 
 ## Guides
 
-We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started), it will teach you the basic interaction with our SDK.
+We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide][getting_started], it will teach you the basic interaction with our SDK.
 
 ## News
 
 **[Release of BandyerSDK 1.4.0]**
 Bandyer SDK 1.4.0 version is out. This new version introduces in-app screensharing and fixes some bugs.
 
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.4.0)
+* [Release notes][rel_1.4.0]
 
 **[Release of BandyerSDK 1.3.0]**
 Bandyer SDK 1.3.0 version is out. This new version rename the BandyerSDK module to "Bandyer", and enable swift libraries interoperability.
 > **Warning** this revision contains **breaking changes**.
 
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.3.0)
-* [Migration guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0)
+* [Release notes][rel_1.3.0]
+* [Migration guide][mig_1.3.0]
 
 **[Release of BandyerSDK 1.2.2]**
 BandyerSDK 1.2.2 version is out. This new version fixes some bugs and add some small improvements.
 
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.2)
+* [Release notes][rel_1.2.2]
 
 **[Release of BandyerSDK 1.2.1]**
 BandyerSDK 1.2.1 version is out. This new version fixes some bugs.
 
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.1)
+* [Release notes][rel_1.2.1]
 
 **[Release of BandyerSDK 1.2.0]**
 BandyerSDK 1.2.0 version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
 > **Warning** this revision contains **breaking changes** in the SDK public API.
  
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.0)
-* [Migration guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
+* [Release notes][rel_1.2.0]
+* [Migration guide][mig_1.2.0]
 
 **[Release of BandyerSDK 1.2.0-beta]**
 BandyerSDK 1.2.0-beta version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
 > **Warning** this revision contains **breaking changes** in the SDK public API.
  
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.0-beta)
-* [Migration guide](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0)
+* [Release notes][rel_1.2.0-beta]
+* [Migration guide][mig_1.2.0]
 
 **[Release of BandyerSDK 1.1.1]**
 BandyerSDK 1.1.1 version is out. Fix a bug in remote snapshot resulting in a dark image being captured. Fix a bug affecting audio upgradable calls.
 > **Warning** this revision contains some small **breaking changes** in the SDK public API. 
 
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.1.1)
+* [Release notes][rel_1.1.1]
 
 **[Release of BandyerSDK 1.1.0]**
 BandyerSDK 1.1.0 version is out. This new version features a collaborative interactive board, and remote camera feed snapshot.
 
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.1.0)
+* [Release notes][rel_1.1.0]
 
 **[Release of BandyerSDK 1.0.1]**
 BandyerSDK 1.0.1 version is out. Fix a bug that lead to an app crash when handling a refused call.
 
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.1)
+* [Release notes][rel_1.0.1]
 
 **[Release of BandyerSDK 1.0.0]**
 
 BandyerSDK 1.0.0 version is out. The first release of our SDK contains support for: voice and video calls, call from URL, CallKit integration, voice calls upgradable to video calls.
 
-* [Release notes](https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.0) 
+* [Release notes][rel_1.0.0] 
 
 ## Sample apps
 
@@ -113,13 +113,35 @@ As developers we know that the most effective way to understand any piece of tec
 In these repositories you'll find the code both for the basic and for the most advanced usage of our SDK 
 together with the code accompanying the user guides presented in this wiki:
 
-- [Objective-c samples](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples)
-- [Swift samples](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift)
+- [Objective-c samples][samples-objc]
+- [Swift samples][samples-swift]
 
 ## Code documentation
 
-You can find our code documentation [here](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/index.html)
+You can find our code documentation [here][doc-ref]
 
 ## Looking for other platforms?
 
-If you're looking for the Android platform head over to our [Android repository](https://github.com/Bandyer/Bandyer-Android-SDK) to get the latest SDK version. We also ship a Cordova plugin for Hybrid applications, head over to our [Cordova repository](https://github.com/Bandyer/Bandyer-Cordova-Plugin) to get our latest plugin version. 
+If you're looking for the Android platform head over to our [Android repository][android] to get the latest SDK version. We also ship a Cordova plugin for Hybrid applications, head over to our [Cordova repository][cordova] to get our latest plugin version. 
+
+[requirements]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements
+[credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
+[cocoapods]: http://cocoapods.org/
+[getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_1.4.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.4.0
+[rel_1.3.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.3.0
+[rel_1.2.2]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.2
+[rel_1.2.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.1
+[rel_1.2.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.0
+[rel_1.2.0-beta]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.0-beta
+[rel_1.1.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.1.1
+[rel_1.1.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.1.0
+[rel_1.0.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.1
+[rel_1.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.0
+[mig_1.3.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
+[mig_1.2.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
+[samples-objc]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
+[samples-swift]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
+[doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/index.html
+[android]: https://github.com/Bandyer/Bandyer-Android-SDK
+[cordova]: https://github.com/Bandyer/Bandyer-Cordova-Plugin
