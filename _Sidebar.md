@@ -24,7 +24,7 @@
 # Sending and receiving messages
 [Chat client life cycle][chat_client]
 
-[Channel][opening_chat]
+[Opening a chat][opening_chat]
 
 [In‐app message notifications][in_app_notifications]
 
@@ -58,7 +58,7 @@
 [incoming_call]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
 [call_banner]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-banner
 [chat_client]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle
-[opening_chat]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Channel
+[opening_chat]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat
 [in_app_notifications]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In‐app-message-notifications
 [user_details]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [callkit]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
