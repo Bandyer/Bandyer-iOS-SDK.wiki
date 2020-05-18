@@ -30,12 +30,14 @@ The following Cocoa frameworks must be linked into the application target for pr
 1. **CoreServices.framework**
 1. **Photos.framework**
 1. **Security.framework**
+1. **PushKit.framework** (needed if you want to support VoIP push notifications feature)
 
 The SDK also requires you to link your app against the following frameworks if you want to take advantage of CallKit and VoIP Push notifications in your app:
 
 1. **CallKit.framework** (needed if you want to support CallKit features)
 2. **Intents.framework** (needed if you want to support CallKit features)
-3. **PushKit.framework** (needed if you want to support VoIP push notifications feature)
+
+> BandyerSDK is linked with weak references to **CallKit.framework**. If you want to enable **CallKit.framework** you must link that framework strongly in your app. 
 
 Several third-party libraries are used within BandyerSDK, and must be linked and referenced in order to make your app compile and link without errors:
 
