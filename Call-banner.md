@@ -1,4 +1,4 @@
-When there is an ongoing call, your view controller could show a banner to highlight the presence of that call.
+Starting from 1.2.0 version, the BandyerSDK allows the user to "leave" the call screen temporarely navigating back to the BandyerSDK host app. It goes without saying that user might want to navigate back to the call screen when they have finished handling their side task for which they left the call screen in the first place. When there is an ongoing call, your app should present a small banner reminding the user a call is in progress. This banner will also allow the user to come back to the call screen when touched. The [CallBannerController][1] handles all this logic for you, this guide will show you how use it. 
 
 ## Table of contents:
 
@@ -7,47 +7,50 @@ When there is an ongoing call, your view controller could show a banner to highl
 
 ## Overview
 
-To enable this feature, you must use the [CallBannerController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/CallBannerController.html) class, following those steps.
+To enable this feature, you must use the [CallBannerController][1] class, following these steps.
 
-1. **Reference the controller inside your view controller.**
-2. **Alloc and init it.**
-3. **Setup it inside viewDidLoad.**
-4. **Call show/hide methods.**
+1. **Setup a CallBannerController instance**
+2. **Call show/hide methods at the appropriate moments**
+3. **Handle its events**
 
 ## The CallBannerController
 
 Inside next code snippets you can find all the implementation required to enable the feature.
 
 ```objective-c
+
+@interface MyViewController()
+
+@property (nonatomic, strong) BDKCallBannerController *callBannerController;
+
+@end
+
 @implementation MyViewController
 
-//Reference the controller.
-@property (nonatomic, strong) BCKCallBannerController *callBannerController;
-
-//Alloc and init it.
 - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil
 {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
     if (self)
     {
-        _callBannerController = [BCKCallBannerController new];
+	    //1st we create a BDKCallBannerController instance, we will manage through the lifecycle of this view controller
+        _callBannerController = [BDKCallBannerController new];
     }
 
     return self;
 }
 
-//Setup it inside viewDidLoad.
 - (void)viewDidLoad
 {
     [super viewDidLoad];
 
+	//2nd we setup it inside viewDidLoad registering as its delegate, providing it the view controller it will use to show the call banner onto.
     self.callBannerController.delegate = self;
     self.callBannerController.parentViewController = self;
 }
 
-//Manage the possibility to show/hide the banner view.
 - (void)viewWillAppear:(BOOL)animated
 {
+	//3rd we bind the banner lifecyle to the view controller lifecycle
     [super viewWillAppear:animated];
 
     [self.callBannerController show];
@@ -55,31 +58,32 @@ Inside next code snippets you can find all the implementation required to enable
 
 - (void)viewWillDisappear:(BOOL)animated
 {
+	//4th don't forget to stop it when the view controller's view disappears.
     [super viewWillDisappear:animated];
     
     [self.callBannerController hide];
 }
 
-//-------------------------------------------------------------------------------------------
 #pragma mark - Call Banner Controller delegate
-//-------------------------------------------------------------------------------------------
 
-- (void)callBannerController:(BCKCallBannerController *_Nonnull)controller willHide:(BCKCallBannerView *_Nonnull)banner
+//5th Handle the CallBannerController events
+
+- (void)callBannerController:(BDKCallBannerController *_Nonnull)controller willHide:(BDKCallBannerView *_Nonnull)banner
 {
    //This method in invoked when the banner is going to be hidden.
-   //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
+   //Here you should handle the state of your view controller accordingly, for example managing the status bar appearance.
 }
 
-- (void)callBannerController:(BCKCallBannerController *_Nonnull)controller willShow:(BCKCallBannerView *_Nonnull)banner
+- (void)callBannerController:(BDKCallBannerController *_Nonnull)controller willShow:(BDKCallBannerView *_Nonnull)banner
 {
    //This method in invoked when the banner is going to be shown.
-   //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
+   //Here you should handle the state of your view controller accordingly, for example managing the status bar appearance.
 }
 
-- (void)callBannerController:(BCKCallBannerController *_Nonnull)controller didTouch:(BCKCallBannerView *_Nonnull)banner
+- (void)callBannerController:(BDKCallBannerController *_Nonnull)controller didTouch:(BDKCallBannerView *_Nonnull)banner
 {
    //This method in invoked when the user thouches the banner.
-   //Here you must present Call View controller.
+   //Here you should show the previously hidden CallWindow
 }
 
 @end
@@ -87,13 +91,14 @@ Inside next code snippets you can find all the implementation required to enable
 
 ```swift
 class MyViewController: UIViewController {
-    //Reference the controller and init it.
+	    //1st we create a BDKCallBannerController instance, we will manage through the lifecycle of this view controller
     private let callBannerController = CallBannerController() 
 
     //Setup it inside viewDidLoad.
     override func viewDidLoad() {
         super.viewDidLoad()
     
+    	//2nd we setup it inside viewDidLoad registering as its delegate, providing it the view controller it will use to show the call banner onto.
         callBannerController.delegate = self
         callBannerController.parentViewController = self
    }
@@ -102,36 +107,40 @@ class MyViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
   
+	  	//3rd we bind the banner lifecyle to the view controller lifecycle
         callBannerController.show()
     }
 
     override public func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
 
+		//4th don't forget to stop it when the view controller's view disappears.
         callBannerController.hide()
     }
 }
 
-//MARK: Call banner controller delegate
+// MARK: Call banner controller delegate
 extension MyViewController: CallBannerControllerDelegate {
+	//5th Handle the CallBannerController events
 
     public func callBannerController(_ controller: CallBannerController, willHide banner: CallBannerView) {
        //This method in invoked when the banner is going to be hidden.
-       //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
+       //Here you should handle the state of your view controller accordingly, for example managing the status bar appearance.
     }
 
     public func callBannerController(_ controller: CallBannerController, willShow banner: CallBannerView) {
        //This method in invoked when the banner is going to be shown.
-       //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
+       //Here you should handle the state of your view controller accordingly, for example managing the status bar appearance.
     }
 
     public func callBannerController(_ controller: CallBannerController, didTouch banner: CallBannerView) {
        //This method in invoked when the user thouches the banner.
-       //Here you must present Call View controller.
+	   //Here you should show the previously hidden CallWindow
     }
 }
 ```
 
 **That's it!** the steps you've seen are the only steps required to properly show the banner view.
 
+[1]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/CallBannerController.html
 
