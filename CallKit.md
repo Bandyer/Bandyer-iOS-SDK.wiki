@@ -1,4 +1,4 @@
-The Bandyer iOS SDK has built-in support for [CallKit](https://developer.apple.com/documentation/callkit) framework. The SDK leverages the power of [CallKit](https://developer.apple.com/documentation/callkit) framework allowing your app to seamlessly integrate with the iOS call system. The SDK will take care of interfacing with [CallKit](https://developer.apple.com/documentation/callkit) framework without you to know how it works or that it exists at all. Well, sort of... there are a few caveats that must be taken into account.
+The Bandyer iOS SDK has built-in support for [CallKit][callkit-doc-ref] framework. The SDK leverages the power of [CallKit][callkit-doc-ref] framework allowing your app to seamlessly integrate with the iOS call system. The SDK will take care of interfacing with [CallKit][callkit-doc-ref] framework without you to know how it works or that it exists at all. Well, sort of... there are a few caveats that must be taken into account.
 
 ## Table of Contents:
 
@@ -19,7 +19,7 @@ The Bandyer iOS SDK has built-in support for [CallKit](https://developer.apple.c
 
 ## Requirements
 
-- [CallKit](https://developer.apple.com/documentation/callkit) framework has been introduced in iOS 10.0, so it can be used from iOS 10.0 onward. 
+- [CallKit][callkit-doc-ref] framework has been introduced in iOS 10.0, so it can be used from iOS 10.0 onward. 
 - Requires you to specify some background application modes in your app configuration.
 
 ## Application Setup
@@ -28,9 +28,9 @@ The following steps will guide you through the configuration of your app to enab
 
 ### App background modes
 
-In order for [CallKit](https://developer.apple.com/documentation/callkit) to work properly the app background modes must be updated to let the system know that your App supports VOIP communication. This trivial step must be done once and then you can almost forget about it, but it is extremely important otherwise [CallKit](https://developer.apple.com/documentation/callkit) is not going to work. 
+In order for [CallKit][callkit-doc-ref] to work properly the app background modes must be updated to let the system know that your App supports VOIP communication. This trivial step must be done once and then you can almost forget about it, but it is extremely important otherwise [CallKit][callkit-doc-ref] is not going to work. 
 The easiest way to enable background modes is adding those capabilities through Xcode. Otherwise you can add those capabilities in your App Info.plist file by yourself.
-The required background modes needed to make [CallKit](https://developer.apple.com/documentation/callkit) work are: `audio` and `voip`. 
+The required background modes needed to make [CallKit][callkit-doc-ref] work are: `audio` and `voip`. 
 You can enable them in Xcode's Capabilities panel of your App. Make sure "Background modes" switch is on and both "Audio, AirPlay and Picture in Picture" and "Voice over IP" checkboxes are enabled.
 
 ![App Background Modes Xcode](img/callkit-background-modes.png)
@@ -38,7 +38,7 @@ You can enable them in Xcode's Capabilities panel of your App. Make sure "Backgr
 
 ### Linking CallKit
 
-[CallKit](https://developer.apple.com/documentation/callkit) framework is not a required SDK dependency (it is a weak dependency), so your app must link CallKit if you want to enable the support for it. In order for the SDK to be aware of it, you must link your app against **CallKit.framework**. 
+[CallKit][callkit-doc-ref] framework is not a required SDK dependency (it is a weak dependency), so your app must link CallKit if you want to enable the support for it. In order for the SDK to be aware of it, you must link your app against **CallKit.framework**. 
 To do so, open up your App project in **Xcode** and select your App .xcodeproj file in the "Project Navigator" panel. 
 
 ![CallKit linking step 1](img/callkit-linking-step1.png)
@@ -239,7 +239,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ### Contact Handles
 
-Bandyer SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Bandyer platform through hers/his "user alias", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information on the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias". This holds also true for [CallKit](https://developer.apple.com/documentation/callkit). Whenever the system call UI is presented to the end-user, we must provide it an handle object that has the purpose (in CallKit land) of identifying a contact in the end-user's address book.
+Bandyer SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Bandyer platform through hers/his "user alias", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information on the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias". This holds also true for [CallKit][callkit-doc-ref]. Whenever the system call UI is presented to the end-user, we must provide it an handle object that has the purpose (in CallKit land) of identifying a contact in the end-user's address book.
 
 The following image will show how the system looks like if you don't provide an handle provider to the SDK
 
@@ -249,8 +249,8 @@ If you look at the name of the caller in the image above, you'll see that instea
 
 #### TL;DR
 
-[CallKit](https://developer.apple.com/documentation/callkit) needs [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by [CallKit](https://developer.apple.com/documentation/callkit), the Bandyer SDK must provide those [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects to it. In order to create [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects with meaningful user information, the SDK must be provided an object that is able to create [CXHandle](https://developer.apple.com/documentation/callkit/cxhandle) objects from "user aliases". The [BCXHandleProvider](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html) protocol serves this purpose. You should create or provide an instance of an object conforming to this protocol when the SDK is being configured. 
-Here we are going to show you how to configure the sdk and how a possible implementation of the [BCXHandleProvider](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html) looks like.
+[CallKit][callkit-doc-ref] needs [CXHandle][cxhandle-doc-ref] objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by [CallKit][callkit-doc-ref], the Bandyer SDK must provide those [CXHandle][cxhandle-doc-ref] objects to it. In order to create [CXHandle][cxhandle-doc-ref] objects with meaningful user information, the SDK must be provided an object that is able to create [CXHandle][cxhandle-doc-ref] objects from "user aliases". The [BCXHandleProvider][bcxhandleprovider-doc-ref] protocol serves this purpose. You should create or provide an instance of an object conforming to this protocol when the SDK is being configured. 
+Here we are going to show you how to configure the sdk and how a possible implementation of the [BCXHandleProvider][bcxhandleprovider-doc-ref] looks like.
 
 ```objective-c
 
@@ -334,7 +334,7 @@ When a call is being performed the native system call UI will show a video butto
  
 If the user taps the button a SiriKit Intent is generated and forwarded to your App delegate. In order to enable the video in the call you must forward the received Siri intent to the BandyerSDK call view controller.
 
-> Beware, SiriKit has changed its public api on iOS 13.0. In iOS 10.0 till iOS 13.0 you will receive an [NSUserActivity](https://developer.apple.com/documentation/foundation/nsuseractivity) containing an interaction object that carries a [INStartVideoCallIntent](https://developer.apple.com/documentation/sirikit/instartvideocallintent) object whereas starting from iOS 13.0 the interaction object will carry a [INStartCallIntent](https://developer.apple.com/documentation/sirikit/instartcallintent)
+> Beware, SiriKit has changed its public api on iOS 13.0. In iOS 10.0 till iOS 13.0 you will receive an [NSUserActivity][nsuseractivity-doc-ref] containing an interaction object that carries a [INStartVideoCallIntent][instartvideocallintent-doc-ref] object whereas starting from iOS 13.0 the interaction object will carry a [INStartCallIntent][instartcallintent-doc-ref]
 
 The following code will show you how to handle those intents.
 
@@ -346,6 +346,8 @@ The following code will show you how to handle those intents.
 #import "AppDelegate.h"
 
 @interface AppDelegate ()
+
+@property (nonatomic, strong) BDKCallWindow *callWindow;
 
 @end
 
@@ -360,15 +362,21 @@ The following code will show you how to handle those intents.
 
 - (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray<id <UIUserActivityRestoring>> *__nullable restorableObjects))restorationHandler
 {
+    //When System call ui is shown to the user, it will show a "video" button if the call supports it.
+    //The code below will handle the siri intent received from the system and it will hand it to the call view controller
+    //if the controller is presented
+
     if (@available(iOS 13.0, *))
     {
         if ([userActivity.interaction.intent isKindOfClass:INStartCallIntent.class])
         {
-            //It is up to you to get the Bandyer view controller
-            BDKCallViewController *callViewController = [self getTheCallViewController];
+            [self.callWindow handleINStartCallIntent:(INStartCallIntent *) userActivity.interaction.intent];
 
-            [callViewController handleINStartCallIntent:(INStartCallIntent *) userActivity.interaction.intent];
-
+            return YES;
+        } else if ([userActivity.interaction.intent isKindOfClass:INStartVideoCallIntent.class])
+        {
+            [self.callWindow handleINStartVideoCallIntent:(INStartVideoCallIntent *) userActivity.interaction.intent];
+            
             return YES;
         }
     } else
@@ -377,10 +385,7 @@ The following code will show you how to handle those intents.
         {
             if ([userActivity.interaction.intent isKindOfClass:INStartVideoCallIntent.class])
             {
-            	 //It is up to you to get the Bandyer view controller
-                BDKCallViewController *callViewController = [self getTheCallViewController];
-
-                [callViewController handleINStartVideoCallIntent:(INStartVideoCallIntent *) userActivity.interaction.intent];
+                [self.callWindow handleINStartVideoCallIntent:(INStartVideoCallIntent *) userActivity.interaction.intent];
 
                 return YES;
             }
@@ -402,6 +407,7 @@ import Bandyer
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
+    var callWindow: CallWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     
@@ -412,24 +418,40 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 extension AppDelegate {
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
-        if #available(iOS 13.0, *){
-            if userActivity.interaction?.intent is INStartCallIntent{
-                let callController = getCallViewController()
-                
-                callController.handle(startCallIntent: userActivity.interaction?.intent as! INStartCallIntent)
+        //When System call ui is shown to the user, it will show a "video" button if the call supports it.
+        //The code below will handle the siri intent received from the system and it will hand it to the call view controller
+        //if the controller is presented
+
+        if #available(iOS 13.0, *) {
+            guard let callController = callWindow?.rootViewController as? CallViewController else {
+                return false
+            }
+            
+            if let startCallIntent = userActivity.interaction?.intent as? INStartCallIntent {
+             	   callController.handle(startCallIntent: callIntent)
+             	   return true
+            } 
+            
+            if let videoCallIntent = userActivity.interaction?.intent as? INStartVideoCallIntent {
+	             callController.handle(startVideoCallIntent: videoCallIntent)
+	             return true
+            }
+            
+            return false
+        } else {
+            if #available(iOS 10.0, *) {
+                guard let videoCallIntent = userActivity.interaction?.intent as? INStartVideoCallIntent else {
+                    return false
+                }
+                guard let callController = callWindow?.rootViewController as? CallViewController else {
+                    return false
+                }
+
+                callController.handle(startVideoCallIntent: videoCallIntent)
                 return true
             }
-        } else {
-            if #available(iOS 10.0, *){
-                if userActivity.interaction?.intent is INStartVideoCallIntent{
-                    let callController = getCallViewController()
-                    
-                    callController.handle(startVideoCallIntent: userActivity.interaction?.intent as! INStartVideoCallIntent)
-                    return true
-                }
-            }
         }
-        
+
         return false
     }
 }
@@ -438,7 +460,7 @@ extension AppDelegate {
 
 ## Opt-out CallKit
 
-If you choose to opt-out CallKit altoghether, you can do so telling the BandyerSDK to not use CallKit during the SDK initialization. The "callKitEnabled" property on [BDKConfig](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html) class serves this purpose.
+If you choose to opt-out CallKit altoghether, you can do so telling the BandyerSDK to not use CallKit during the SDK initialization. The "callKitEnabled" property on [BDKConfig][bdkconfig-doc-ref] class serves this purpose.
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -456,7 +478,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ## Sample apps
 
-We created two sample apps, one in [objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example) and one in [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example) to show you how to integrate the BandyerSDK in your app with CallKit support enabled.
+We created two sample apps, one in [objective-c][objective-c-sample] and one in [swift][swift-sample] to show you how to integrate the BandyerSDK in your app with CallKit support enabled.
 
 ## Where to go from here
 
@@ -465,3 +487,13 @@ Now that you have configured your app to handle CallKit you should take a look a
 ## What's next
 
 * [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
+
+[callkit-doc-ref]: https://developer.apple.com/documentation/callkit
+[cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
+[bcxhandleprovider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html
+[nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
+[instartvideocallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartvideocallintent
+[instartcallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartcallintent
+[bdkconfig-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html
+[objective-c-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
+[swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
