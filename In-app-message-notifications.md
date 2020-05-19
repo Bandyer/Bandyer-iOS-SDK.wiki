@@ -9,7 +9,9 @@ When a message is received, there is the possibility to see a custom in-app noti
 
 ## Overview
 
-To enable this feature, you must use the [MessageNotificationController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/MessageNotificationController.html) class, following those steps.
+Starting from version 1.5.0 the [MessageNotificationController][message-notification-controller-doc-ref] is **deprecated**. If you are targeting the 1.5.0 version or a newer version of the BandyerSDK you should take a look at the [In-app notifications guide][in-app-notifications-guide] instead.
+ 
+To enable this feature, you must use the [MessageNotificationController][message-notification-controller-doc-ref] class, following those steps.
 
 1. **Reference the controller inside your view controller.**
 2. **Alloc and init it.**
@@ -21,12 +23,15 @@ To enable this feature, you must use the [MessageNotificationController](https:/
 Inside next code snippets you can find all the implementation required to enable the feature.
 
 ```objective-c
-@implementation MyViewController
 
-//Reference the controller.
+@interface MyViewController()
+
 @property (nonatomic, strong) BCHMessageNotificationController *messageNotificationController;
 
-//Alloc and init it.
+@end
+
+@implementation MyViewController
+
 - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil
 {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
@@ -38,7 +43,6 @@ Inside next code snippets you can find all the implementation required to enable
     return self;
 }
 
-//Setup it inside viewDidLoad.
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -47,7 +51,6 @@ Inside next code snippets you can find all the implementation required to enable
     self.messageNotificationController.parentViewController = self;
 }
 
-//Manage the possibility to show/hide the notification view.
 - (void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
@@ -62,9 +65,7 @@ Inside next code snippets you can find all the implementation required to enable
     [self.messageNotificationController hide];
 }
 
-//-------------------------------------------------------------------------------------------
 #pragma mark - Message Notification Controller delegate
-//-------------------------------------------------------------------------------------------
 
 - (void)messageNotificationController:(BCHMessageNotificationController *)controller didTouch:(BCHChatNotification *)notification
 {
@@ -77,7 +78,7 @@ Inside next code snippets you can find all the implementation required to enable
 
 ```swift
 class MyViewController: UIViewController {
-    //Reference the controller and init it.
+
     private let messageNotificationController = MessageNotificationController() 
 
     //Setup it inside viewDidLoad.
@@ -88,7 +89,6 @@ class MyViewController: UIViewController {
         messageNotificationController.parentViewController = self
     }
 
-    //Manage the possibility to show/hide the notification view.
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
   
@@ -116,9 +116,14 @@ extension MyViewController: MessageNotificationControllerDelegate {
 
 ## Where to go from here
 
-The next guide [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) will show you how customize appearance of message notification view. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples) [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift)) to see how to show in-app notification.
+The next guide [Customizing user information][customizing-user-information-guide] will show you how customize appearance of message notification view. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c][objective-c-samples] [swift][swift-samples]) to see how to show in-app notification.
 
 ## What's next 
 
-- [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information)
+- [Customizing user information][customizing-user-information-guide]
 
+[in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
+[message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/MessageNotificationController.html
+[customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[objective-c-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
+[swift-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
