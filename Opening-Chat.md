@@ -138,12 +138,6 @@ Once you have your intent instance (please note this is required) and your confi
     //Here you must present Call View controller.
 }
 
-- (void)channelViewController:(BCHChannelViewController *)controller didTouchNotification:(BCHChatNotification *)notification
-{
-    //This delegate method is invoked when the user press on in-app message notification.
-    //Here you must present Chat View controller.
-}
-
 - (void)channelViewController:(BCHChannelViewController *)controller willHide:(BCKCallBannerView *)banner
 {
     //This delegate method is invoked when the call banner view is going to be hidden.
@@ -197,11 +191,6 @@ extension MyViewController: ChannelViewControllerDelegate {
     public func channelViewController(_ controller: ChannelViewController, didTapVideoCallWith users: [String]) {
         //This delegate method is invoked when the user press on the video call button on the NavigationBar.
         //Here you must present Call View controller.
-    }
-
-    public func channelViewController(_ controller: ChannelViewController, didTouch notification: ChatNotification) {
-        //This delegate method is invoked when the user press on in-app message notification.
-	    //Here you must present Chat View controller.
     }
 
     public func channelViewController(_ controller: ChannelViewController, willHide banner: CallBannerView) {
