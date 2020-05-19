@@ -176,11 +176,15 @@ The following code listing will show how to present a [call window][callwindow-d
         
         [self.callWindow setConfiguration:config];
         
-        [self.callWindow shouldPresentCallViewControllerWithIntent:intent completion:^(BOOL succeeded) {
-            if (!succeeded)
-            {
-                //Another call is already in progress...
-            }
+        [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
+                 if ([error.domain isEqualToString:BDKCallPresentationErrorDomain.value] && error.code == BDKCallPresentationErrorCodeAnotherCallOnGoing)
+                 {
+                     //Another call is already in progress...
+                 }
+                 else if (error)
+                 {
+                    //Configuration error...
+                 }
         }];
 
         return YES;
@@ -223,12 +227,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             
         let intent = BDKJoinURLIntent(url: url)
             
-        callWindow.shouldPresentCallViewController(intent: intent) { success in
-            if !success {
+        callWindow.presentCallViewController(for: intent) { error in
+            guard let error = error else { return }
+            
+            switch error {
+            case let presentationError as CallPresentationError where presentationError.errorCode == CallPresentationErrorCode.anotherCallOnGoing.rawValue:
                 //Another call is already in progress...
-            }
-        }
-        
+            default:
+                //Configuration error...
+            }        
         return true
     }
 }
