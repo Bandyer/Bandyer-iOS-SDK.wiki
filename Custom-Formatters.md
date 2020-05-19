@@ -11,17 +11,17 @@ This guide will show you how to correctly configure formatters for Bandyer SDK.
 
 ## Overview
 
-The formatter used inside Bandyer SDK is a subclass of [NSFormatter](https://developer.apple.com/documentation/foundation/nsformatter). 
+The formatter used inside Bandyer SDK is a subclass of [NSFormatter][nsformatter-doc-ref]. 
 
 Through Bandyer SDK formattiong options, you can easly change visualization of user related information inside the 
-[Call view controller](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewController.html) and
-[Channel view controller](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewController.html).
+[Call view controller][call-view-controller-doc-ref] and
+[Channel view controller][channel-view-controller-doc-ref].
 
 ## NSFormatter
 
-The required formatter acts like a traditional formatter, so to let it work you need to implement [stringForObjectValue](https://developer.apple.com/documentation/foundation/nsformatter/1415993-stringforobjectvalue) method.
+The required formatter acts like a traditional formatter, so to let it work you need to implement [stringForObjectValue][stringForObjectValue-doc-ref] method.
 
-The next code snippet transforms [BDKUserInfoDisplayItem](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKUserInfoDisplayItem.html) object in a concatenation of first name and last name, joined by an asterisk (for example "John * Doe" will be displayed).
+The next code snippet transforms [BDKUserInfoDisplayItem][user-info-display-item-doc-ref] object in a concatenation of first name and last name, joined by an asterisk (for example "John * Doe" will be displayed).
 
 ```objective-c
 //Header
@@ -85,7 +85,7 @@ class AsteriskFormatter: Formatter {
 
 ## The Call title formatter
 
-To change visualization of user related properties inside `BDKCallViewController` you need to configure the [CallWindow](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/CallWindow.html), passing your custom formatter to the instance of [BDKCallViewControllerConfiguration](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewControllerConfiguration.html).
+To change visualization of user related properties inside `BDKCallViewController` you need to configure the [CallWindow][call-window-doc-ref], passing your custom formatter to the instance of [BDKCallViewControllerConfiguration][call-view-controller-configuration-doc-ref].
 
 > By default, if no `callInfoTitleFormatter` is set, the Bandyer SDK will use a default one, the one concatenating first name and last name with an empty space (for example "John Doe" will be displayed).
 
@@ -108,7 +108,7 @@ callWindow.setConfiguration(config)
 ## The Channel title formatter
 
 To change visualization of user related properties inside `ChannelViewController` navigation title you need to configure the `ChannelViewController ` instance, passing your custom formatter to the instance of 
-[ChannelViewControllerConfiguration](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewControllerConfiguration.html).
+[ChannelViewControllerConfiguration][channel-view-controller-configuration-doc-ref].
 
 > By default, if no `formatter ` is set, the Bandyer SDK will use a default one, the one concatenating first name and last name with an empty space (for example "John Doe" will be displayed).
 
@@ -131,3 +131,12 @@ let config = ChannelViewControllerConfiguration(formnatter: AsteriskFormatter())
 
 channelViewController.configuration = configuration
 ```
+
+[nsformatter-doc-ref]: https://developer.apple.com/documentation/foundation/nsformatter
+[call-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewController.html
+[channel-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewController.html
+[stringForObjectValue-doc-ref]: https://developer.apple.com/documentation/foundation/nsformatter/1415993-stringforobjectvalue 
+[user-info-display-item-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKUserInfoDisplayItem.html
+[call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/CallWindow.html
+[call-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewControllerConfiguration.html
+[channel-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewControllerConfiguration.html
