@@ -31,6 +31,8 @@
 # Advanced topics
 [Customizing user information][user_details]
 
+[Custom formatters][custom_formatters]
+
 [CallKit][callkit]
 
 [VoIP notifications][voip]
@@ -61,6 +63,8 @@
 [opening_chat]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat
 [in_app_notifications]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In‐app-message-notifications
 [user_details]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[custom_formatters]:
+https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
 [callkit]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
 [voip]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
 [join_url]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL
