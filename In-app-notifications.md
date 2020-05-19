@@ -1,4 +1,5 @@
-Starting from 1.5.0 version the BandyerSDK offers a component, namely [InAppNotificationsCoordinator][], handling the lifecycle of in-app notifications. 
+Starting from 1.5.0 version the BandyerSDK offers a component, namely [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref], handling the lifecycle of in-app notifications. 
+If you are using an earlier BandyerSDK version you should take a look at the [In-app message notifications guide][in-app-message-notifications-guide] instead.
 
 ## Table of contents
 
@@ -171,6 +172,7 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 
 - [Customizing the user information][customizing-user-info-guide]
 
+[in-app-message-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In%E2%80%90app-message-notifications
 [in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppNotificationsCoordinator.html
 [message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/MessageNotificationController.html
 [in-app-chat-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppChatNotificationTouchListener.html 
