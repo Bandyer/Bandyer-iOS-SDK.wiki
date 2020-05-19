@@ -1,5 +1,5 @@
 <p align="center">
-    <img src ="https://static.bandyer.com/corporate/logos/logo_bandyer.png" />
+    <img src="img/Bandyer-logotype-white-1024x500.png" />
 <br/>
     <p align="center">Your platform, our tech, videochat your users!</p>
 <br/>
