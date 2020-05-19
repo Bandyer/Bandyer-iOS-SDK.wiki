@@ -17,7 +17,7 @@ Adding privacy usage descriptions is easy, please follow along the steps below w
 
 First open your App .xcodeproj file in the project navigator panel, then select your app target and the Info panel. Your screen should be displaying something like this:
 
-![Permissions 1](img/permissions-camera-microphone-usage-description.png) 
+![Permissions 1](img/permissions-camera-microphone-usage-description-1.png) 
 
 Then mouse over any property in the "Custom iOS Target Properties", if you look closely, a "plus" and a "minus" icons should have appeared
 

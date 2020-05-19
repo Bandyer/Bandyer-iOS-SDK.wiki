@@ -41,15 +41,15 @@ You can enable them in Xcode's Capabilities panel of your App. Make sure "Backgr
 [CallKit][callkit-doc-ref] framework is not a required SDK dependency (it is a weak dependency), so your app must link CallKit if you want to enable the support for it. In order for the SDK to be aware of it, you must link your app against **CallKit.framework**. 
 To do so, open up your App project in **Xcode** and select your App .xcodeproj file in the "Project Navigator" panel. 
 
-![CallKit linking step 1](img/callkit-linking-step1.png)
+![CallKit linking step 1](img/callkit-linking-1.png)
 
 Then, under the "General" tab, move to "Linked frameworks and Libraries" and select the "plus" icon. In the dialog panel that has open up, select **CallKit.framework** and click on the "Add" button.
 
-![CallKit linking step 2](img/callkit-linking-step2.png)
+![CallKit linking step 2](img/callkit-linking-2.png)
 
 Now **CallKit.framework** should be listed in the "Linked Frameworks and Libraries" list.
 
-![CallKit linking step 3](img/callkit-linking-step3.png)
+![CallKit linking step 3](img/callkit-linking-3.png)
 
 ## SDK Configuration
 
@@ -173,13 +173,13 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 When an incoming call or an outgoing call is in progress the system UI will be presented like this:
 
-![CallKit Localized App Name](img/callkit-configuration-localized-app-name.jpg)
+![CallKit Localized App Name](img/callkit-configuration-localized-app-name.png)
 
 ### App Icon
 
 When a call is in progress and the system UI is presented, the user has the ability to return to your application touching an a button on the right egde of the screen identified by the name of your App. By default the system doesn't show an icon for that button, and it looks very weird as you can see in the image below
 
-![CallKit App Icon 1](img/callkit-app-icon-no-image.jpg)
+![CallKit App Icon 1](img/callkit-app-icon-no-image.png)
 
 If you want to show an icon for that button, you must tell the BandyerSDK which image must be shown, like so:
 
@@ -209,7 +209,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 This is the final result when an icon is provided:
 
-![CallKit App Icon 2](img/callkit-app-icon-with-image.jpg)
+![CallKit App Icon 2](img/callkit-app-icon-with-image.png)
 
 ### Custom ringtone
 
@@ -243,7 +243,7 @@ Bandyer SDKs are designed to work with the bare minimum information about a user
 
 The following image will show how the system looks like if you don't provide an handle provider to the SDK
 
-![CallKit Handle Provider 1](img/callkit-handle-default.jpg)
+![CallKit Handle Provider 1](img/callkit-handle-default.png)
 
 If you look at the name of the caller in the image above, you'll see that instead of the caller name a weird id appears.
 
@@ -322,7 +322,7 @@ Here we are going to show you how to configure the sdk and how a possible implem
 
 This is the final result when you implement a custom handle provider:
 
-![CallKit handle provider 2](img/callkit-handle-populated.jpg)
+![CallKit handle provider 2](img/callkit-handle-populated.png)
 
 As you might have noticed, the weird id that was appearing as the caller name is now replaced by a meaningful contact name.
 
@@ -330,11 +330,11 @@ As you might have noticed, the weird id that was appearing as the caller name is
 
 When a call is being performed the native system call UI will show a video button that is enabled only when the call has video support, as you can see in the image below.
 
-![CallKit video button](img/callkit-app-icon-with-image.jpg)
+![CallKit video button](img/callkit-app-icon-with-image.png)
  
 If the user taps the button a SiriKit Intent is generated and forwarded to your App delegate. In order to enable the video in the call you must forward the received Siri intent to the BandyerSDK call view controller.
 
-> Beware, SiriKit has changed its public api on iOS 13.0. In iOS 10.0 till iOS 13.0 you will receive an [NSUserActivity][nsuseractivity-doc-ref] containing an interaction object that carries a [INStartVideoCallIntent][instartvideocallintent-doc-ref] object whereas starting from iOS 13.0 the interaction object will carry a [INStartCallIntent][instartcallintent-doc-ref]
+> Beware, SiriKit has changed its public api on iOS 13.0. In iOS 10.0 till iOS 13.0 you will receive an [NSUserActivity][nsuseractivity-doc-ref] containing an interaction object that carries a [INStartVideoCallIntent][instartvideocallintent-doc-ref] object whereas starting from iOS 13.0 the interaction object will carry a [INStartCallIntent][instartcallintent-doc-ref]. If your app has a minimum deployment target lower than iOS 13.0 it is likely you are going receive an [INStartVideoCallIntent][instartvideocallintent-doc-ref] even on iOS 13.0 anyway.
 
 The following code will show you how to handle those intents.
 
@@ -410,7 +410,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var callWindow: CallWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    
         [...]        
         return true
     }    
@@ -428,13 +427,13 @@ extension AppDelegate {
             }
             
             if let startCallIntent = userActivity.interaction?.intent as? INStartCallIntent {
-             	   callController.handle(startCallIntent: callIntent)
-             	   return true
+				callController.handle(startCallIntent: callIntent)
+				return true
             } 
             
             if let videoCallIntent = userActivity.interaction?.intent as? INStartVideoCallIntent {
-	             callController.handle(startVideoCallIntent: videoCallIntent)
-	             return true
+				callController.handle(startVideoCallIntent: videoCallIntent)
+				return true
             }
             
             return false
