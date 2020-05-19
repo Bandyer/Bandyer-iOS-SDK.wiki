@@ -84,16 +84,15 @@ The code listing below are the same presented in the [Making an outgoing call](h
     BDKIncomingCallHandlingIntent* intent = [[BDKIncomingCallHandlingIntent alloc] init];
 
     //Finally, we present the call view controller on the window
-    [self.callWindow shouldPresentCallViewControllerWithIntent:intent completion:^(BOOL succeeded) {
-        if (!succeeded)
-        {
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Warning" message:@"Another call is already in progress." preferredStyle:UIAlertControllerStyleAlert];
-
-            UIAlertAction *defaultAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:NULL];
-            [alert addAction:defaultAction];
-            
-            [self presentViewController:alert animated:YES completion:nil];
-        }
+    [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
+         if ([error.domain isEqualToString:BDKCallPresentationErrorDomain.value] && error.code == BDKCallPresentationErrorCodeAnotherCallOnGoing)
+             {
+                 //Another call is already in progress...
+             }
+             else if (error)
+             {
+                //Configuration error...
+             }
     }];
 }
 
@@ -159,14 +158,16 @@ class MyViewController: UIViewController, BCXCallClientObserver {
 	let intent = BDKIncomingCallHandlingIntent()
 		
 	//Finally, we present the call view controller on the window
-	callWindow.shouldPresentCallViewController(intent: intent) { success in
-	    if !success {
-	        let alert = UIAlertController(title: "Warning", message: "Another call is already in progress", preferredStyle: .alert)
-	        let defaultAction = UIAlertAction(title: "Ok", style: .default, handler: nil)
-	        alert.addAction(defaultAction)
-	        self.present(alert, animated: true, completion: nil)
-	    }
-	}
+    callWindow.presentCallViewController(for: intent) { error in
+        guard let error = error else { return }
+            
+            switch error {
+            case let presentationError as CallPresentationError where presentationError.errorCode == CallPresentationErrorCode.anotherCallOnGoing.rawValue:
+                //Another call is already in progress...
+            default:
+                //Configuration error...
+            }
+        } 
     }
 }
 
