@@ -18,8 +18,8 @@ In order for the SDK to show some other user information it must be given those 
 
 ## Fetching user information
 
-The BandyerSDK provides a protocol named [BDKUserInfoFetcher](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html) which serve the purpose of "fetching" the user information to be displayed when the call or the chat user interface is displayed to the end-user. In order for the BandyerSDK to use it, you must conform one of your class to the [BDKUserInfoFetcher](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html) protocol and provide an instance of that class to the BandyerSDK before initializing it or to the call (or chat) view controller configuration object before presenting it. 
-The following snippet of code shows how the [BDKUserInfoFetcher](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html) protocol can be implemented:
+The BandyerSDK provides a protocol named [BDKUserInfoFetcher][user-info-fetcher-doc-ref] which serve the purpose of "fetching" the user information to be displayed when the call or the chat user interface is displayed to the end-user. In order for the BandyerSDK to use it, you must conform one of your class to the [BDKUserInfoFetcher][user-info-fetcher-doc-ref] protocol and provide an instance of that class to the BandyerSDK before initializing it or to the call (or chat) view controller configuration object before presenting it. 
+The following snippet of code shows how the [BDKUserInfoFetcher][user-info-fetcher-doc-ref] protocol can be implemented:
 
 ```objective-c
 #import <Bandyer/Bandyer.h>
@@ -110,8 +110,8 @@ class UserInfoFetcher: NSObject, BDKUserInfoFetcher {
     }
 }
 ```
-In the above snippet of code, we are pretending there's a class in our app named "AddressBook" which contains "Contact" information for any user. The class `UserInfoFetcher` conforms to the SDK protocol and creates an array of [BDKUserInfoDisplayItem](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKUserInfoDisplayItem.html) getting the information from the "AddressBook" and then calls the completion block to signal the BandyerSDK it finished gathering the user information the SDK requested.
-In order for the BandyerSDK to use an instance of the "UserInfoFetcher" class we created, we must provide it to the BandyerSDK either while configuring the SDK (see [BDKConfig](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html)), or when configuring the call or the chat view controllers (see [BDKCallViewControllerConfiguration](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewControllerConfiguration.html) for the call view controller, or [ChannelViewControllerConfiguration](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewControllerConfiguration.html) for the chat view controller). Passing an instance to the [BDKConfig](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html) object, sets up the BandyerSDK to use the instance provided globally for any call or chat that will be presented. Whereas, passing an instance to the [BDKCallViewControllerConfiguration](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewControllerConfiguration.html) object or to the [ChannelViewControllerConfiguration](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewControllerConfiguration.html) object will affect the presented view controller only.
+In the above snippet of code, we are pretending there's a class in our app named "AddressBook" which contains "Contact" information for any user. The class `UserInfoFetcher` conforms to the SDK protocol and creates an array of [BDKUserInfoDisplayItem][user-info-display-item-doc-ref] getting the information from the "AddressBook" and then calls the completion block to signal the BandyerSDK it finished gathering the user information the SDK requested.
+In order for the BandyerSDK to use an instance of the "UserInfoFetcher" class we created, we must provide it to the BandyerSDK either while configuring the SDK (see [BDKConfig][config-doc-ref]), or when configuring the call or the chat view controllers (see [BDKCallViewControllerConfiguration][call-view-controller-configuration-doc-ref] for the call view controller, or [ChannelViewControllerConfiguration][channel-view-controller-configuration-doc-ref] for the chat view controller). Passing an instance to the [BDKConfig][config-doc-ref] object, sets up the BandyerSDK to use the instance provided globally for any call or chat that will be presented. Whereas, passing an instance to the [BDKCallViewControllerConfiguration][call-view-controller-configuration-doc-ref] object or to the [ChannelViewControllerConfiguration][channel-view-controller-configuration-doc-ref] object will affect the presented view controller only.
 
 Below, we are going to show you how to provide the "UserInfoFetcher" instance to the call view controller, but doing it when presenting the chat view controller and the in-app message notification view is analogous.
 
@@ -153,9 +153,19 @@ Eventually, the final result looks like this:
 ## CallKit contact handles
 
 As you might have noticed, even if the BandyerSDK call interface is updated with the user information your 
-[BDKUserInfoDisplayItem](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKUserInfoDisplayItem.html) provides, the native system UI is not. To update the system native call UI with your user information you must implement another protocol named [BCXHandleProvider](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html). If you are interested in updating the system native call UI head over to our [CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit) guide and look for the [Contact handles section](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit#contact-handles).
+[BDKUserInfoDisplayItem][user-info-display-item-doc-ref] provides, the native system UI is not. To update the system native call UI with your user information you must implement another protocol named [BCXHandleProvider][handle-provider-doc-ref]. If you are interested in updating the system native call UI head over to our [CallKit][callkit-guide-ref] guide and look for the [Contact handles section][contact-handles-guide-ref].
 
 ## What's next
 
-- [CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit)
-- [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
+- [CallKit][callkit-guide-ref]
+- [VoIP notifications][voip-notifications-guide-ref]
+
+[user-info-fetcher-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html
+[user-info-display-item-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKUserInfoDisplayItem.html
+[config-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html)
+[call-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewControllerConfiguration.html
+[channel-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewControllerConfiguration.html
+[handle-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html
+[callkit-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
+[contact-handles-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit#contact-handles
+[voip-notifications-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
