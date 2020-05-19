@@ -73,7 +73,7 @@ Whenever you don't need anymore the chat services, you must stop the client, usi
 ## What's next
 
 - [Opening a chat][open-chat-guide]
-- [In‐app message notifications][in-app-message-notifications-guide]
+- [In‐app notifications][in-app-notifications-guide]
 
 [chat-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCHChatClient.html
 [chat-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html
@@ -86,4 +86,4 @@ Whenever you don't need anymore the chat services, you must stop the client, usi
 [chat-state-resuming-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateResuming
 [chat-state-failed-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateFailed
 [open-chat-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-Chat
-[in-app-message-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In‐app-message-notifications
+[in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In‐app-notifications
