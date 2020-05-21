@@ -156,7 +156,7 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 ```objective-c
 @implementation MyViewController
 
-- (void)didTouchFileShareNotification:(BCHFileShareNotification *)notification
+- (void)didTouchFileShareNotification:(BDKFileShareNotification *)notification
 {
     if (_callWindow)
     {
