@@ -11,18 +11,18 @@ This guide will show you how to interact with the Channel view controller.
 
 ## Overview
 
-The [Channel view controller](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html) is the UI designed for you surrounding the chat services. Using this controller is real easy to send/receive messages. All the job is made for you, you have just to init the view controller and configure it, following these steps:
+The [Channel view controller][channel-viewcontroller-doc-ref] is the UI designed for you surrounding the chat services. Using this controller is real easy to send/receive messages. All the job is made for you, you have just to init the view controller and configure it, following these steps:
 
 1. **Start the chat client.**
 2. **Create an intent containing the information needed to start chatting** (Required)**.**
 3. **Configure the navigation bar appearance** (Optional)**.**
 4. **Provide the intent and the configuration to the channel.**
 
-From now on we are assuming you read the previous guides regarding the [chat client life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle).
+From now on we are assuming you read the previous guides regarding the [chat client life cycle][chat-client-lifecycle-guide].
 
 ## The OpenChat Intent
 
-This is the starting point for set up the Channel. You can initialize the [OpenChatIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/OpenChatIntent.html) class in two ways, providing an instance of ChatNotification class or providing the participant id String.
+This is the starting point for set up the Channel. You can initialize the [OpenChatIntent][open-chat-intent-doc-ref] class in two ways, providing an instance of ChatNotification class or providing the participant id String.
 
 ```objective-c
 BCHChatNotification *notification; //this is your notification instance
@@ -116,9 +116,7 @@ Once you have your intent instance (please note this is required) and your confi
     //Now you can present the ChannelViewController instance.
 }
 
-//-------------------------------------------------------------------------------------------
 #pragma mark - Channel view controller delegate
-//-------------------------------------------------------------------------------------------
 
 - (void)channelViewControllerDidFinish:(BCHChannelViewController *)controller
 {
@@ -214,9 +212,18 @@ extension MyViewController: ChannelViewControllerDelegate {
 
 ## Where to go from here
 
-The next guide [In-app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications) will teach you how to show a notification every time a message is received. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples) [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift)) to see how to start sending/receiving messages in a real app.
+The next guide [In-app notifications][in-app-notifications-guide] will teach you how to show a notification every time a message is received. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c][objc-samples], [swift][swift-samples]) to see how to start sending/receiving messages in a real app.
 
 ## What's next 
 
-- [In‐app message notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In‐app-message-notifications)
-- [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information)
+- [In-app notifications][in-app-notifications-guide]
+- [Customizing user information][custom-user-info-guide]
+
+[channel-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
+[open-chat-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/OpenChatIntent.html
+[chat-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle
+[in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
+[custom-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[objc-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
+[swift-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
+ 
