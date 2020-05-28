@@ -379,8 +379,8 @@ Objective-c code follows:
 
 [1]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
 [2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/MessageNotificationController.html
-[3]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppNotificationsCoordinator.html
-[4]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppFileShareNotificationTouchListener.html
-[5]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppChatNotificationTouchListener.html
+[3]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
+[4]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppFileShareNotificationTouchListener.html
+[5]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppChatNotificationTouchListener.html
 [6]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/ChannelViewControllerDelegate.html
 [7]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions
