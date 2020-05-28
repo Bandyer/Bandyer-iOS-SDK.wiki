@@ -1,16 +1,54 @@
 ## Table of contents
 
 - [Platforms](#platforms)
+- [Swift](#swift)
 - [Frameworks](#frameworks)
 - [Permissions](#permissions)
 - [ARC](#arc)
 - [Bitcode](#bitcode)
 - [Architectures](#architectures)
-- [Swift](#swift)
 
 ## Platforms
 
 The Bandyer SDK supports iOS platform only. It requires **iOS 9.0** and above.
+
+## Swift
+
+The BandyerSDK uses Swift 5.1. 
+
+### Objective-c apps
+
+The BandyerSDK is a mix of Objective-c and Swift code, this means that even if your application is written entirely in Objective-c you must embed Swift standard libraries in your app, otherwise the dynamic linker will fail when launching your app. 
+
+### Swift compatibility
+
+As you might already know, Swift has reached ABI stability in version 5.0 (ABI stability enables libraries compiled with different compilers to talk to each other at runtime) but it has reached Module Stability only in version 5.1 which is still in its early stages. Before Module stability (altought this still holds true if the module is not compiled with library evolution flag) Swift modules compiled against a certain compiler version could not talk to other modules compiled against a different compiler version leading to the famous "Module compiled with Swift X cannot be imported by the Swift Y compiler" error. BandyerSDK binary framework is compiled with library evolution flag enabled from version **1.3.0**. Library evolution is always **forward compatible** but **NOT backward compatible**, this means that if you are using the same compiler used to build the BandyerSDK or a newer one you should not have any issue while importing the Bandyer module, otherwise if you are using an older compiler with respect to the one used to build the Bandyer module, you won't be able to import it. 
+
+#### Forward compatible versions
+
+Below you will find a table specifying which version of the Bandyer module has been compiled with library evolution enabled along with the compiler version used to compile it.
+
+| Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
+|------------------------|---------------|------------------------|---------------|
+| 1.5.0                  | 5.1           | 5.1.3                  | 11.3.1        |
+| 1.4.0                  | 5.1           | 5.1.3                  | 11.3.1        |
+| 1.3.0                  | 5.1           | 5.1.2                  | 11.2.1        |
+
+#### Compiler specific versions
+
+Below you will find a table specifying which Bandyer versions have not been compiled with library evolution. This means each module version can be imported in modules compiled against the same compiler version
+
+| Bandyer Module version | Swift version |  Xcode version | 
+|------------------------|---------------|----------------|
+| 1.2.2                  | 5.1           | 11.1           |
+| 1.2.1                  | 5.1           | 11.1           |
+| 1.2.1                  | 5.1           | 11.1           |
+| 1.2.0                  | 5.1           | 11.0           |
+
+#### Swift free versions
+
+All versions starting from **1.0.0** to **1.1.1** do not contain any Swift code
+
 
 ## Frameworks
 
@@ -75,9 +113,6 @@ Make sure to disable bitcode for your project: Go to your project's settings and
 
 > WARNING, **Bandyer** is a Fat dynamic framework. It contains slices for x86 and x64 architectures. If you are submitting your app to the Apple App Store, you must make sure to remove the x86 and x64 architectures slices from the **Bandyer** framework embedded in your binary, otherwise your binary will be rejected because contains unsupported architectures.  
 
-## Swift
-
-The Bandyer SDK uses Swift 5.1.
 
 [socket-io]: https://github.com/socketio/socket.io-client-swift
 [starscream]: https://github.com/daltoniam/starscream
