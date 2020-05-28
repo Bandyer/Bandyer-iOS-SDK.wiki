@@ -112,7 +112,7 @@ extension MyViewController: InAppChatNotificationTouchListener {
 ```objective-c
 @implementation MyViewController
 
-- (void)didTouchChatNotification:(BCHChatNotification * _Nonnull)notification
+- (void)didTouchChatNotification:(BDKChatNotification * _Nonnull)notification
 {
     if ([self.presentedViewController isKindOfClass:BCHChannelViewController.class])
     {
@@ -125,7 +125,7 @@ extension MyViewController: InAppChatNotificationTouchListener {
     [self presentChatFrom:notification];
 }
 
-- (void)presentChatFrom:(BCHChatNotification *)notification
+- (void)presentChatFrom:(BDKChatNotification *)notification
 {
     BCHOpenChatIntent *intent = [BCHOpenChatIntent openChatFrom:notification];
     BCHChannelViewController *channelViewController = [[BCHChannelViewController alloc] init];
@@ -172,7 +172,7 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 
 - [Customizing the user information][customizing-user-info-guide]
 
-[in-app-message-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In%E2%80%90app-message-notifications
+[in-app-message-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications
 [in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppNotificationsCoordinator.html
 [message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/MessageNotificationController.html
 [in-app-chat-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppChatNotificationTouchListener.html 

@@ -355,7 +355,7 @@ Objective-c code follows:
     }
 }
 
-- (void)didTouchChatNotification:(BCHChatNotification * _Nonnull)notification
+- (void)didTouchChatNotification:(BDKChatNotification * _Nonnull)notification
 {
     if ([self.presentedViewController isKindOfClass:BCHChannelViewController.class])
     {
