@@ -52,6 +52,9 @@
 # Diagnostics
 [dSYMs][dsyms]
 
+# Documentation
+[BandyerSDK code reference][doc]
+
 [home]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
 [requirements]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements
@@ -76,3 +79,4 @@ https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
 [migration_1_2_2_to_1_3_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
 [migration_1_1_x_to_1_2_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [dsyms]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/dSYMs
+[doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
