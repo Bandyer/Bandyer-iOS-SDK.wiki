@@ -131,5 +131,5 @@ BandyerSDK.instance.notificationsCoordinator.formatter = formatter;
 [customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [customizing-user-information-guide-fetching-info-section]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information#fetching-user-information
 [user-info-fetcher-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKUserInfoFetcher.html
-[in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppNotificationsCoordinator.html
+[in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
 [user-display-item-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKUserInfoDisplayItem.html
