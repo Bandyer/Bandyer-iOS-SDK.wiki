@@ -2,8 +2,13 @@ This guide will introduce you to the changes you should perform to your code bas
 
 ## Table of contents:
 
+- [iCloud Entitlement](#icloud-entitlement)
 - [CallWindow deprecations](#CallWindow)
 - [MessageNotificationController deprecations](#MessageNotificationController)
+
+## iCloud Entitlement
+
+BandyerSDK 1.5.0 version introduces in call filesharing, this feature requires access to the user's photo library and files. Since we cannot check whether the app hosting our SDK has been signed with the correct entitlements, you are required to add iCloud entitlements to avoid runtime crashes if the user access her iCloud files from the system provided file picker. Please, take a look at our [permissions guide][7] it will guide you through adding iCloud entitlements to your app. 
 
 ## CallWindow
 
@@ -378,3 +383,4 @@ Objective-c code follows:
 [4]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppFileShareNotificationTouchListener.html
 [5]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppChatNotificationTouchListener.html
 [6]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/ChannelViewControllerDelegate.html
+[7]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions
