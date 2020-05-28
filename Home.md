@@ -49,6 +49,12 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**[Release of BandyerSDK 1.5.0]**
+Bandyer SDK 1.5.0 version is out. This new version introduces in-call filesharing and bug fixes.
+
+* [Release notes][rel_1.5.0]
+* [Migration guide][mig_1.5.0]
+
 **[Release of BandyerSDK 1.4.0]**
 Bandyer SDK 1.4.0 version is out. This new version introduces in-app screensharing and fixes some bugs.
 
@@ -128,6 +134,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
 [cocoapods]: http://cocoapods.org/
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_1.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.5.0
 [rel_1.4.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.4.0
 [rel_1.3.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.3.0
 [rel_1.2.2]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.2.2
@@ -138,6 +145,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [rel_1.1.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.1.0
 [rel_1.0.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.1
 [rel_1.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.0
+[mig_1.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
 [mig_1.3.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
 [mig_1.2.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [samples-objc]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
