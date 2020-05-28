@@ -48,9 +48,9 @@ Remember also to stop the client when you log out your user or your app is going
 - [Making an outgoing call][outgoing-call-guide]
 - [Receiving an incoming call][incoming-call-guide]
 
-[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClient.html
-[call-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCXCallClientState.html
-[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClientObserver.html
+[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClient.html
+[call-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCXCallClientState.html
+[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClientObserver.html
 [voip-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
 [outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call

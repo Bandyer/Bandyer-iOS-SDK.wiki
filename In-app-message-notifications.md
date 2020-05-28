@@ -123,7 +123,7 @@ The next guide [Customizing user information][customizing-user-information-guide
 - [Customizing user information][customizing-user-information-guide]
 
 [in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
-[message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/MessageNotificationController.html
+[message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.4.0/Classes/MessageNotificationController.html
 [customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [objective-c-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [swift-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift

@@ -312,9 +312,9 @@ extension AppDelegate : PKPushRegistryDelegate{
 
 ### BDKConfig
 
-The [BDKConfig](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html) class has been updated adding two properties [pushRegistryDelegate](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)pushRegistryDelegate) and [notificationPayloadKeyPath](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath). If you are opting-in to support CallKit in your app you must populate those properties before initializing the BandyerSDK, otherwise you'll get a runtime exception. 
-You must provide an object conforming to [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol, in the [pushRegistryDelegate](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)pushRegistryDelegate) property of the configuration object. Whenever the PKPushRegistry notifies the BandyerSDK that a device push token has been updated, the BandyerSDK will notify the object provided accordingly.
-The [notificationPayloadKeyPath](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath) property must contain the key path at which the bandyer payload can be found when a VoIP push notification is received.
+The [BDKConfig](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html) class has been updated adding two properties [pushRegistryDelegate](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)pushRegistryDelegate) and [notificationPayloadKeyPath](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath). If you are opting-in to support CallKit in your app you must populate those properties before initializing the BandyerSDK, otherwise you'll get a runtime exception. 
+You must provide an object conforming to [PKPushRegistryDelegate](https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate) protocol, in the [pushRegistryDelegate](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)pushRegistryDelegate) property of the configuration object. Whenever the PKPushRegistry notifies the BandyerSDK that a device push token has been updated, the BandyerSDK will notify the object provided accordingly.
+The [notificationPayloadKeyPath](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath) property must contain the key path at which the bandyer payload can be found when a VoIP push notification is received.
 
 #### Example
 
@@ -545,10 +545,10 @@ extension AppDelegate : PKPushRegistryDelegate{
 ## Call Window
 
 Starting from version 1.2.0 we introduced a [UIWindow](https://developer.apple.com/documentation/uikit/uiwindow) subclass you can use to present the call UI in front of any content your application is displaying. 
-The migration process to using the [BDKCallWindow](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/CallWindow.html) instead of the [BDKCallViewController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewController.html) is straightforward. The [BDKCallWindow](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/CallWindow.html) has the same public interface of the view controller, so you should have to make very little  changes in your code.
+The migration process to using the [BDKCallWindow](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html) instead of the [BDKCallViewController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html) is straightforward. The [BDKCallWindow](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html) has the same public interface of the view controller, so you should have to make very little  changes in your code.
 Let's begin with some code, shall we?
 
-In the previous versions of the SDK whenever you had to present the Bandyer Call UI, whether for an incoming call, an outgoing call or a call initiated from an URL, you had to instantiate a [BDKCallViewController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewController.html), provide it a [configuration object](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewControllerConfiguration.html) and the present it modally on your presenting view controller, like so:
+In the previous versions of the SDK whenever you had to present the Bandyer Call UI, whether for an incoming call, an outgoing call or a call initiated from an URL, you had to instantiate a [BDKCallViewController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html), provide it a [configuration object](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html) and the present it modally on your presenting view controller, like so:
 
 ```objective-c
 - (void)presentCallViewController:(id<BDKIntent>)intent
@@ -796,7 +796,7 @@ Starting from version 1.2.0, we introduce a new functionality, the chat, allowin
 
 ### Initialisation
 
-In order to start the [Chat Client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCHChatClient.html), you need to call the start method of the chat client from BandyerSDK instance.
+In order to start the [Chat Client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCHChatClient.html), you need to call the start method of the chat client from BandyerSDK instance.
 
 ```objective-c
 //Here we start the chat client, providing the "user alias" of the current user.
@@ -808,7 +808,7 @@ In order to start the [Chat Client](https://docs.bandyer.com/Bandyer-iOS-SDK/Ban
 BandyerSDK.instance().chatClient.start("current user alias")
 ```
 
-You can subscribe/unsubscribe to chat client lifecycle as an [observer](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCHChatClientObserver.html) following this snippet:
+You can subscribe/unsubscribe to chat client lifecycle as an [observer](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCHChatClientObserver.html) following this snippet:
 
 ```objective-c
 //Subscribing
@@ -914,9 +914,9 @@ public func chatClient(_ client: BCHChatClient, didFailWithError error: Error) {
 
 ### Channel view controller
 
-In order to present the [ChannelViewController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewController.html), there are two possibilities, from a ChatNotification instance or from a participant id String.
+In order to present the [ChannelViewController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html), there are two possibilities, from a ChatNotification instance or from a participant id String.
 
-Following, this is an example of creating a [OpenChatIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/OpenChatIntent.html) with notification and string:
+Following, this is an example of creating a [OpenChatIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/OpenChatIntent.html) with notification and string:
 
 ```objective-c
 BCHChatNotification *notification; //this is your notification instance
@@ -1039,7 +1039,7 @@ public func channelViewController(_ controller: ChannelViewController, didTouch 
 
 When a message is received, there is the possibility to see a custom in-app notification view.
 
-To enable this feature, you must use the new [MessageNotificationController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/MessageNotificationController.html) class.
+To enable this feature, you must use the new [MessageNotificationController](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.4.0/Classes/MessageNotificationController.html) class.
 
 ```objective-c
 //Reference the controller inside your view controller

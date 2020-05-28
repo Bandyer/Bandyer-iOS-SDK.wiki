@@ -173,11 +173,11 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 - [Customizing the user information][customizing-user-info-guide]
 
 [in-app-message-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications
-[in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppNotificationsCoordinator.html
-[message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/MessageNotificationController.html
-[in-app-chat-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppChatNotificationTouchListener.html 
-[in-app-fileshare-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/InAppFileShareNotificationTouchListener.html 
-[channel-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewController.html
-[call-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewController.html
+[in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppNotificationsCoordinator.html
+[message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/MessageNotificationController.html
+[in-app-chat-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppChatNotificationTouchListener.html 
+[in-app-fileshare-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppFileShareNotificationTouchListener.html 
+[channel-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
+[call-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html
 [open-chat-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-Chat
 [customizing-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information

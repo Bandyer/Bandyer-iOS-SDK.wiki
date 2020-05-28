@@ -75,15 +75,15 @@ Whenever you don't need anymore the chat services, you must stop the client, usi
 - [Opening a chat][open-chat-guide]
 - [In‐app notifications][in-app-notifications-guide]
 
-[chat-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCHChatClient.html
-[chat-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html
-[chat-client-state-property-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCHChatClient.html#/c:objc(pl)BCHChatClient(py)state
-[chat-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCHChatClientObserver.html
-[chat-state-stopped-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateStopped
-[chat-state-running-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateRunning
-[chat-state-starting-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateStarting
-[chat-state-paused-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStatePaused)
-[chat-state-resuming-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateResuming
-[chat-state-failed-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateFailed
+[chat-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCHChatClient.html
+[chat-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCHChatClientState.html
+[chat-client-state-property-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCHChatClient.html#/c:objc(pl)BCHChatClient(py)state
+[chat-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCHChatClientObserver.html
+[chat-state-stopped-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateStopped
+[chat-state-running-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateRunning
+[chat-state-starting-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateStarting
+[chat-state-paused-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStatePaused)
+[chat-state-resuming-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateResuming
+[chat-state-failed-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateFailed
 [open-chat-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-Chat
 [in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In‐app-notifications

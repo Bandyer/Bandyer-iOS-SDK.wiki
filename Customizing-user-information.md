@@ -160,12 +160,12 @@ As you might have noticed, even if the BandyerSDK call interface is updated with
 - [CallKit][callkit-guide-ref]
 - [VoIP notifications][voip-notifications-guide-ref]
 
-[user-info-fetcher-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BDKUserInfoFetcher.html
-[user-info-display-item-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKUserInfoDisplayItem.html
-[config-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html)
-[call-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKCallViewControllerConfiguration.html
-[channel-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewControllerConfiguration.html
-[handle-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXHandleProvider.html
+[user-info-fetcher-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKUserInfoFetcher.html
+[user-info-display-item-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKUserInfoDisplayItem.html
+[config-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html)
+[call-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
+[channel-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
+[handle-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXHandleProvider.html
 [callkit-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
 [contact-handles-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit#contact-handles
 [voip-notifications-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications

@@ -11,7 +11,7 @@ This guide will show you how to interact with the Channel view controller.
 
 ## Overview
 
-The [Channel view controller](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/ChannelViewController.html) is the UI designed for you surrounding the chat services. Using this controller is real easy to send/receive messages. All the job is made for you, you have just to init the view controller and configure it, following these steps:
+The [Channel view controller](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html) is the UI designed for you surrounding the chat services. Using this controller is real easy to send/receive messages. All the job is made for you, you have just to init the view controller and configure it, following these steps:
 
 1. **Start the chat client.**
 2. **Create an intent containing the information needed to start chatting** (Required)**.**
@@ -22,7 +22,7 @@ From now on we are assuming you read the previous guides regarding the [chat cli
 
 ## The OpenChat Intent
 
-This is the starting point for set up the Channel. You can initialize the [OpenChatIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/OpenChatIntent.html) class in two ways, providing an instance of ChatNotification class or providing the participant id String.
+This is the starting point for set up the Channel. You can initialize the [OpenChatIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/OpenChatIntent.html) class in two ways, providing an instance of ChatNotification class or providing the participant id String.
 
 ```objective-c
 BCHChatNotification *notification; //this is your notification instance
