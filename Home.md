@@ -150,6 +150,6 @@ If you're looking for the Android platform head over to our [Android repository]
 [mig_1.2.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [samples-objc]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [samples-swift]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
-[doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/index.html
+[doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
 [android]: https://github.com/Bandyer/Bandyer-Android-SDK
 [cordova]: https://github.com/Bandyer/Bandyer-Cordova-Plugin
