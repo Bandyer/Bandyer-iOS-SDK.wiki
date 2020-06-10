@@ -128,7 +128,7 @@ You can find our code documentation [here][doc-ref]
 
 ## Looking for other platforms?
 
-If you're looking for the Android platform head over to our [Android repository][android] to get the latest SDK version. We also ship a Cordova plugin for Hybrid applications, head over to our [Cordova repository][cordova] to get our latest plugin version. 
+If you're looking for the Android platform head over to our [Android repository][android] to get the latest SDK version. We also ship a Cordova plugin for Hybrid applications, head over to our [Cordova repository][cordova] to get our latest plugin version. Even more, we ship a Xamarin binding suitable for Xamarin Native or Xamarin Forms apps, you can find it using NuGet, head over to our [Xamarin binding repository][xamarin] for more information.
 
 [requirements]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
@@ -153,3 +153,4 @@ If you're looking for the Android platform head over to our [Android repository]
 [doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
 [android]: https://github.com/Bandyer/Bandyer-Android-SDK
 [cordova]: https://github.com/Bandyer/Bandyer-Cordova-Plugin
+[xamarin]: https://github.com/Bandyer/BandyerSDK-Xamarin-Bindings
