@@ -183,7 +183,7 @@ The voip push notification payload received by your app is just a simple diction
 }
 ```
 
-The BandyerSDK must be told where to look for the incoming call information it needs to process. Here comes into play the [notificationPayloadKeyPath][notification-keypath-doc-ref] property you set when you configured the BandyerSDK. If you set "data.bandyer" as the key path during the SDK configuration, the BandyerSDK will be able to extract the information needed from the notification received, otherwise it won't be able to do it.
+The BandyerSDK must be told where to look for the incoming call information it needs to process. Here comes into play the [notificationPayloadKeyPath][notification-keypath-doc-ref] property you set when you configured the BandyerSDK. If you set "data" as the key path during the SDK configuration, the BandyerSDK will be able to extract the information needed from the notification received, otherwise it won't be able to do it.
 
 The Bandyer cares about information in the following format:
 
