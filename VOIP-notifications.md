@@ -59,7 +59,7 @@ The following snippets of code will show you how the BandyerSDK should be config
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-   	 //[...]
+    //[...]
 
     //The following statement is going to tell the BandyerSDK which object it must forward device push tokens to when one is received.
     config.pushRegistryDelegate = self;
@@ -120,10 +120,10 @@ Once the BandyerSDK call client is started, the VoIP notification will be handed
 
 - (void)callClient:(id <BCXCallClient>)client didReceiveIncomingCall:(id <BCXCall>)call
 {
-	BDKIncomingCallHandlingIntent *intent = [[BDKIncomingCallHandlingIntent alloc] init];
-	
-	//Present the call UI interface
-	//[...]	
+    BDKIncomingCallHandlingIntent *intent = [[BDKIncomingCallHandlingIntent alloc] init];
+
+    //Present the call UI interface
+    //[...]	
 }
 
 @end
@@ -133,10 +133,10 @@ Once the BandyerSDK call client is started, the VoIP notification will be handed
 extension MyViewController: BCXCallClientObserver {
 
     public func callClient(_ client: BCXCallClient, didReceiveIncomingCall call: BCXCall) {
-	    let intent = BDKIncomingCallHandlingIntent()
-		
-		//Present the call UI interface
-		//[...]
+        let intent = BDKIncomingCallHandlingIntent()
+	
+	//Present the call UI interface
+	//[...]
     }
 }
 ```
