@@ -147,54 +147,39 @@ The voip push notification payload received by your app is just a simple diction
 
 ```json
 {
-   "aps":{
-      "alert":"Foo",
-      "badge":9,
-      "sound":"foo.aiff"
-   },
-   "data":{
-      "foo":"bar",
-      "bandyer":{
-         "initiator":"usr_e39b045f215f",
-         "users":[
-            {
-               "user":{
-                  "companyId":"4bf3fe3d-7775-422a-9463-93554a60d2c2",
-                  "userAlias":"enrico_1",
-                  "firstName":"",
-                  "lastName":"",
-                  "email":null,
-                  "image":"",
-                  "role":80,
-                  "status":"online",
-                  "canVideo":true
-               },
-               "status":"invited"
-            },
-            {
-               "user":{
-                  "companyId":"4bf3fe3d-7775-422a-9463-93554a60d2c2",
-                  "userAlias":"usr_e39b045f215f",
-                  "firstName":"",
-                  "lastName":"",
-                  "email":"",
-                  "image":"",
-                  "role":80,
-                  "status":"online",
-                  "canVideo":true
-               },
-               "status":"invited"
-            }
-         ],
-         "roomAlias":"room_d86dc2065fd5",
-         "options":{
-            "duration":0,
-            "record":false,
-            "creationDate":"2019-01-14T15:49:38.752Z",
-            "callType":"audio_video"
-         }
+  "aps": {
+    "alert": {
+      "title": ""
+    },
+    "content-available": 1
+  },
+  "data": {
+    "initiator": "usr_123456789",
+    "options": {
+      "callType": "audio_video",
+      "creationDate": "2020-06-26T10:59:04.315Z",
+      "duration": 0,
+      "live": 1,
+      "record": 0
+    },
+    "roomAlias": "room_58fee601fcef",
+    "users": [
+      {
+        "status": "invited",
+        "user": {
+          "userAlias": "usr_987654321"
+        }
+      },
+      {
+        "status": "invited",
+        "user": {
+          "userAlias": "usr_123456789"
+        }
       }
-   }
+    ]
+  },
+  "event": "on_call_incoming",
+  "room_id": "room_58fee601fcef"
 }
 ```
 
@@ -204,45 +189,30 @@ The Bandyer cares about information in the following format:
 
 ```json
 {
-    "initiator": "usr_e39b045f215f",
-    "users": [
-      {
-        "user": {
-          "companyId": "4bf3fe3d-7775-422a-9463-93554a60d2c2",
-          "userAlias": "enrico_1",
-          "firstName": "",
-          "lastName": "",
-          "email": null,
-          "image": "",
-          "role": 80,
-          "status": "online",
-          "canVideo": true
-        },
-        "status": "invited"
-      },
-      {
-        "user": {
-          "companyId": "4bf3fe3d-7775-422a-9463-93554a60d2c2",
-          "userAlias": "usr_e39b045f215f",
-          "firstName": "",
-          "lastName": "",
-          "email": "",
-          "image": "",
-          "role": 80,
-          "status": "online",
-          "canVideo": true
-        },
-        "status": "invited"
+  "initiator": "usr_123456789",
+  "options": {
+    "callType": "audio_video",
+    "creationDate": "2020-06-26T10:59:04.315Z",
+    "duration": 0,
+    "live": 1,
+    "record": 0
+  },
+  "roomAlias": "room_58fee601fcef",
+  "users": [
+    {
+      "status": "invited",
+      "user": {
+        "userAlias": "usr_987654321"
       }
-    ],
-    "roomAlias": "room_d86dc2065fd5",
-    "options": {
-      "duration": 0,
-      "record": false,
-      "creationDate": "2019-01-14T15:49:38.752Z",
-      "callType": "audio_video"
+    },
+    {
+      "status": "invited",
+      "user": {
+        "userAlias": "usr_123456789"
+      }
     }
-}
+  ]
+}   
 ```
 
 ## Sample apps
