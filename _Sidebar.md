@@ -59,6 +59,12 @@
 
 [1.3.0][doc-1-3-0]
 
+[1.2.2][doc-1-2-2]
+
+[1.2.1][doc-1-2-0]
+
+[1.2.0][doc-1-2-0]
+
 [home]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
 [requirements]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements
@@ -86,3 +92,5 @@ https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
 [doc-latest]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
 [doc-1-4-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.4.0/index.html
 [doc-1-3-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.3.0/index.html
+[doc-1-2-2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.2.2/index.html
+[doc-1-2-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.2.0/index.html
