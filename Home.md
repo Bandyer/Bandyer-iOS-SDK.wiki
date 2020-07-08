@@ -50,70 +50,73 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
-**[Release of BandyerSDK 1.6.0]**
+**08/07/2020**
+
 Bandyer SDK 1.6.0 version is out. This new version introduces automatic audio routing to speaker and user acknowledgement.
 
 * [Release notes][rel_1.6.0]
 
-**[Release of BandyerSDK 1.5.0]**
+**10/06/2020**
+
 Bandyer SDK 1.5.0 version is out. This new version introduces in-call filesharing and bug fixes.
 
 * [Release notes][rel_1.5.0]
 * [Migration guide][mig_1.5.0]
 
-**[Release of BandyerSDK 1.4.0]**
+**06/02/2020**
+
 Bandyer SDK 1.4.0 version is out. This new version introduces in-app screensharing and fixes some bugs.
 
 * [Release notes][rel_1.4.0]
 
-**[Release of BandyerSDK 1.3.0]**
+**11/11/2019**
+
 Bandyer SDK 1.3.0 version is out. This new version rename the BandyerSDK module to "Bandyer", and enable swift libraries interoperability.
 > **Warning** this revision contains **breaking changes**.
 
 * [Release notes][rel_1.3.0]
 * [Migration guide][mig_1.3.0]
 
-**[Release of BandyerSDK 1.2.2]**
+**24/10/2019**
+
 BandyerSDK 1.2.2 version is out. This new version fixes some bugs and add some small improvements.
 
 * [Release notes][rel_1.2.2]
 
-**[Release of BandyerSDK 1.2.1]**
+**11/10/2019**
+
 BandyerSDK 1.2.1 version is out. This new version fixes some bugs.
 
 * [Release notes][rel_1.2.1]
 
-**[Release of BandyerSDK 1.2.0]**
+**04/10/2019**
+
 BandyerSDK 1.2.0 version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
 > **Warning** this revision contains **breaking changes** in the SDK public API.
  
 * [Release notes][rel_1.2.0]
 * [Migration guide][mig_1.2.0]
 
-**[Release of BandyerSDK 1.2.0-beta]**
-BandyerSDK 1.2.0-beta version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
-> **Warning** this revision contains **breaking changes** in the SDK public API.
- 
-* [Release notes][rel_1.2.0-beta]
-* [Migration guide][mig_1.2.0]
+**16/05/2019**
 
-**[Release of BandyerSDK 1.1.1]**
 BandyerSDK 1.1.1 version is out. Fix a bug in remote snapshot resulting in a dark image being captured. Fix a bug affecting audio upgradable calls.
 > **Warning** this revision contains some small **breaking changes** in the SDK public API. 
 
 * [Release notes][rel_1.1.1]
 
-**[Release of BandyerSDK 1.1.0]**
+**25/02/2019**
+
 BandyerSDK 1.1.0 version is out. This new version features a collaborative interactive board, and remote camera feed snapshot.
 
 * [Release notes][rel_1.1.0]
 
-**[Release of BandyerSDK 1.0.1]**
+**20/02/2019**
+
 BandyerSDK 1.0.1 version is out. Fix a bug that lead to an app crash when handling a refused call.
 
 * [Release notes][rel_1.0.1]
 
-**[Release of BandyerSDK 1.0.0]**
+**17/01/2019**
 
 BandyerSDK 1.0.0 version is out. The first release of our SDK contains support for: voice and video calls, call from URL, CallKit integration, voice calls upgradable to video calls.
 
