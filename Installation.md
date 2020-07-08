@@ -21,11 +21,9 @@ platform :ios, '9.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', :git => 'https://github.com/Bandyer/Bandyer-iOS-SDK.git'
+    pod 'Bandyer'
 end
 ```
-
-> The SDK podspec is not in the cocoapods trunk at the moment
 
 Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in the Podfile directory, run the following command:
 
