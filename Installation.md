@@ -3,6 +3,7 @@ The following guide will help you installing the BandyerSDK in your app. Several
 ## Table of contents:
 
 - [Cocoapods](#cocoapods)
+- [Carthage](#carthage)
 - [Manual installation](#manual-installation)
 
 ## Cocoapods
@@ -30,6 +31,27 @@ Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in t
 ```bash
 $ pod install
 ```
+
+## Carthage
+
+The BandyerSDK supports installation through Carthage dependency manager. If you are new to [Carthage][carthage] we strongly suggest you to take a look at its [documentation][carthage-doc] before continuing reading this chapter.
+
+In order to add the BandyerSDK to your app using [Carthage][carthage], you must update your Cartfile adding the following directive replacing "version" with the actual version you are interested in:
+
+```
+github "bandyer/bandyer-ios-sdk" ~> version
+```
+
+Then, once the Cartfile has been updated, you must tell carthage to checkout the Bandyer framework from terminal:
+
+```bash
+# Move to your project root directory, where the Cartfile is located, then run the following command:
+$ carthage update --platform iOS
+```
+> If you see the following message: "Dependency "bandyer-ios-sdk" has no shared framework schemes for any of the platforms: iOS" when carthage has finished updating don't worry, it's not an issue.
+
+As with all frameworks included with [Carthage][carthage], you must also update the "FRAMEWORK_SEARCH_PATHS" build variable of your target telling Xcode where to look for additional frameworks. You must also embed the previously downloaded **Bandyer.framework** and the **WebRTC.framework** in your application target, otherwise you will get a runtime error whenever you try to launch your app. These steps however are required for any dynamic framework and are explained in detail in [Carthage documentation][carthage-doc], so we are not going to 
+bothering you with a step by step guide.
 
 ## Manual Installation
 
@@ -81,3 +103,6 @@ $ pod install
 
 10. Last thing, **Bandyer.framework**, **WebRTC.framework** are Fat frameworks and they contain x86 and x64 slices that must be **removed** before submitting your app to the App Store, otherwise your binary won't pass through the AppStore validation checks, and your binary **will be rejected**. 
 For an example of how to remove unsupported architecture see https://dzone.com/articles/creating-a-universal-framework-in-xcode-9
+
+[carthage]: https://github.com/Carthage/Carthage
+[carthage-doc]: https://github.com/Carthage/Carthage/tree/master/Documentation
