@@ -31,7 +31,7 @@ platform :ios, '9.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', :git => 'https://github.com/Bandyer/Bandyer-iOS-SDK.git'
+    pod 'Bandyer'
 end
 ```
 
@@ -42,12 +42,18 @@ $ pod install
 ```
 
 **That's it!** Once cocoapods has finished installing all the dependencies for your project, you should be ready to start integrating our SDK in your app.
+If you are not using cocoapods, you can still add the BandyerSDK to your app using [Carthage][carthage] or through a manual installation. For further information head over to our [installation guide][installation-guide]. 
 
 ## Guides
 
 We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide][getting_started], it will teach you the basic interaction with our SDK.
 
 ## News
+
+**[Release of BandyerSDK 1.6.0]**
+Bandyer SDK 1.6.0 version is out. This new version introduces automatic audio routing to speaker and user acknowledgement.
+
+* [Release notes][rel_1.6.0]
 
 **[Release of BandyerSDK 1.5.0]**
 Bandyer SDK 1.5.0 version is out. This new version introduces in-call filesharing and bug fixes.
@@ -133,7 +139,10 @@ If you're looking for the Android platform head over to our [Android repository]
 [requirements]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
 [cocoapods]: http://cocoapods.org/
+[carthage]: https://github.com/Carthage/Carthage
+[installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_1.6.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.6.0
 [rel_1.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.5.0
 [rel_1.4.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.4.0
 [rel_1.3.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.3.0
