@@ -59,25 +59,47 @@ The next sections will show you the mapping between theme properties and UI elem
 
 To brand the BDKCallViewController you have to set the `callTheme` property of [BDKCallViewControllerConfiguration][2] and give the configuration to the [BDKCallViewController][4] or [CallWindow][5] instances before the view is loaded.
 
-//image 
+<p align="center">
+    <img src="img/ui_customization_call_nav_bars.png" />
+<p align="center">Different navigation bar scenarios during a call</p>
+    
+<p align="center">
+    <img src="img/ui_customization_call_user_placeholder.png" />
+ <p align="center">User placeholder during audio only call</p>
+ 
+ <p align="center">
+    <img src="img/ui_customization_call_preview_unavailable.png" />
+ <p align="center">Device camera not available</p>
+ 
+ <p align="center">
+    <img src="img/ui_customization_call_reconnecting.png" />
+ <p align="center">Call try to reconnect</p>
 
 ### File sharing
 
 To brand the File sharing view controller you have to set the `fileSharingTheme` property of [BDKCallViewControllerConfiguration][2] and give the configuration to the [BDKCallViewController][4] or [CallWindow][5] instances before the view is loaded.
 
-//image 
+ <p align="center">
+    <img src="img/ui_customization_file_share_empty_pages.png" />
+ <p align="center">Upload/Download controller without items</p>
+ 
+ <p align="center">
+    <img src="img/ui_customization_file_share_empty_pages.png" />
+ <p align="center">Upload/Download controller with an item</p>
 
 ### Whiteboard
 
 To brand the Whiteboard view controller you have to set the `whiteboardTheme` property of [BDKCallViewControllerConfiguration][2] and give the configuration to the [BDKCallViewController][4] or [CallWindow][5] instances before the view is loaded.
 
-//image 
+<p align="center">
+    <img src="img/ui_customization_whiteboard.png" />
 
 ### Text editor
 
 To brand the whiteboard Text editor view controller you have to set the `whiteboardTextEditorTheme` property of [BDKCallViewControllerConfiguration][2] and give the configuration to the [BDKCallViewController][4] or [CallWindow][5] instances before the view is loaded.
 
-//image 
+<p align="center">
+    <img src="img/ui_customization_text_editor.png" />
 
 ### Chat channel
 
@@ -85,6 +107,40 @@ To brand the [ChannelViewController][6] you have to set the `theme` property of 
 
 <p align="center">
     <img src="img/ui_customization_chat.png" />
+    
+### In-app notification
+
+To customize the in-app notification view, you can override the desired BDKTheme properties of the [BDKInAppNotificationsCoordinator][9] `theme` istance, tipically inside your `AppDelegate` implementation:
+
+```objective-c
+@interface AppDelegate ()
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{   
+	//This will set the desired font to all Bandyer in-app notification title labels.
+    BandyerSDK.instance.notificationsCoordinator.theme.emphasisFont = [UIFont systemFontOfSize:20 weight:UIFontWeightHeavy];
+    return YES;
+}
+
+@end
+```
+
+```swift
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+	    //This will set the desired font to all Bandyer in-app notification title labels.
+        BandyerSDK.instance().notificationsCoordinator?.theme?.emphasisFont = UIFont.systemFont(ofSize: 20, weight: .heavy)
+        return true
+    }
+}
+```
+
+//image
 
 ## Dark mode
 
@@ -140,6 +196,10 @@ The following screenshots show you the different appearance of all Bandyer view 
 
 //images
 
+### In-app notification
+
+//images
+
 [1]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKTheme.html
 [2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
 [3]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
@@ -148,3 +208,4 @@ The following screenshots show you the different appearance of all Bandyer view 
 [6]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
 [7]: https://developer.apple.com/design/human-interface-guidelines/ios/visual-design/dark-mode
 [8]: https://developer.apple.com/documentation/uikit/uicolor/3238041-init
+[9]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
