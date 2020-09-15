@@ -84,7 +84,7 @@ To brand the File sharing view controller you have to set the `fileSharingTheme`
  <p align="center">Upload/Download controller without items</p>
  
  <p align="center">
-    <img src="img/ui_customization_file_share_empty_pages.png" />
+    <img src="img/ui_customization_file_share_pages_with_elements.png" />
  <p align="center">Upload/Download controller with an item</p>
 
 ### Whiteboard
@@ -139,8 +139,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 ```
-
-//image
+<p align="center">
+    <img src="img/ui_customization_notification.png" />
 
 ## Dark mode
 
