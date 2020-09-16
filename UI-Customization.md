@@ -176,13 +176,23 @@ BDKTheme.default().accentColor = dynamicColor
 
 The following screenshots show you the different appearance of all Bandyer view controllers in both Light and Dark mode.
 
-### Call
-
-//images
-
 ### File sharing
 
-//images
+ <p align="center">
+    <img src="img/ui_customization_empty_upload_appearance.png" />
+ <p align="center">Upload controller without items</p>
+ 
+ <p align="center">
+    <img src="img/ui_customization_empty_download_appearance.png" />
+ <p align="center">Download controller without items</p>
+ 
+ <p align="center">
+    <img src="img/ui_customization_item_upload_appearance.png" />
+ <p align="center">Upload controller with an item</p>
+ 
+ <p align="center">
+    <img src="img/ui_customization_item_download_appearance.png" />
+ <p align="center">Download controller with an item</p>
 
 ### Whiteboard
 
@@ -194,7 +204,8 @@ The following screenshots show you the different appearance of all Bandyer view 
 
 ### Chat channel
 
-//images
+<p align="center">
+    <img src="img/ui_customization_chat_appearance.png" />
 
 ### In-app notification
 
