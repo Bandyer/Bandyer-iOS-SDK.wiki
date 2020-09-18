@@ -34,6 +34,8 @@
 [In‐app message notifications (Deprecated)][in-app-message-notifications]
 
 # Advanced topics
+[UI customization][ui_customization]
+
 [Customizing user information][user_details]
 
 [Custom formatters][custom_formatters]
@@ -79,6 +81,7 @@
 [opening_chat]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat
 [in-app-notifications]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
 [in-app-message-notifications]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications
+[ui_customization]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/UI-Customization
 [user_details]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [custom_formatters]:
 https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
