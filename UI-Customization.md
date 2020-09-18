@@ -176,6 +176,8 @@ BDKTheme.default().accentColor = dynamicColor
 
 The following screenshots show you the different appearance of all Bandyer view controllers in both Light and Dark mode.
 
+> **Remark** The Call view controller has a fixed dark appearance.
+
 ### File sharing
 
  <p align="center">
@@ -196,11 +198,18 @@ The following screenshots show you the different appearance of all Bandyer view 
 
 ### Whiteboard
 
-//images
-
+<p align="center">
+    <img src="img/ui_customization_whiteboard_appearance.png" />
+ <p align="center">Whiteboard on success loading</p>
+ 
+ <p align="center">
+    <img src="img/ui_customization_whiteboard_reload_appearance.png" />
+ <p align="center">Whiteboard on error loading</p>
+ 
 ### Text editor
 
-//images
+<p align="center">
+    <img src="img/ui_customization_text_editor_appearance.png" />
 
 ### Chat channel
 
@@ -209,7 +218,8 @@ The following screenshots show you the different appearance of all Bandyer view 
 
 ### In-app notification
 
-//images
+<p align="center">
+    <img src="img/ui_customization_in_app_notification_appearance.png" />
 
 [1]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKTheme.html
 [2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
