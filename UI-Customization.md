@@ -1,17 +1,18 @@
-The UI components are customizable by using the [BDKTheme][1] object.
+The UI components are customizable by using the [BDKTheme][theme_doc_ref] object.
 
 ## Table of contents:
 
 - [Overview](#overview)
 - [Usage](#usage)
 - [Dark mode](#dark-mode)
+- [What's next](#whats-next)
 
 ## Overview
 
 BandyerSDK let change several UI properties allowing 
-brand our UI as needed. The key is to use the [BDKTheme][1] object that exsposes all the possible customization. 
+brand our UI as needed. The key is to use the [BDKTheme][theme_doc_ref] object that exsposes all the possible customization. 
 
-In this guide you will find a one to one correspondance between [BDKTheme][1] properties and the UI elements.
+In this guide you will find a one to one correspondance between [BDKTheme][theme_doc_ref] properties and the UI elements.
 
 
 ## Usage
@@ -21,7 +22,7 @@ To let brand our UI there are two options:
 - **Override the needed properties of the BDKTheme  default instance**
 - **Initialize and instance of BDKTheme class and use it to configure the Bandyer view controllers**
 
-The first option will set the global properties of the [BDKTheme][1] class, so every Bandyer view controller will use the given values and all the UI components will change. For example, you can do it inside your `AppDelegate` implementation:
+The first option will set the global properties of the [BDKTheme][theme_doc_ref] class, so every Bandyer view controller will use the given values and all the UI components will change. For example, you can do it inside your `AppDelegate` implementation:
 
 ```objective-c
 @interface AppDelegate ()
@@ -51,13 +52,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-With the second option is possible to change UI only of the desired view controller. Each view controller configuration object ([BDKCallViewControllerConfiguration][2] and [ChannelViewControllerConfiguration][3]) provides at least one theme property. Setting this property will lead to the desired UI customization. 
+With the second option is possible to change UI only of the desired view controller. Each view controller configuration object ([BDKCallViewControllerConfiguration][call_view_controller_configuration_doc_ref] and [ChannelViewControllerConfiguration][channel_view_controller_configuration_doc_ref]) provides at least one theme property. Setting this property will lead to the desired UI customization. 
 
 The next sections will show you the mapping between theme properties and UI elements for each Bandyer view controller.
 
 ### Call
 
-To brand the BDKCallViewController you have to set the `callTheme` property of [BDKCallViewControllerConfiguration][2] and give the configuration to the [BDKCallViewController][4] or [CallWindow][5] instances before the view is loaded.
+To brand the BDKCallViewController you have to set the `callTheme` property of [BDKCallViewControllerConfiguration][call_view_controller_configuration_doc_ref] and give the configuration to the [BDKCallViewController][call_view_controller_doc_ref] or [CallWindow][call_window_doc_ref] instances before the view is loaded.
 
 <p align="center">
     <img src="img/ui_customization_call_nav_bars.png" />
@@ -77,7 +78,7 @@ To brand the BDKCallViewController you have to set the `callTheme` property of [
 
 ### File sharing
 
-To brand the File sharing view controller you have to set the `fileSharingTheme` property of [BDKCallViewControllerConfiguration][2] and give the configuration to the [BDKCallViewController][4] or [CallWindow][5] instances before the view is loaded.
+To brand the File sharing view controller you have to set the `fileSharingTheme` property of [BDKCallViewControllerConfiguration][call_view_controller_configuration_doc_ref] and give the configuration to the [BDKCallViewController][call_view_controller_doc_ref] or [CallWindow][call_window_doc_ref] instances before the view is loaded.
 
  <p align="center">
     <img src="img/ui_customization_file_share_empty_pages.png" />
@@ -89,28 +90,28 @@ To brand the File sharing view controller you have to set the `fileSharingTheme`
 
 ### Whiteboard
 
-To brand the Whiteboard view controller you have to set the `whiteboardTheme` property of [BDKCallViewControllerConfiguration][2] and give the configuration to the [BDKCallViewController][4] or [CallWindow][5] instances before the view is loaded.
+To brand the Whiteboard view controller you have to set the `whiteboardTheme` property of [BDKCallViewControllerConfiguration][call_view_controller_configuration_doc_ref] and give the configuration to the [BDKCallViewController][call_view_controller_doc_ref] or [CallWindow][call_window_doc_ref] instances before the view is loaded.
 
 <p align="center">
     <img src="img/ui_customization_whiteboard.png" />
 
 ### Text editor
 
-To brand the whiteboard Text editor view controller you have to set the `whiteboardTextEditorTheme` property of [BDKCallViewControllerConfiguration][2] and give the configuration to the [BDKCallViewController][4] or [CallWindow][5] instances before the view is loaded.
+To brand the whiteboard Text editor view controller you have to set the `whiteboardTextEditorTheme` property of [BDKCallViewControllerConfiguration][call_view_controller_configuration_doc_ref] and give the configuration to the [BDKCallViewController][call_view_controller_doc_ref] or [CallWindow][call_window_doc_ref] instances before the view is loaded.
 
 <p align="center">
     <img src="img/ui_customization_text_editor.png" />
 
 ### Chat channel
 
-To brand the [ChannelViewController][6] you have to set the `theme` property of [ChannelViewControllerConfiguration][3] and give the configuration to the view controller instance before the view is loaded.
+To brand the [ChannelViewController][6] you have to set the `theme` property of [ChannelViewControllerConfiguration][channel_view_controller_configuration_doc_ref] and give the configuration to the view controller instance before the view is loaded.
 
 <p align="center">
     <img src="img/ui_customization_chat.png" />
     
 ### In-app notification
 
-To customize the in-app notification view, you can override the desired BDKTheme properties of the [BDKInAppNotificationsCoordinator][9] `theme` istance, tipically inside your `AppDelegate` implementation:
+To customize the in-app notification view, you can override the desired BDKTheme properties of the [BDKInAppNotificationsCoordinator][in_app_notification_coordinator_doc_red] `theme` istance, tipically inside your `AppDelegate` implementation:
 
 ```objective-c
 @interface AppDelegate ()
@@ -144,7 +145,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ## Dark mode
 
-Starting from iOS 13, Apple introduces [Dark Appearance][7]. We support it as well, let you set the BDKTheme colors properties and allocate them using the OS [dynamicProvider][8] initalizer.
+Starting from iOS 13, Apple introduces [Dark Appearance][dark_mode_apple_guide]. We support it as well, let you set the BDKTheme colors properties and allocate them using the OS [dynamicProvider][ui_color_init_apple_doc_ref] initalizer.
 
 Inside next code snippets you can find an example of how to dynamically init a UIColor instance.
 
@@ -220,13 +221,21 @@ The following screenshots show you the different appearance of all Bandyer view 
 
 <p align="center">
     <img src="img/ui_customization_in_app_notification_appearance.png" />
+    
+## What's next
 
-[1]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKTheme.html
-[2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
-[3]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
-[4]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html
-[5]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
-[6]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
-[7]: https://developer.apple.com/design/human-interface-guidelines/ios/visual-design/dark-mode
-[8]: https://developer.apple.com/documentation/uikit/uicolor/3238041-init
-[9]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
+- [Customizing user information][customizing-user-info-guide] 
+- [Custom formatters][custom_formatters] 
+
+[theme_doc_ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKTheme.html
+[call_view_controller_configuration_doc_ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
+[channel_view_controller_configuration_doc_ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
+[call_view_controller_doc_ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html
+[call_window_doc_ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
+[channel_view_controller_doc_ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
+[dark_mode_apple_guide]: https://developer.apple.com/design/human-interface-guidelines/ios/visual-design/dark-mode
+[ui_color_init_apple_doc_ref]: https://developer.apple.com/documentation/uikit/uicolor/3238041-init
+[in_app_notification_coordinator_doc_red]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
+[customizing-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[custom_formatters]:
+https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
