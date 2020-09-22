@@ -59,23 +59,23 @@ The next sections will show you the mapping between theme properties and UI elem
 To brand the BDKCallViewController you have to set the `callTheme` property of [BDKCallViewControllerConfiguration][call_view_controller_configuration_doc_ref] and give the configuration to the [BDKCallViewController][call_view_controller_doc_ref] or [CallWindow][call_window_doc_ref] instances before the view is loaded.
 
 <p align="center">
-    <img src="img/ui_customization_call_nav_bars.png" />
-	<p align="center">Different navigation bar scenarios during a call</p>
+   <img src="img/ui_customization_call_nav_bars.png" />
+	<em align="center">Different navigation bar scenarios during a call</em>
 </p>
     
 <p align="center">
     <img src="img/ui_customization_call_user_placeholder.png" />
-	 <p align="center">User placeholder during audio only call</p>
+	 <em align="center">User placeholder during audio only call</em>
 </p>
  
  <p align="center">
     <img src="img/ui_customization_call_preview_unavailable.png" />
-	 <p align="center">Device camera not available</p>
+	 <em align="center">Device camera not available</em>
  </p>
  
 <p align="center">
 	 <img src="img/ui_customization_call_reconnecting.png" />
-	 <p align="center">Call try to reconnect</p>
+	 <em align="center">Reconnection in progress</em>
 </p>	 
 	 
 
@@ -85,12 +85,12 @@ To brand the File sharing view controller you have to set the `fileSharingTheme`
 
  <p align="center">
     <img src="img/ui_customization_file_share_empty_pages.png" />
- 	 <p align="center">Upload/Download controller without items</p>
+ 	 <em align="center">Upload / Download controller without items</em>
  </p>
  
  <p align="center">
     <img src="img/ui_customization_file_share_pages_with_elements.png" />
- 	 <p align="center">Upload/Download controller with an item</p>
+ 	 <em align="center">Upload / Download controller with an item</em>
  </p>
  
 
@@ -193,34 +193,34 @@ The following screenshots show you the different appearance of all Bandyer view 
 
 <p align="center">
    <img src="img/ui_customization_empty_upload_appearance.png" />
- 	<p align="center">Upload controller without items</p>
+ 	<em align="center">Upload controller without items</em>
 </p>
  
 <p align="center">
    <img src="img/ui_customization_empty_download_appearance.png" />
-	<p align="center">Download controller without items</p>
+	<em align="center">Download controller without items</em>
 </p>
  
 <p align="center">
 	<img src="img/ui_customization_item_upload_appearance.png" />
-	<p align="center">Upload controller with an item</p>
+	<em align="center">Upload controller with an item</em>
 </p>
  
 <p align="center">
   	<img src="img/ui_customization_item_download_appearance.png" />
-	<p align="center">Download controller with an item</p>
+	<em align="center">Download controller with an item</em>
 </p>
 
 ### Whiteboard
 
 <p align="center">
     <img src="img/ui_customization_whiteboard_appearance.png" />
-	 <p align="center">Whiteboard on success loading</p>
+	 <em align="center">Whiteboard on success loading</em>
 </p>
  
 <p align="center">
     <img src="img/ui_customization_whiteboard_reload_appearance.png" />
-	 <p align="center">Whiteboard on error loading</p>
+	 <em align="center">Whiteboard on error loading</em>
 </p>	 
  
 ### Text editor
