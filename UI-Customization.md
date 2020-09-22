@@ -112,7 +112,7 @@ To brand the whiteboard Text editor view controller you have to set the `whitebo
 
 ### Chat channel
 
-To brand the [ChannelViewController][6] you have to set the `theme` property of [ChannelViewControllerConfiguration][channel_view_controller_configuration_doc_ref] and give the configuration to the view controller instance before the view is loaded.
+To brand the [ChannelViewController][channel_view_controller_doc_ref] you have to set the `theme` property of [ChannelViewControllerConfiguration][channel_view_controller_configuration_doc_ref] and give the configuration to the view controller instance before the view is loaded.
 
 <p align="center">
     <img src="img/ui_customization_chat.png" />
