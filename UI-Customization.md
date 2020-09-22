@@ -1,4 +1,3 @@
-The UI components are customizable by using the [BDKTheme][theme_doc_ref] object.
 
 ## Table of contents:
 
@@ -9,8 +8,7 @@ The UI components are customizable by using the [BDKTheme][theme_doc_ref] object
 
 ## Overview
 
-BandyerSDK let change several UI properties allowing 
-brand our UI as needed. The key is to use the [BDKTheme][theme_doc_ref] object that exsposes all the possible customization. 
+BandyerSDK let change several UI properties allowing brand our UI as needed. The key is to use the [BDKTheme][theme_doc_ref] object that exsposes all the possible customization. 
 
 In this guide you will find a one to one correspondance between [BDKTheme][theme_doc_ref] properties and the UI elements.
 
@@ -62,19 +60,24 @@ To brand the BDKCallViewController you have to set the `callTheme` property of [
 
 <p align="center">
     <img src="img/ui_customization_call_nav_bars.png" />
-<p align="center">Different navigation bar scenarios during a call</p>
+	<p align="center">Different navigation bar scenarios during a call</p>
+</p>
     
 <p align="center">
     <img src="img/ui_customization_call_user_placeholder.png" />
- <p align="center">User placeholder during audio only call</p>
+	 <p align="center">User placeholder during audio only call</p>
+</p>
  
  <p align="center">
     <img src="img/ui_customization_call_preview_unavailable.png" />
- <p align="center">Device camera not available</p>
+	 <p align="center">Device camera not available</p>
+ </p>
  
- <p align="center">
-    <img src="img/ui_customization_call_reconnecting.png" />
- <p align="center">Call try to reconnect</p>
+<p align="center">
+	 <img src="img/ui_customization_call_reconnecting.png" />
+	 <p align="center">Call try to reconnect</p>
+</p>	 
+	 
 
 ### File sharing
 
@@ -82,11 +85,14 @@ To brand the File sharing view controller you have to set the `fileSharingTheme`
 
  <p align="center">
     <img src="img/ui_customization_file_share_empty_pages.png" />
- <p align="center">Upload/Download controller without items</p>
+ 	 <p align="center">Upload/Download controller without items</p>
+ </p>
  
  <p align="center">
     <img src="img/ui_customization_file_share_pages_with_elements.png" />
- <p align="center">Upload/Download controller with an item</p>
+ 	 <p align="center">Upload/Download controller with an item</p>
+ </p>
+ 
 
 ### Whiteboard
 
@@ -94,6 +100,7 @@ To brand the Whiteboard view controller you have to set the `whiteboardTheme` pr
 
 <p align="center">
     <img src="img/ui_customization_whiteboard.png" />
+</p>
 
 ### Text editor
 
@@ -101,6 +108,7 @@ To brand the whiteboard Text editor view controller you have to set the `whitebo
 
 <p align="center">
     <img src="img/ui_customization_text_editor.png" />
+</p>
 
 ### Chat channel
 
@@ -108,6 +116,7 @@ To brand the [ChannelViewController][6] you have to set the `theme` property of 
 
 <p align="center">
     <img src="img/ui_customization_chat.png" />
+</p>
     
 ### In-app notification
 
@@ -142,6 +151,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 <p align="center">
     <img src="img/ui_customization_notification.png" />
+</p>
 
 ## Dark mode
 
@@ -181,46 +191,55 @@ The following screenshots show you the different appearance of all Bandyer view 
 
 ### File sharing
 
- <p align="center">
-    <img src="img/ui_customization_empty_upload_appearance.png" />
- <p align="center">Upload controller without items</p>
+<p align="center">
+   <img src="img/ui_customization_empty_upload_appearance.png" />
+ 	<p align="center">Upload controller without items</p>
+</p>
  
- <p align="center">
-    <img src="img/ui_customization_empty_download_appearance.png" />
- <p align="center">Download controller without items</p>
+<p align="center">
+   <img src="img/ui_customization_empty_download_appearance.png" />
+	<p align="center">Download controller without items</p>
+</p>
  
- <p align="center">
-    <img src="img/ui_customization_item_upload_appearance.png" />
- <p align="center">Upload controller with an item</p>
+<p align="center">
+	<img src="img/ui_customization_item_upload_appearance.png" />
+	<p align="center">Upload controller with an item</p>
+</p>
  
- <p align="center">
-    <img src="img/ui_customization_item_download_appearance.png" />
- <p align="center">Download controller with an item</p>
+<p align="center">
+  	<img src="img/ui_customization_item_download_appearance.png" />
+	<p align="center">Download controller with an item</p>
+</p>
 
 ### Whiteboard
 
 <p align="center">
     <img src="img/ui_customization_whiteboard_appearance.png" />
- <p align="center">Whiteboard on success loading</p>
+	 <p align="center">Whiteboard on success loading</p>
+</p>
  
- <p align="center">
+<p align="center">
     <img src="img/ui_customization_whiteboard_reload_appearance.png" />
- <p align="center">Whiteboard on error loading</p>
+	 <p align="center">Whiteboard on error loading</p>
+</p>	 
  
 ### Text editor
 
 <p align="center">
     <img src="img/ui_customization_text_editor_appearance.png" />
+</p>
 
 ### Chat channel
 
 <p align="center">
     <img src="img/ui_customization_chat_appearance.png" />
+</p>
 
 ### In-app notification
 
 <p align="center">
     <img src="img/ui_customization_in_app_notification_appearance.png" />
+</p>
     
 ## What's next
 
