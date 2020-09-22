@@ -3,6 +3,11 @@
 
 - [Overview](#overview)
 - [Usage](#usage)
+	- [Call](#call)
+	- [File sharing](#file-sharing)
+	- [Whiteboard](#whiteboard)
+	- [Chat](#chat)
+	- [In-app notifications](#in-app-notifications) 
 - [Dark mode](#dark-mode)
 - [What's next](#whats-next)
 
@@ -102,7 +107,7 @@ To brand the Whiteboard view controller you have to set the `whiteboardTheme` pr
     <img src="img/ui_customization_whiteboard.png" />
 </p>
 
-### Text editor
+#### Text editor
 
 To brand the whiteboard Text editor view controller you have to set the `whiteboardTextEditorTheme` property of [BDKCallViewControllerConfiguration][call_view_controller_configuration_doc_ref] and give the configuration to the [BDKCallViewController][call_view_controller_doc_ref] or [CallWindow][call_window_doc_ref] instances before the view is loaded.
 
@@ -110,7 +115,7 @@ To brand the whiteboard Text editor view controller you have to set the `whitebo
     <img src="img/ui_customization_text_editor.png" />
 </p>
 
-### Chat channel
+### Chat
 
 To brand the [ChannelViewController][channel_view_controller_doc_ref] you have to set the `theme` property of [ChannelViewControllerConfiguration][channel_view_controller_configuration_doc_ref] and give the configuration to the view controller instance before the view is loaded.
 
@@ -118,7 +123,7 @@ To brand the [ChannelViewController][channel_view_controller_doc_ref] you have t
     <img src="img/ui_customization_chat.png" />
 </p>
     
-### In-app notification
+### In-app notifications
 
 To customize the in-app notification view, you can override the desired BDKTheme properties of the [BDKInAppNotificationsCoordinator][in_app_notification_coordinator_doc_red] `theme` istance, tipically inside your `AppDelegate` implementation:
 
@@ -189,7 +194,7 @@ The following screenshots show you the different appearance of all Bandyer view 
 
 > **Remark** The Call view controller has a fixed dark appearance.
 
-### File sharing
+#### File sharing
 
 <p align="center">
    <img src="img/ui_customization_empty_upload_appearance.png" />
@@ -211,7 +216,7 @@ The following screenshots show you the different appearance of all Bandyer view 
 	<em align="center">Download controller with an item</em>
 </p>
 
-### Whiteboard
+#### Whiteboard
 
 <p align="center">
     <img src="img/ui_customization_whiteboard_appearance.png" />
@@ -222,20 +227,19 @@ The following screenshots show you the different appearance of all Bandyer view 
     <img src="img/ui_customization_whiteboard_reload_appearance.png" />
 	 <em align="center">Whiteboard on error loading</em>
 </p>	 
- 
-### Text editor
 
 <p align="center">
     <img src="img/ui_customization_text_editor_appearance.png" />
+	 <em align="center">Whiteboard text editor light and dark appearance</em>    
 </p>
 
-### Chat channel
+#### Chat
 
 <p align="center">
     <img src="img/ui_customization_chat_appearance.png" />
 </p>
 
-### In-app notification
+#### In-app notifications
 
 <p align="center">
     <img src="img/ui_customization_in_app_notification_appearance.png" />
