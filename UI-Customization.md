@@ -15,7 +15,76 @@
 
 BandyerSDK allows you to change several UI properties to customize our UI as needed. The [BDKTheme][theme_doc_ref] object exsposes several properties that enables you to apply all the possible customization.
 
-//Add table 
+<table>
+  <tr>
+    <th>PROPERTY NAME</th>
+    <th>DESCRIPTION</th>
+  </tr>
+  <tr>
+    <td><code>primaryBackgroundColor</code></td>
+    <td>Background color for any views in this theme</td>
+  </tr>
+  <tr>
+    <td><code>secondaryBackgroundColor</code></td>
+    <td>Background color for any supplementary views inside a view with this theme</td>
+  </tr>
+  <tr>
+    <td><code>tertiaryBackgroundColor</code></td>
+    <td>Background color for any views that will have less visual importance than the views coloured with the secondary background color</td>
+  </tr>
+  <tr>
+    <td><code>accentColor</code></td>
+    <td>Tint color for any views with this theme</td>
+  </tr>
+  <tr>
+    <td><code>keyboardAppearance</code></td>
+    <td>Keyboard appearance for any text views with this theme</td>
+  </tr>
+  <tr>
+    <td><code>barTranslucent</code></td>
+    <td>Translucent property for any bars with this theme</td>
+  </tr>
+  <tr>
+    <td><code>barStyle</code></td>
+    <td>Bar style property for any bars with this theme</td>
+  </tr>
+  <tr>
+    <td><code>barTintColor</code></td>
+    <td>Bar tint color for any bars with this theme</td>
+  </tr>
+  <tr>
+    <td><code>navBarTitleFont</code></td>
+    <td>Font attribute for any navigation bar titles with this theme</td>
+  </tr>
+  <tr>
+    <td><code>barItemFont</code></td>
+    <td>Font attribute for any tab bar items with this theme</td>
+  </tr>
+  <tr>
+    <td><code>bodyFont</code></td>
+    <td>Font for any text views with this theme</td>
+  </tr>
+  <tr>
+    <td><code>font</code></td>
+    <td>Font for all standard labels using this theme</td>
+  </tr>
+  <tr>
+    <td><code>emphasisFont</code></td>
+    <td>Font for all labels that require emphasis</td>
+  </tr>
+  <tr>
+    <td><code>secondaryFont</code></td>
+    <td>Font for all secondary labels using this theme</td>
+  </tr>
+  <tr>
+    <td><code>mediumFontPointSize</code></td>
+    <td>Font for all medium labels using this theme</td>
+  </tr>
+  <tr>
+    <td><code>largeFontPointSize</code></td>
+    <td>Font for all large labels using this theme</td>
+  </tr>
+</table>
 
 In this guide you will find several illustration, listing all [BDKTheme][theme_doc_ref] properties with their corresponding UI elements.
 
@@ -191,6 +260,7 @@ let dynamicColor = UIColor { traitCollection -> UIColor in
             
 BDKTheme.default().accentColor = dynamicColor
 ```
+In the example above the theme accentColor will be blue color for the dark mode and red color for the light mode.
 
 The following screenshots show you the different appearance of all Bandyer view controllers in both Light and Dark mode.
 
