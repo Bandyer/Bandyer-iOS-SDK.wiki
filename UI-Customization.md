@@ -179,9 +179,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ## Dark mode
 
-Starting from iOS 13, Apple introduced [Dark Appearance][dark_mode_apple_guide]. We support it as well by allowing you to set the BDKTheme colors properties and allocate them using the OS [dynamicProvider][ui_color_init_apple_doc_ref] initializer.
+Starting from iOS 13, Apple introduced [Dark Appearance][dark_mode_apple_guide]. The BandyerSDK supports it as well. In order for you to create a dynamic color that changes based on the system appearance, you should provide a color for the BDKTheme properties you want to customise using the [UIColor dynamicProvider][ui_color_init_apple_doc_ref] initializer.
 
-Inside next code snippets you can find an example of how to dynamically initialize a UIColor instance.
+The following code snippets show you an example of how you can create a UIColor instance that changes dinamically based on the current user interface style.
 
 ```objective-c
  UIColor *dynamicColor =  [[UIColor alloc] initWithDynamicProvider:^UIColor *(UITraitCollection *traitCollection) {
@@ -208,7 +208,7 @@ let dynamicColor = UIColor { traitCollection -> UIColor in
             
 BDKTheme.default().accentColor = dynamicColor
 ```
-In the example above the theme accentColor will be blue color for the dark mode and red color for the light mode.
+In the examples above the theme accentColor will be blue when the system is in dark mode and red when the system is in light mode.
 
 The following screenshots show you the different appearance of all Bandyer view controllers in both Light and Dark mode.
 
