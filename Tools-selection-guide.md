@@ -6,7 +6,7 @@ Starting from 1.7.0 version the BandyerSDK allows you to selectively enable or d
 
 ## Whiteboard tool
 
-In order to opt-out the whiteboard tool, you must provide a [BDKWhiteboardToolConfiguration](whiteboard-config-doc) configuration object to the [BDKConfig](config-object-doc) object provided during the BandyerSDK initialisation. The [BDKWhiteboardToolConfiguration](whiteboard-config-doc) provides two factory methods, you can use to disable or enable the whiteboard tool. The [disabled](whiteboard-disabled-method) factory method, disables the whiteboard tool altogether, whereas the [enabledWithUploadEnabled:](whiteboard-enabled-method) method enables the whiteboard tool and uses the flag provided as argument to enable or disable the file upload tool provided by the Whiteboard.
+In order to opt-out the whiteboard tool, you must provide a [BDKWhiteboardToolConfiguration][whiteboard-config-doc] configuration object to the [BDKConfig][config-whiteboard-doc] object provided during the BandyerSDK initialisation. The [BDKWhiteboardToolConfiguration][whiteboard-config-doc] provides two factory methods, you can use to disable or enable the whiteboard tool. The [disabled][whiteboard-disabled-method] factory method, disables the whiteboard tool altogether, whereas the [enabledWithUploadEnabled:][whiteboard-enabled-method] method enables the whiteboard tool and uses the flag provided as argument to enable or disable the file upload tool provided by the Whiteboard.
 The whiteboard tool is enabled by the default if you don't provide any configuration object.
 
 The following code snippets will show you how you disable the whiteboard tool in your app:
@@ -99,7 +99,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ## Filesharing tool
 
-In order to opt-out the filesharing tool, you must provide a [BDKFileshareToolConfiguration](fileshare-config-doc) configuration object to the [BDKConfig](config-object-doc) object provided during the BandyerSDK initialisation. The [BDKFileshareToolConfiguration](fileshare-config-doc) provides two factory methods analogous to the [BDKWhiteboardToolConfiguration](whiteboard-config-doc) object. The [disabled](fileshare-disabled-method) factory method, disables the fileshare tool altogether. The fileshare tool is enabled by the default if you don't provide any configuration object.
+In order to opt-out the filesharing tool, you must provide a [BDKFileshareToolConfiguration][fileshare-config-doc] configuration object to the [BDKConfig][config-fileshare-doc] object provided during the BandyerSDK initialisation. The [BDKFileshareToolConfiguration][fileshare-config-doc] provides two factory methods analogous to the [BDKWhiteboardToolConfiguration][whiteboard-config-doc] object. The [disabled][fileshare-disabled-method] factory method, disables the fileshare tool altogether. The fileshare tool is enabled by the default if you don't provide any configuration object.
 
 The following snippets of code will show you how you can disable the fileshare tool in your app:
 
@@ -145,7 +145,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ```
 
-[config-object-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html
+[config-whiteboard-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)whiteboardConfiguration
+[config-fileshare-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)fileshareConfiguration
 [whiteboard-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html
 [whiteboard-disabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)disabled
 [whiteboard-enabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)enabledWithUploadEnabled:
