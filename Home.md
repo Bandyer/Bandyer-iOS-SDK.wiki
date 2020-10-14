@@ -50,6 +50,18 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**13/10/2020**
+
+Bandyer SDK 1.7.1 version is out. This new version introduces some bug fixes and minor improvements
+
+* [Release notes][rel_1.7.1]
+
+**05/10/2020**
+
+Bandyer SDK 1.7.0 version is out. This new version introduces UI theming, and call tools selection capability.
+
+* [Release notes][rel_1.7.0]
+
 **08/07/2020**
 
 Bandyer SDK 1.6.0 version is out. This new version introduces automatic audio routing to speaker and user acknowledgement.
@@ -145,6 +157,8 @@ If you're looking for the Android platform head over to our [Android repository]
 [carthage]: https://github.com/Carthage/Carthage
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_1.7.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.1
+[rel_1.7.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.0
 [rel_1.6.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.6.0
 [rel_1.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.5.0
 [rel_1.4.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.4.0
