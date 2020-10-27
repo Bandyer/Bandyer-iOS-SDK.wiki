@@ -6,6 +6,8 @@ The Bandyer iOS SDK has built-in support for [CallKit][callkit-doc-ref] framewor
 - [Application Setup](#application-setup)
  	- [App background modes](#app-background-modes)
 	- [Linking CallKit](#linking-callkit)
+    - [Disabling CallKit for China AppStore](#disabling-callkit-for-china-appstore)
+    - [App review rejection](#app-review-rejection)
 - [SDK Configuration](#sdk-configuration)
 	- [Localized App Name](#localized-app-name)
 	- [App Icon](#app-icon)
@@ -21,6 +23,7 @@ The Bandyer iOS SDK has built-in support for [CallKit][callkit-doc-ref] framewor
 
 - [CallKit][callkit-doc-ref] framework has been introduced in iOS 10.0, so it can be used from iOS 10.0 onward. 
 - Requires you to specify some background application modes in your app configuration.
+- Applications downloaded from the Chinese AppStore **MUST** disable CallKit framework
 
 ## Application Setup
 
@@ -50,6 +53,87 @@ Then, under the "General" tab, move to "Linked frameworks and Libraries" and sel
 Now **CallKit.framework** should be listed in the "Linked Frameworks and Libraries" list.
 
 ![CallKit linking step 3](img/callkit-linking-3.png)
+
+### Disabling CallKit for China AppStore
+
+If you plan to release your app in the Chinese AppStore, please follow along this chapter. If you know you are not going to ship your application on the Chinese AppStore you can safely skip this chapter altogether.
+
+Starting from May 2018, any app using the CallKit framework cannot be sold on the Chinese AppStore anymore. Chinese government has explicitly forbidden Apple from selling apps using CallKit on the Chinese AppStore. If you plan to release your app in the Chinese AppStore you **must** disable the BandyerSDK CallKit functionality before submitting your app for review. Even if you disable the CallKit functionality in your app, you **must** prove to app reviewers your app does not uses CallKit when it is downloaded from the Chinese AppStore (CallKit framework is linked to your app binary anyway because of BandyerSDK). 
+
+In order to pass the app review process and comply with the Chinese laws, you have three options: 
+
+#### Disable CallKit only for users having the Chinese region locale
+
+This is the most preferred way to disable the CallKit framework only for Chinese audience. It can be easily accomplished by checking the device locale when setting up the BandyerSDK and disabling the SDK CallKit functionality when the locale country region is China. The following snippets of code show you how to do it:
+
+```swift
+import UIKit
+import Bandyer
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = BDKConfig()
+
+        if let regionCode = Locale.current.regionCode, regionCode.lowercased() == "cn" {
+            config.isCallKitEnabled = false
+        } else {
+            config.isCallKitEnabled = true
+        }
+
+        BandyerSDK.instance().initialize(withApplicationId: "mAppId_31f6da9f24c1c7s01bd2c66a", config: config)
+
+        return true
+    }
+}
+```
+```objective-c
+#import "AppDelegate.h"
+#import <Bandyer/Bandyer.h>
+
+@interface AppDelegate ()
+
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    BDKConfig *config = [BDKConfig new];
+    if ([[NSLocale.currentLocale.countryCode lowercaseString] isEqualToString:@"cn"])
+    {
+        config.callKitEnabled = NO;
+    } else
+    {
+        config.callKitEnabled = YES;
+    }
+
+    [BandyerSDK.instance initializeWithApplicationId:@"APP ID HERE" config:config];
+
+    return YES;
+}
+
+@end
+
+```
+
+This solution has some drawbacks. First, let's pretend a Chinese user living in UK is using your app, if the user has set her/his device country region setting to "China mainland", CallKit functionality is going to be disabled for the user even if she/he should not be affected by the restriction enforced in China country. Second, you are going to face an App review rejection anyway, unless you inform the App reviewers telling them how your app disables CallKit when it is running on devices in China.
+
+#### Make a specific app for Chinese AppStore
+
+Even if it sounds dumb, one way to overcome this issue is two create two separate apps, one for global audience and one for the Chinese AppStore. The former will take advantage of CallKit features whereas the latter will not. The drawback of this approach is that you are now required to make two separate Apps, and well you know the drill... two AppStore connect pages, two binaries, #ifdef preprocessor flags scattered throughout your code base.
+
+#### Disable CallKit for all users in any country
+
+In order to disable CallKit for all users you must initialise the BandyerSDK with CallKit disabled. This is the most restrictive solution because it disables CallKit for any user using your app, and because your app cannot take advantage of all the great features of CallKit. Take a look at the [Opt-out CallKit section](#opt-out-callkit) of this guide for an example of how to disable the SDK CallKit integration. 
+Beware, you are going to face an App review rejection even if you disabled CallKit in your app unless you explicitly tell the app reviewers how CallKit functionality is disabled in your app when the app is running on devices in China.
+
+### App review rejection
+
+In case your app build has been rejected by the AppStore reviewers because of CallKit, don't panic, it is likely you are going to have the possibility to reply to the reviewers explaining how you have disabled CallKit in your app for the Chinese audience. For further information take a look at [this link from the Apple forums](https://developer.apple.com/forums/thread/103083)
 
 ## SDK Configuration
 
