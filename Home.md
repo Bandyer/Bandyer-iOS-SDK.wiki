@@ -50,6 +50,12 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**27/10/2020**
+
+Bandyer SDK 1.7.3 version is out. This new version fixes some "CallWindow" related bugs
+
+* [Release notes][rel_1.7.3]
+
 **20/10/2020**
 
 Bandyer SDK 1.7.2 version is out. This new version fixes a "Call Banner" related bug
@@ -163,6 +169,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [carthage]: https://github.com/Carthage/Carthage
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_1.7.3]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.3
 [rel_1.7.2]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.2
 [rel_1.7.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.1
 [rel_1.7.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.0
