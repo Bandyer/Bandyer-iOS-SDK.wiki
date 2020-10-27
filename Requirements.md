@@ -30,6 +30,10 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 1.7.2                  | 5.1           | 5.1.3                  | 11.3.1        |
+| 1.7.1                  | 5.1           | 5.1.3                  | 11.3.1        |
+| 1.7.0                  | 5.1           | 5.1.3                  | 11.3.1        |
+| 1.6.0                  | 5.1           | 5.1.3                  | 11.3.1        |
 | 1.5.0                  | 5.1           | 5.1.3                  | 11.3.1        |
 | 1.4.0                  | 5.1           | 5.1.3                  | 11.3.1        |
 | 1.3.0                  | 5.1           | 5.1.2                  | 11.2.1        |
