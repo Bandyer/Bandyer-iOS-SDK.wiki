@@ -10,15 +10,28 @@
 
 ## Platforms
 
-The Bandyer SDK supports iOS platform only. It requires **iOS 9.0** and above.
+### BandyerSDK
+
+The Bandyer SDK supports iOS platform only. It requires **iOS 10.0** or above.
+Starting from version 2.0 and its beta versions the BandyerSDK requires iOS 10.0 or above.
+The 1.x branch required **iOS 9.0** or above.
+
+| Bandyer version        | Platform | Minimum deployment target |  
+|------------------------|----------|---------------------------|
+| 2.x.x                  | iOS      | 10.0                      |
+| 1.x.x                  | iOS      | 9.0                       |  
+
+### BandyerBroadcastExtension
+
+The BandyerBroadcastExtension framework supports iOS platform only. It requires **iOS 12.0** or above.
 
 ## Swift
 
-The BandyerSDK uses Swift 5.1. 
+Both the BandyerSDK and the BandyerBroadcastExtension frameworks use Swift 5.1
 
 ### Objective-c apps
 
-The BandyerSDK is a mix of Objective-c and Swift code, this means that even if your application is written entirely in Objective-c you must embed Swift standard libraries in your app, otherwise the dynamic linker will fail when launching your app. 
+Both the BandyerSDK and the BandyerBroadcastExtension are a mix of Objective-c and Swift code, this means that even if your application or your Broadcast extension are written entirely in Objective-c you must embed Swift standard libraries, otherwise the dynamic linker will fail when launching your app or extension. 
 
 ### Swift compatibility
 
@@ -28,8 +41,12 @@ As you might already know, Swift has reached ABI stability in version 5.0 (ABI s
 
 Below you will find a table specifying which version of the Bandyer module has been compiled with library evolution enabled along with the compiler version used to compile it.
 
+##### BandyerSDK
+
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 2.0.0-beta2            | 5.1           | 5.2                    | 12.0          |
+| 2.0.0-beta             | 5.1           | 5.2                    | 12.0          |
 | 1.7.3                  | 5.1           | 5.1.3                  | 11.3.1        |
 | 1.7.2                  | 5.1           | 5.1.3                  | 11.3.1        |
 | 1.7.1                  | 5.1           | 5.1.3                  | 11.3.1        |
@@ -38,6 +55,13 @@ Below you will find a table specifying which version of the Bandyer module has b
 | 1.5.0                  | 5.1           | 5.1.3                  | 11.3.1        |
 | 1.4.0                  | 5.1           | 5.1.3                  | 11.3.1        |
 | 1.3.0                  | 5.1           | 5.1.2                  | 11.2.1        |
+
+##### BandyerBroadcastExtension
+
+| Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
+|------------------------|---------------|------------------------|---------------|
+| 1.0.0-beta             | 5.1           | 5.2                    | 12.0          |
+
 
 #### Compiler specific versions
 
@@ -57,6 +81,8 @@ All versions starting from **1.0.0** to **1.1.1** do not contain any Swift code
 
 ## Frameworks
 
+### BandyerSDK
+
 The Bandyer SDK requires several system frameworks to be linked to your app. If you are using CocoaPods you can skip this chapter altogether. 
 The following Cocoa frameworks must be linked into the application target for proper compilation:
 
@@ -73,20 +99,34 @@ The following Cocoa frameworks must be linked into the application target for pr
 1. **CoreServices.framework**
 1. **Photos.framework**
 1. **Security.framework**
-1. **PushKit.framework** (needed if you want to support VoIP push notifications feature)
+1. **PushKit.framework**
+1. **CallKit.framework** 
+1. **Intents.framework** 
+1. **ReplayKit.framework** 
 
-The SDK also requires you to link your app against the following frameworks if you want to take advantage of CallKit and VoIP Push notifications in your app:
-
-1. **CallKit.framework** (needed if you want to support CallKit features)
-2. **Intents.framework** (needed if you want to support CallKit features)
-
-> BandyerSDK is linked with weak references to **CallKit.framework**. If you want to enable **CallKit.framework** you must link that framework strongly in your app. 
+> BandyerSDK is linked with weak references to **CoreServices.framework**.
 
 Several third-party libraries are used within BandyerSDK, and must be linked and referenced in order to make your app compile and link without errors:
 
-1. [Socket.IO-Client-Swift][socket-io] version >= 15.1
-2. [Starscream][starscream] version >= 3.1.0
-3. [TwilioChatClient][twilio] version >= 2.6.2
+1. [Socket.IO-Client-Swift][socket-io] version >= 15.2
+2. [Starscream][starscream] version >= 3.1
+3. [TwilioChatClient][twilio] version >= 2.6
+
+### BandyerBroadcastExtension
+
+The BandyerBroadcastExtension requires several system frameworks to be linked to your extension. If you are using CocoaPods you can skip this chapter altogether. 
+The following Cocoa frameworks must be linked into the extension target for proper compilation:
+
+1. **Foundation.framework**
+1. **ReplayKit.framework**
+1. **AVFoundation.framework**
+1. **CoreImage.framework**
+1. **CoreMedia.framework**
+
+Several third-party libraries are used within BandyerSDK, and must be linked and referenced in order to make your app compile and link without errors. Beware, these frameworks must be embedded only once in your application. You must NOT embed any framework in your extension:
+
+1. [Socket.IO-Client-Swift][socket-io] version >= 15.2
+2. [Starscream][starscream] version >= 3.1
 
 ## Permissions
 
@@ -108,6 +148,8 @@ Make sure to disable bitcode for your project: Go to your project's settings and
 
 ## Supported Architectures
 
+### BandyerSDK
+
 1. **arm**
 1. **arm64**
 1. **arm64e**
@@ -116,7 +158,12 @@ Make sure to disable bitcode for your project: Go to your project's settings and
 1. **x64**
 1. **x86** 
 
-> WARNING, **Bandyer** is a Fat dynamic framework. It contains slices for x86 and x64 architectures. If you are submitting your app to the Apple App Store, you must make sure to remove the x86 and x64 architectures slices from the **Bandyer** framework embedded in your binary, otherwise your binary will be rejected because contains unsupported architectures.  
+### BandyerBroadcastExtension
+
+1. **arm64**
+1. **x64**
+
+> WARNING, Both **Bandyer** and **BandyerBroadcastExtension** are Fat dynamic frameworks. They contain slices for simulators and devices architectures. If you are submitting your app to the Apple App Store, you must make sure to remove the x86 and x64 architectures slices from the **Bandyer** and the **BandyerBroadcastExtension** frameworks embedded in your binary, otherwise your binary will be rejected because it contains unsupported architectures.  
 
 
 [socket-io]: https://github.com/socketio/socket.io-client-swift
