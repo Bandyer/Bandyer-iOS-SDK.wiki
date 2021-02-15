@@ -59,6 +59,10 @@
 # Documentation
 [Latest][doc-latest]
 
+[2.0.0-beta2][doc-2-0-0-beta2]
+
+[2.0.0-beta][doc-2-0-0-beta]
+
 [1.7.0][doc-1-7-0]
 
 [1.6.0][doc-1-6-0]
@@ -102,6 +106,8 @@ https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
 [migration_1_1_x_to_1_2_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [dsyms]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/dSYMs
 [doc-latest]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
+[doc-2-0-0-beta2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.0.0-beta2/index.html
+[doc-2-0-0-beta]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.0.0-beta/index.html
 [doc-1-7-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.0/index.html
 [doc-1-6-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.6.0/index.html
 [doc-1-5-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/index.html
