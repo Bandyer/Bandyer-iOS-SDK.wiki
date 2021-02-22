@@ -15,26 +15,53 @@ $ gem install cocoapods
 ```
 If you're new to CocoaPods, the website contains lots of helpful [documentation](http://docs.cocoapods.org).
 
-To integrate the SDK into your Xcode project using CocoaPods, specify it in your `Podfile`:
+### BandyerSDK 2.x
+
+To integrate the latest SDK version into your Xcode project using CocoaPods, specify it in your `Podfile`:
 
 ```ruby
-platform :ios, '9.0'
+platform :ios, '10.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer'
+    pod 'Bandyer', '2.0.0-beta3'
 end
 ```
 
 Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in the Podfile directory, run the following command:
 
 ```bash
-$ pod install
+$ pod install --repo-update
+```
+
+### BandyerSDK 1.x
+
+To integrate an older SDK version into your Xcode project using CocoaPods, specify it in your `Podfile`:
+
+```ruby
+platform :ios, '9.0'
+use_frameworks!
+
+target '<YOUR_TARGET_NAME>' do
+    pod 'Bandyer', '1.7.3'
+end
+```
+
+Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in the Podfile directory, run the following command:
+
+```bash
+$ pod install --repo-update
 ```
 
 ## Carthage
 
 The BandyerSDK supports installation through Carthage dependency manager. If you are new to [Carthage][carthage] we strongly suggest you to take a look at its [documentation][carthage-doc] before continuing reading this chapter.
+
+### BandyerSDK 2.x
+
+Carthage does not support shipping beta versions out of the box. As soon as the BandyerSDK 2.0 version is stable we will add a chapter to this guide.
+
+### BandyerSDK 1.x
 
 In order to add the BandyerSDK to your app using [Carthage][carthage], you must update your Cartfile adding the following directive replacing "version" with the actual version you are interested in:
 
@@ -91,17 +118,14 @@ bothering you with a step by step guide.
 	* `CoreServices.framework`
 	* `Photos.framework`
 	* `Security.framework`
-	
-7. The following frameworks are also needed if you want to support CallKit in your app:
-	* `CallKit.framework` (if you want CallKit integration, iOS 10.0 and above only)
+	* `CallKit.framework`
 	* `Intents.framework` 
-
-8. The following framework is needed if you want to support VoIP push notifications in your app: 
 	* `PushKit.framework`
+	* `ReplayKit.framework`
 	
-9. In the "Build Settings" tab, check that **Enable bitcode** is set to **NO**, and if your app doesn't contain any swift code, set **Always Embed Swift Standard Libraries** to **YES**.
+7. In the "Build Settings" tab, check that **Enable bitcode** is set to **NO**, and if your app doesn't contain any swift code, set **Always Embed Swift Standard Libraries** to **YES**.
 
-10. Last thing, **Bandyer.framework**, **WebRTC.framework** are Fat frameworks and they contain x86 and x64 slices that must be **removed** before submitting your app to the App Store, otherwise your binary won't pass through the AppStore validation checks, and your binary **will be rejected**. 
+8. Last thing, **Bandyer.framework**, **WebRTC.framework** are Fat frameworks and they contain x86 and x64 slices that must be **removed** before submitting your app to the App Store, otherwise your binary won't pass through the AppStore validation checks, and your binary **will be rejected**. 
 For an example of how to remove unsupported architecture see https://dzone.com/articles/creating-a-universal-framework-in-xcode-9
 
 [carthage]: https://github.com/Carthage/Carthage
