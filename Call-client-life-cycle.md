@@ -1,4 +1,5 @@
 The BandyerSDK call client is the component responsible for establishing and managing the connection to the Bandyer platform. It's one of the fundamental component of the SDK, and you should have a good understanding about its life cycle and the events it fires to notify its state changes.
+The following guide will teach you how to handle the call client lifecycle for the 2.0 version, if you are looking for the 1.x version take a look a this [guide](call-client-lifecycle-guide-1.x).
 
 ## Table of contents
 
@@ -16,18 +17,18 @@ The call client has some other [intermediate states][call-client-state-doc-ref] 
 
 ## State changes
 
-In order to be notified about call client state changes, you can and you should subscribe as a call client observer conforming to the [BCXCallClientObserver][call-client-observer-doc-ref] protocol. This protocol contains a list of optional method you can implement to be notified about call client state changes.
+In order to be notified about call client state changes, you can and you should subscribe as a call client observer conforming to the [BDKCallClientObserver][call-client-observer-doc-ref] protocol. This protocol contains a list of optional method you can implement to be notified about call client state changes.
 The following code listing will show you how to subscribe as an observer to the [call client][call-client-doc-ref]:
 
+```swift
+func subscribeAsCallClientObserver() {
+    BandyerSDK.instance().callClient.add(observer: self, queue: .main)
+}
+```
 ```objective-c
 - (void)subscribeAsCallClientObserver
 {
     [BandyerSDK.instance.callClient addObserver:self queue:dispatch_get_main_queue()];
-}
-```
-```swift
-func subscribeAsCallClientObserver() {
-    BandyerSDK.instance().callClient.add(observer: self, queue: .main)
 }
 ```
 
@@ -35,22 +36,23 @@ There are two things to notice here. First, the call client will keep a weak ref
 
 ## Incoming calls
 
-The [BCXCallClientObserver](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClientObserver.html) protocol lists one method that is not related to call client state changes, this method is `callClient:didReceiveIncomingCall:` (`callClient(_, didReceiveIncomingCall:)` in swift). This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
+The [BDKCallClientObserver](call-client-observer-doc-ref) protocol lists one method that is not related to call client state changes, this method is `callClient:didReceiveIncomingCall:` (`callClient(_, didReceiveIncomingCall:)` in swift). This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
 This method will be called even when an incoming call is received through a VoIP notification.
 
 ## Start / Stop
 
-Before the call client can perform any task, you must start it. The [call client][call-client-doc-ref] provides the `start:` method (`start(_)` in swift) you must call once the BandyerSDK has been initialized. This method has one parameter which represent the "user_alias" of the currently logged user in your app. Once the [call client][call-client-doc-ref] notifies your observer that has started running you can perform any task, like starting an outgoing call.
-Remember also to stop the client when you log out your user or your app is going to be terminated.
+Before the call client can perform any task, you must start it. The [call client][call-client-doc-ref] provides the `start` method (`start()` in swift) you must call once the BandyerSDK has been initialized and the user session has been opened. Once the [call client][call-client-doc-ref] notifies your observer that it has started running you can perform any task, like starting an outgoing call.
+Remember also to stop the client when you log out your user or when your app is going to be terminated.
 
 ## What's next
 
 - [Making an outgoing call][outgoing-call-guide]
 - [Receiving an incoming call][incoming-call-guide]
 
-[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClient.html
-[call-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCXCallClientState.html
-[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClientObserver.html
+[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClient.html
+[call-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallClientState.html
+[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClientObserver.html
 [voip-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
 [outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
+[call-client-lifecycle-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle-1.x
