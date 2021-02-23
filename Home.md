@@ -18,6 +18,11 @@ Bandyer is an in-cloud collaborative solution for corporates, featuring a rich s
 - [Code documentation](#code-documentation)
 - [Looking for other platforms?](#looking-for-other-platforms)
 
+## 2.0 Beta is out
+
+The 2.0 version beta is out. We are planning to release the stable 2.0 version in few days, so we strongly suggest you to give it a try and start integrating the 2.0 version in your app. If you are still using the 1.x version branch don't worry, we are not dropping support to it.
+The BandyerSDK 2.0 version has some breaking changes you have to take into account when migrating to the new major version. We made a migration guide it will [guide][mig_2.0.0] you step by step in this endeavour.
+
 ## Installation
 
 Before installing the BandyerSDK in your project, we strongly advice you to checkout our [requirements guide][requirements]. You should also get your credentials to get access to the Bandyer platform. Head over to the [credentials guide][credentials] for more info about that.
@@ -27,18 +32,18 @@ The most straightforward way to add the BandyerSDK to your app is using the [Coc
 To integrate the SDK into your Xcode project using CocoaPods, you just need to specify it in your Podfile, like so:
 
 ```ruby
-platform :ios, '9.0'
+platform :ios, '10.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer'
+    pod 'Bandyer', '2.0.0-beta3'
 end
 ```
 
 Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target, then open a terminal, navigate to your project root directory and run the following command:
 
 ```bash
-$ pod install
+$ pod install --repo-update
 ```
 
 **That's it!** Once cocoapods has finished installing all the dependencies for your project, you should be ready to start integrating our SDK in your app.
@@ -49,6 +54,11 @@ If you are not using cocoapods, you can still add the BandyerSDK to your app usi
 We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide][getting_started], it will teach you the basic interaction with our SDK.
 
 ## News
+
+**22/02/2021**
+Bandyer SDK 2.0 beta3 version is out. 
+
+* [Migration guide][mig_2.0.0]
 
 **27/10/2020**
 
@@ -185,6 +195,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [rel_1.1.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.1.0
 [rel_1.0.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.1
 [rel_1.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.0
+[mig_2.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.7.x-to-2.0.0
 [mig_1.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
 [mig_1.3.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
 [mig_1.2.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
