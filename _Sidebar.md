@@ -47,37 +47,18 @@
 [Call tools selection][call-tools-selection-guide]
 
 # Migration guides
+[Migrating from 1.7.x to 2.0.0][migration_1_7_x_to_2_0_0]
+
 [Migrating from 1.4.0 to 1.5.0][migration_1_4_0_to_1_5_0]
 
-[Migrating from 1.2.2 to 1.3.0][migration_1_2_2_to_1_3_0]
-
-[Migrating from 1.1.x to 1.2.0][migration_1_1_x_to_1_2_0]
-
-# Diagnostics
-[dSYMs][dsyms]
 
 # Documentation
+[2.0.0-beta3][doc-2-0-0-beta3]
+
 [Latest][doc-latest]
 
-[2.0.0-beta2][doc-2-0-0-beta2]
+[Stable][doc-stable]
 
-[2.0.0-beta][doc-2-0-0-beta]
-
-[1.7.0][doc-1-7-0]
-
-[1.6.0][doc-1-6-0]
-
-[1.5.0][doc-1-5-0]
-
-[1.4.0][doc-1-4-0]
-
-[1.3.0][doc-1-3-0]
-
-[1.2.2][doc-1-2-2]
-
-[1.2.1][doc-1-2-0]
-
-[1.2.0][doc-1-2-0]
 
 [home]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
@@ -101,17 +82,11 @@ https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
 [voip]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
 [join_url]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL
 [call-tools-selection-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Tools-selection-guide
+[migration_1_7_x_to_2_0_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.x-to-2.0.0
 [migration_1_4_0_to_1_5_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
 [migration_1_2_2_to_1_3_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
 [migration_1_1_x_to_1_2_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [dsyms]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/dSYMs
 [doc-latest]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
-[doc-2-0-0-beta2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.0.0-beta2/index.html
-[doc-2-0-0-beta]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.0.0-beta/index.html
-[doc-1-7-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.0/index.html
-[doc-1-6-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.6.0/index.html
-[doc-1-5-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/index.html
-[doc-1-4-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.4.0/index.html
-[doc-1-3-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.3.0/index.html
-[doc-1-2-2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.2.2/index.html
-[doc-1-2-0]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.2.0/index.html
+[doc-stable]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/index.html 
+[doc-2-0-0-beta3]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.0.0-beta3/index.html
