@@ -1,4 +1,4 @@
-This guide will show you how to interact with the Channel view controller.
+This guide will show you how to interact with the Channel view controller. If you are integrating a 1.x version of the SDK you should take a look at this [guide](open-chat-guide-1.x) instead.
 
 ## Table of contents:
 
@@ -14,162 +14,87 @@ This guide will show you how to interact with the Channel view controller.
 The [Channel view controller][channel-viewcontroller-doc-ref] is the UI designed for you surrounding the chat services. Using this controller is real easy to send/receive messages. All the job is made for you, you have just to init the view controller and configure it, following these steps:
 
 1. **Start the chat client.**
-2. **Create an intent containing the information needed to start chatting** (Required)**.**
+2. **Create an intent containing the information needed to open a chat** (Required)**.**
 3. **Configure the navigation bar appearance** (Optional)**.**
-4. **Provide the intent and the configuration to the channel.**
+4. **Provide the intent and the configuration to the view controller.**
 
 From now on we are assuming you read the previous guides regarding the [chat client life cycle][chat-client-lifecycle-guide].
 
 ## The OpenChat Intent
 
-This is the starting point for set up the Channel. You can initialize the [OpenChatIntent][open-chat-intent-doc-ref] class in two ways, providing an instance of ChatNotification class or providing the participant id String.
+In order to tell the SDK who you want to chat with you must create an [OpenChatIntent][open-chat-intent-doc-ref]. You must provide this object the user alias for the user you want to chat with, or a chat notification object received when an in-app notification is tapped by the user.
 
-```objective-c
-BCHChatNotification *notification; //this is your notification instance
-
-//here we are creating a BCHOpenChatIntent instance
-BCHOpenChatIntent *intent = [BCHOpenChatIntent openChatFrom:notification];
-```
-
-```objective-c
-NSString * participantId; //this is the counterpart id
-
-//here we are creating a BCHOpenChatIntent instance
-BCHOpenChatIntent *intent = [BCHOpenChatIntent openChatWith: participantId];
-```
 ```swift
-let notification: ChatNotification =  //this is your notification instance
+// This is the notification instance received by the SDK
+let notification: ChatNotification 
 
 //here we are creating a OpenChatIntent instance
 let intent = OpenChatIntent.openChat(from: notification)
 ```
 
 ```swift
-let participantId = "" //this is the counterpart id
+let userAlias = "" // This is the id of the user we want to chat with
 
-//here we are creating a OpenChatIntent instance
-let intent = OpenChatIntent.openChat(with: participantId)
+// Here we are creating a OpenChatIntent instance
+let intent = OpenChatIntent.openChat(with: userAlias)
 ```
 
-This class will provide the necessary information for open the chat UI. After allocating it, you have to pass it to a ChannelViewController instance through the `intent` property.
+```objective-c
+// This is the notification instance received by the SDK
+BDKChatNotification *notification; 
+
+// Here we are creating a BDKOpenChatIntent instance
+BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatFrom:notification];
+```
+
+```objective-c
+NSString *userAlias; // This is the id of the user we want to chat with
+
+// Here we are creating a BDKOpenChatIntent instance
+BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatWith:userAlias];
+```
+
+The intent will carry all the necessary information for opening the chat UI. Once initialized, you have to pass it to a ChannelViewController instance through the `intent` property.
 
 ## The configuration
 
-The ChannelViewControllerConfiguration class is intended to configure the appearance of ChannelViewController's NavigationBar. 
+The [ChannelViewControllerConfiguration](channel-viewcontroller-configuration-doc-ref) class is the object responsible for holding the configuration options of the [ChannelViewController](channel-viewcontroller-doc-ref). 
 
-> By default, if no configuration is passed or is used the default initializer, the start video and audio call buttons are showed inside the NavigationBar and the default `UserInfoFetcher` will be used .
-
-```objective-c
-//Here we are configuring the channel view controller:
-// if audioButton is true, the channel view controller will show audio button on nav bar;
-// if videoButton is true, the channel view controller will show video button on nav bar;
-// if userInfoFetcher is set, the global userInfoFetcher will be overridden. WARNING!!!
-ChatUserInfoFetcher* chatUserInfoFetcher = [[ChatUserInfoFetcher alloc] initWithAddressBook:self.addressBook];
-
-//Here if we pass a nil userInfoFetcher, the Bandyer SDK will use the global one if set at initialization time, otherwise a default one. The same result is achieved without setting the configuration property.
-BCHChannelViewControllerConfiguration* configuration = [[BCHChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES userInfoFetcher:chatUserInfoFetcher];
-    
-//Otherwise you can use other initializer.
-//BCHChannelViewControllerConfiguration* configuration = [[BCHChannelViewControllerConfiguration alloc] init];
-//Equivalent to BCHChannelViewControllerConfiguration* configuration = [[BCHChannelViewControllerConfiguration alloc] initWithAudioButton:NO videoButton:NO userInfoFetcher:nil];
-   
-//If no configuration is provided, the default one will be used, the one with nil user info fetcher and showing both of the buttons
-//Equivalent to [[BCHChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES userInfoFetcher:nil];
-```
+> By default, if the default initializer is used or no configuration object is provided to the [ChannelViewController](channel-viewcontroller-doc-ref), the video and audio call buttons are showed on the view controller's navigation bar.
 
 ```swift
-//Here we are configuring the channel view controller:
+// Here we are configuring the channel view controller:
 // if audioButton is true, the channel view controller will show audio button on nav bar;
 // if videoButton is true, the channel view controller will show video button on nav bar;
-// if userInfoFetcher is set, the global userInfoFetcher will be overridden. WARNING!!!       
-let userInfoFetcher = ChatUserInfoFetcher(addressBook: addressBook!)
         
-//Here if we pass a nil userInfoFetcher, the Bandyer SDK will use the global one if set at initialization time, otherwise a default one. The same result is achieved without setting the configuration property.
-let configuration = ChannelViewControllerConfiguration(audioButton: true, videoButton: true, userInfoFetcher: userInfoFetcher)
+let configuration = ChannelViewControllerConfiguration(audioButton: true, videoButton: true)
+```
 
-//Otherwise you can use other initializer.
-//let configuration = ChannelViewControllerConfiguration() //Equivalent to ChannelViewControllerConfiguration(audioButton: false, videoButton: false, userInfoFetcher: nil)
-        
-//If no configuration is provided, the default one will be used, the one with nil user info fetcher and showing both of the buttons
-//Equivalent to ChannelViewControllerConfiguration(audioButton: true, videoButton: true, userInfoFetcher: nil)
+```objective-c
+// Here we are configuring the channel view controller:
+// if audioButton is true, the channel view controller will show audio button on nav bar;
+// if videoButton is true, the channel view controller will show video button on nav bar;
+
+BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES];
 ```
 
 ## The ChannelViewController
 
-Once you have your intent instance (please note this is required) and your configuration (this is not required), you can initialize the view controller and implement delegate methods.
-
-
-```objective-c
-@implementation MyViewController
-
-- (void)openChat
-{
-    BCHOpenChatIntent *intent; //this is your intent instance
-    BCHChannelViewControllerConfiguration* configuration; //this is your configuration instance
-
-    BCHChannelViewController *channelViewController = [[BCHChannelViewController alloc] init];
-
-    channelViewController.delegate = self;
-    channelViewController.configuration = configuration;
-    channelViewController.intent = intent;
-    
-    //Now you can present the ChannelViewController instance.
-}
-
-#pragma mark - Channel view controller delegate
-
-- (void)channelViewControllerDidFinish:(BCHChannelViewController *)controller
-{
-    //This delegate method is invoked when the Channel View Controller has finish his job.
-    //Here you must dismiss BCHChannelViewController.
-}
-
-- (void)channelViewController:(BCHChannelViewController *)controller didTapAudioCallWith:(NSArray *)users
-{
-    //This delegate method is invoked when the user press on the audio call button on the NavigationBar.
-    //Here you must present Call View controller.
-}
-
-- (void)channelViewController:(BCHChannelViewController *)controller didTapVideoCallWith:(NSArray *)users
-{
-    //This delegate method is invoked when the user press on the video call button on the NavigationBar.
-    //Here you must present Call View controller.
-}
-
-- (void)channelViewController:(BCHChannelViewController *)controller willHide:(BCKCallBannerView *)banner
-{
-    //This delegate method is invoked when the call banner view is going to be hidden.
-    //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
-}
-
-- (void)channelViewController:(BCHChannelViewController *)controller willShow:(BCKCallBannerView *)banner
-{
-    //This delegate method is invoked when the call banner view is going to be shown.
-    //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
-}
-
-- (void)channelViewController:(BCHChannelViewController *)controller didTouchBanner:(BCKCallBannerView *)banner
-{
-    //This delegate method is invoked when the user press on call banner view.
-    //Here you must present Call View controller.
-}
-@end
-```
+Once you have created an [OpenChatIntent][open-chat-intent-doc-ref] intent and a [ChannelViewControllerConfiguration](channel-viewcontroller-configuration-doc-ref) object, you can initialize a [ChannelViewController](channel-viewcontroller-doc-ref) instance and present it.
 
 ```swift
 class MyViewController: UIViewController {
 
-    private func openChat() {
-        let intent: OpenChatIntent = //this is your intent instance
-        let configuration: ChannelViewControllerConfiguration = //this is your configuration instance
+    func openChat(with user: String) {
+        let intent = OpenChatIntent.openChat(with: user)
+        let configuration = ChannelViewControllerConfiguration(audioButton: true, videoButton: true)
 
         let channelViewController = ChannelViewController()
-
-        channelViewController.delegate = self
-        channelViewController.intent = intent
         channelViewController.configuration = configuration
+        channelViewController.intent = intent
+        channelViewController.delegate = self
     
-        //Now you can present the ChannelViewController instance.
+        present(channelViewController, animated: true)
     }
 }
 
@@ -177,42 +102,66 @@ class MyViewController: UIViewController {
 extension MyViewController: ChannelViewControllerDelegate {
 
     public func channelViewControllerDidFinish(_ controller: ChannelViewController) {
-        //This delegate method is invoked when the Channel View Controller has finish his job.
-        //Here you must dismiss BCHChannelViewController.
+        // This delegate method is invoked when the Channel View Controller has finish his job.
+        // Here you must dismiss BCHChannelViewController.
     }
 
     public func channelViewController(_ controller: ChannelViewController, didTapAudioCallWith users: [String]) {
-        //This delegate method is invoked when the user press on the audio call button on the NavigationBar.
-        //Here you must present Call View controller.
+        // This delegate method is invoked when the user press on the audio call button on the NavigationBar.
+        // Here you must present Call View controller.
     }
 
     public func channelViewController(_ controller: ChannelViewController, didTapVideoCallWith users: [String]) {
-        //This delegate method is invoked when the user press on the video call button on the NavigationBar.
-        //Here you must present Call View controller.
-    }
-
-    public func channelViewController(_ controller: ChannelViewController, willHide banner: CallBannerView) {
-       //This delegate method is invoked when the call banner view is going to be hidden.
-       //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
-    }
-
-    public func channelViewController(_ controller: ChannelViewController, willShow banner: CallBannerView) {
-       //This delegate method is invoked when the call banner view is going to be shown.
-       //Here you must handle the state of your view controller accordingly, for example managing the status bar appearance.
-    }
-   
-    public func channelViewController(_ controller: ChannelViewController, didTouch banner: CallBannerView) {
-       //This delegate method is invoked when the user press on call banner view.
-       //Here you must present Call View controller.
+        // This delegate method is invoked when the user press on the video call button on the NavigationBar.
+        // Here you must present Call View controller.
     }
 }
+```
+
+```objective-c
+@implementation MyViewController
+
+- (void)openChatWithUser:(NSString *)user
+{
+    BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatWith:user]
+	BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES];
+
+    BDKChannelViewController *channelViewController = [[BDKChannelViewController alloc] init];
+    channelViewController.configuration = configuration;
+    channelViewController.intent = intent;
+    channelViewController.delegate = self;
+    
+	[self presentViewController:channelViewController animated:YES, completion:NULL];
+}
+
+#pragma mark - Channel view controller delegate
+
+- (void)channelViewControllerDidFinish:(BDKChannelViewController *)controller
+{
+    // This delegate method is invoked when the Channel View Controller has finish his job.
+    // Here you must dismiss BCHChannelViewController.
+}
+
+- (void)channelViewController:(BDKChannelViewController *)controller didTapAudioCallWith:(NSArray *)users
+{
+    // This delegate method is invoked when the user press on the audio call button on the NavigationBar.
+    // Here you must present Call View controller.
+}
+
+- (void)channelViewController:(BDKChannelViewController *)controller didTapVideoCallWith:(NSArray *)users
+{
+    // This delegate method is invoked when the user press on the video call button on the NavigationBar.
+    // Here you must present Call View controller.
+}
+
+@end
 ```
 
 **That's it!** the steps you've seen are the only steps required to start sending/receiving messages.
 
 ## Where to go from here
 
-The next guide [In-app notifications][in-app-notifications-guide] will teach you how to show a notification every time a message is received. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c][objc-samples], [swift][swift-samples]) to see how to start sending/receiving messages in a real app.
+The next guide [In-app notifications][in-app-notifications-guide] will teach you how to show an in-app notification every time a message is received. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c][objc-samples], [swift][swift-samples]) to see how to start sending/receiving messages in a real app.
 
 ## What's next 
 
@@ -220,10 +169,12 @@ The next guide [In-app notifications][in-app-notifications-guide] will teach you
 - [Customizing user information][custom-user-info-guide]
 
 [channel-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
+[channel-viewcontroller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
 [open-chat-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/OpenChatIntent.html
 [chat-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle
 [in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
 [custom-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [objc-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [swift-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
+[open-chat-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat-1.x
  
