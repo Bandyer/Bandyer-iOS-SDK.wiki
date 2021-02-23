@@ -114,7 +114,7 @@ extension MyViewController: InAppChatNotificationTouchListener {
 
 - (void)didTouchChatNotification:(BDKChatNotification * _Nonnull)notification
 {
-    if ([self.presentedViewController isKindOfClass:BCHChannelViewController.class])
+    if ([self.presentedViewController isKindOfClass:BDKChannelViewController.class])
     {
         [self.presentedViewController dismissViewControllerAnimated:YES completion:^{
             [self presentChatFrom:notification];
@@ -128,7 +128,7 @@ extension MyViewController: InAppChatNotificationTouchListener {
 - (void)presentChatFrom:(BDKChatNotification *)notification
 {
     BCHOpenChatIntent *intent = [BCHOpenChatIntent openChatFrom:notification];
-    BCHChannelViewController *channelViewController = [[BCHChannelViewController alloc] init];
+    BCHChannelViewController *channelViewController = [[BDKChannelViewController alloc] init];
     channelViewController.delegate = self;
     channelViewController.intent = intent;
     // Channel view controller configuration has been omitted to keep this snippet concise and simple. You are required to configure the controller properly before presenting it
