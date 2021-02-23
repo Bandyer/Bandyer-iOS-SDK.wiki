@@ -1,4 +1,4 @@
-Enabling VoIP push notifications is the only way your users can receive incoming calls while your application is not active in the foreground or suspended. In this document we will guide you through the steps needed to enable and support VoIP notifications in your app.
+Enabling VoIP push notifications is the only way your users can receive incoming calls while your application is not active in foreground. In this document we will guide you through the steps needed to enable and support VoIP notifications in your app.
 
 This guide shows you how to enable VoIP push notifications with the BandyerSDK version >= 1.2.0
 If you need the guide for the previous versions of the BandyerSDK please refer to the old revisions of this guide.
@@ -56,6 +56,23 @@ The [BDKConfig][config-doc-ref] object contains two properties that you must pop
 
 The following snippets of code will show you how the BandyerSDK should be configured in order to handle VoIP notifications properly:
 
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    // [...] 
+
+    //The following statement is going to tell the BandyerSDK which object it must forward device push tokens to when one is received.
+    config.pushRegistryDelegate = self
+
+    //This statement is going to tell the BandyerSDK where to look for incoming call information within the VoIP push notifications it receives
+    config.notificationPayloadKeyPath = "SET YOUR PAYLOAD KEY PATH HERE"
+
+    //Now we are ready to initialize the SDK providing the app id token identifying your app in Bandyer platform.
+    BandyerSDK.instance().initialize(withApplicationId: "PUT YOUR APP ID HERE", config: config)
+
+    return true
+}
+```
+
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
@@ -74,53 +91,52 @@ The following snippets of code will show you how the BandyerSDK should be config
 }
 ```
 
-```swift
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    // [...] 
-
-    //The following statement is going to tell the BandyerSDK which object it must forward device push tokens to when one is received.
-    config.pushRegistryDelegate = self
-
-    //This statement is going to tell the BandyerSDK where to look for incoming call information within the VoIP push notifications it receives
-    config.notificationPayloadKeyPath = "SET YOUR PAYLOAD KEY PATH HERE"
-
-    //Now we are ready to initialize the SDK providing the app id token identifying your app in Bandyer platform.
-    BandyerSDK.instance().initialize(withApplicationId: "PUT YOUR APP ID HERE", config: config)
-
-    return true
-}
-```
-
 ### Getting the device push token
 
 The object conforming to [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] you provided during BandyerSDK configuration will be called whenever the device push token is updated by the system. It is up to you to deliver the token received to your back-end system. 
 Here a simple snippet of code showing you how the [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] looks like:
 
+```swift
+func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+	let token = pushCredentials.tokenAsString
+    //Send the device token to your notification delivery system
+}
+
+```
+
 ```objective-c
 - (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
 {
+	NSString *token = pushCredentials.bdk_tokenAsString;
     //Send the device token to your notification delivery system
 }
 ```
+Beware, the [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] methods won't be called unless the call client has been started. You **MUST** start the call client in order to receive the device push token, initialising the BandyerSDK is not sufficient to get the token.
 
-```swift
-func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
-    //Send the device token to your notification delivery system
-}
-
-```
 ### Receiving VoIP notifications
 
 You should not do anything to receive VoIP notifications, the BandyerSDK will handle that for you. Once a VoIP notification is received, the iOS operating system will wake-up or launch your app in background (it depends whether your app is in suspended state or not) like the user would launch it from the springboard, so your app delegate `application(_:didFinishLaunchingWithOptions:)` method will be called (only if the app was suspended actually), the root view controller will be loaded and installed in your app main window, your app will execute the same flow it would execute if it was launched by the user from the springboard. 
 Once the BandyerSDK call client is started, the VoIP notification will be handed to your app and processed by the BandyerSDK. The only thing you must do is present the call user interface when the [BCXCallClientObserver][call-client-observer-incoming-call-doc-ref] `callClient:didReceiveIncomingCall:` method is called
 
+```swift
+extension MyViewController: CallClientObserver {
+
+    public func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
+        let intent = HandleIncomingCallIntent(call: call)
+	
+	//Present the call UI interface
+	//[...]
+    }
+}
+```
+
 ```objective-c
 
 @implementation MyViewController
 
-- (void)callClient:(id <BCXCallClient>)client didReceiveIncomingCall:(id <BCXCall>)call
+- (void)callClient:(id <BDKCallClient>)client didReceiveIncomingCall:(id <BDKCall>)call
 {
-    BDKIncomingCallHandlingIntent *intent = [[BDKIncomingCallHandlingIntent alloc] init];
+    BDKHandleIncomingCallIntent *intent = [[BDKHandleIncomingCallIntent alloc] initWithCall:call];
 
     //Present the call UI interface
     //[...]	
@@ -128,17 +144,6 @@ Once the BandyerSDK call client is started, the VoIP notification will be handed
 
 @end
 
-```
-```swift
-extension MyViewController: BCXCallClientObserver {
-
-    public func callClient(_ client: BCXCallClient, didReceiveIncomingCall call: BCXCall) {
-        let intent = BDKIncomingCallHandlingIntent()
-	
-	//Present the call UI interface
-	//[...]
-    }
-}
 ```
 
 ### Notification payload key path
@@ -229,7 +234,7 @@ You should now have a better understanding of how to integrate VoIP push notific
 [config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html
 [pushregistrydelegate-property-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)pushRegistryDelegate
 [pkpushregistry-delegate-doc-ref]: https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate
-[call-client-observer-incoming-call-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClientObserver.html#/c:objc(pl)BCXCallClientObserver(im)callClient:didReceiveIncomingCall:  
+[call-client-observer-incoming-call-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClientObserver.html#/c:objc(pl)BDKCallClientObserver(im)callClient:didReceiveIncomingCall:  
 [notification-keypath-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath
 [objective-c-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [swift-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
