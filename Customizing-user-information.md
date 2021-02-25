@@ -1,4 +1,4 @@
-This guide will discuss how you can customize the appeareance of the BandyerSDK Call and Chat user interface changing the user information shown to the end user while taking a call or messaging through the BandyerSDK 2.0 version. If you are looking at the guide for 1.x versions please take a look at this [guide](customizing-user-information-guide-1.x) instead.
+This guide will discuss how you can customize the appeareance of the BandyerSDK Call and Chat user interface changing the user information shown to the end user while taking a call or messaging through the BandyerSDK 2.0 version. If you are looking at the guide for 1.x versions please take a look at this [guide][customizing-user-information-guide-1.x] instead.
 
 ## Table of contents
 
