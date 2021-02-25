@@ -1,5 +1,5 @@
 The BandyerSDK call client is the component responsible for establishing and managing the connection to the Bandyer platform. It's one of the fundamental component of the SDK, and you should have a good understanding about its life cycle and the events it fires to notify its state changes.
-The following guide will teach you how to handle the call client lifecycle for the 2.0 version, if you are looking for the 1.x version take a look a this [guide](call-client-lifecycle-guide-1.x).
+The following guide will teach you how to handle the call client lifecycle for the 2.0 version, if you are looking for the 1.x version take a look a this [guide][call-client-lifecycle-guide-1.x].
 
 ## Table of contents
 
@@ -17,7 +17,7 @@ The call client has some other [intermediate states][call-client-state-doc-ref] 
 
 ## State changes
 
-In order to be notified about call client state changes, you can and you should subscribe as a call client observer conforming to the [BDKCallClientObserver][call-client-observer-doc-ref] protocol. This protocol contains a list of optional method you can implement to be notified about call client state changes.
+In order to be notified about call client state changes, you can and you should subscribe as a call client observer conforming to the [CallClientObserver][call-client-observer-doc-ref] protocol. This protocol contains a list of optional method you can implement to be notified about call client state changes.
 The following code listing will show you how to subscribe as an observer to the [call client][call-client-doc-ref]:
 
 ```swift
@@ -36,7 +36,7 @@ There are two things to notice here. First, the call client will keep a weak ref
 
 ## Incoming calls
 
-The [BDKCallClientObserver](call-client-observer-doc-ref) protocol lists one method that is not related to call client state changes, this method is `callClient:didReceiveIncomingCall:` (`callClient(_, didReceiveIncomingCall:)` in swift). This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
+The [CallClientObserver][call-client-observer-doc-ref] protocol lists one method that is not related to call client state changes, this method is `callClient:didReceiveIncomingCall:` (`callClient(_, didReceiveIncomingCall:)` in swift). This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
 This method will be called even when an incoming call is received through a VoIP notification.
 
 ## Start / Stop
