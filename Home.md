@@ -167,7 +167,7 @@ together with the code accompanying the user guides presented in this wiki:
 
 ## Code documentation
 
-You can find our code documentation [here][doc-ref]
+You can find the code documentation for the latest version of the SDK [here][latest-doc-ref]. If you are looking for the documentation of the stable branch version take a look [here][stable-doc-ref] instead (usually the latest and the stable version are the same).
 
 ## Looking for other platforms?
 
@@ -201,7 +201,8 @@ If you're looking for the Android platform head over to our [Android repository]
 [mig_1.2.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [samples-objc]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [samples-swift]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
-[doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
+[latest-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
+[stable-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/stable/index.html
 [android]: https://github.com/Bandyer/Bandyer-Android-SDK
 [cordova]: https://github.com/Bandyer/Bandyer-Cordova-Plugin
 [xamarin]: https://github.com/Bandyer/BandyerSDK-Xamarin-Bindings
