@@ -20,7 +20,7 @@ Inside next code snippets you can find all the implementation required to enable
 
 ```swift
 class MyViewController: UIViewController {
-	    //1st we create a BDKCallBannerController instance, we will manage through the lifecycle of this view controller
+    //1st we create a BDKCallBannerController instance, we will manage through the lifecycle of this view controller
     private let callBannerController = CallBannerController() 
 
     //Setup it inside viewDidLoad.
@@ -36,21 +36,21 @@ class MyViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
   
-	  	//3rd we bind the banner lifecyle to the view controller lifecycle
+	//3rd we bind the banner lifecyle to the view controller lifecycle
         callBannerController.show()
     }
 
     override public func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
 
-		//4th don't forget to stop it when the view controller's view disappears.
+        //4th don't forget to stop it when the view controller's view disappears.
         callBannerController.hide()
     }
 }
 
 // MARK: Call banner controller delegate
 extension MyViewController: CallBannerControllerDelegate {
-	//5th Handle the CallBannerController events
+    //5th Handle the CallBannerController events
 
     public func callBannerControllerWillHideBanner(_ controller: CallBannerController) {
        //This method in invoked when the banner is going to be hidden.
@@ -64,7 +64,7 @@ extension MyViewController: CallBannerControllerDelegate {
 
     public func callBannerControllerDidTouchBanner(_ controller: CallBannerController) {
        //This method in invoked when the user thouches the banner.
-	   //Here you should show the previously hidden CallWindow
+       //Here you should show the previously hidden CallWindow
     }
 }
 ```
@@ -84,7 +84,7 @@ extension MyViewController: CallBannerControllerDelegate {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
     if (self)
     {
-	    //1st we create a BDKCallBannerController instance, we will manage through the lifecycle of this view controller
+	//1st we create a BDKCallBannerController instance, we will manage through the lifecycle of this view controller
         _callBannerController = [BDKCallBannerController new];
     }
 
@@ -95,14 +95,14 @@ extension MyViewController: CallBannerControllerDelegate {
 {
     [super viewDidLoad];
 
-	//2nd we setup it inside viewDidLoad registering as its delegate, providing it the view controller it will use to show the call banner onto.
+    //2nd we setup it inside viewDidLoad registering as its delegate, providing it the view controller it will use to show the call banner onto.
     self.callBannerController.delegate = self;
     self.callBannerController.parentViewController = self;
 }
 
 - (void)viewWillAppear:(BOOL)animated
 {
-	//3rd we bind the banner lifecyle to the view controller lifecycle
+    //3rd we bind the banner lifecyle to the view controller lifecycle
     [super viewWillAppear:animated];
 
     [self.callBannerController show];
@@ -110,7 +110,7 @@ extension MyViewController: CallBannerControllerDelegate {
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-	//4th don't forget to stop it when the view controller's view disappears.
+    //4th don't forget to stop it when the view controller's view disappears.
     [super viewWillDisappear:animated];
     
     [self.callBannerController hide];
