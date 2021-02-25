@@ -60,25 +60,25 @@ class MyViewController: UIViewController, CallClientObserver {
     }
 	
     func handleIncoming(_ call: Call) {
-		//First we create the view controller configuration object
-		let config = CallViewControllerConfiguration()
-		let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
+	//First we create the view controller configuration object
+	let config = CallViewControllerConfiguration()
+	let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
 
-		guard let path = filePath else {
-	   		 fatalError("The fake file for the file capturer could not be found")
-		}
+	guard let path = filePath else {
+	    fatalError("The fake file for the file capturer could not be found")
+	}
 		
-		config.fakeCapturerFileURL = URL(fileURLWithPath:path)
+	config.fakeCapturerFileURL = URL(fileURLWithPath:path)
 		
-		//Then we set the configuration object on the call window
-		callWindow.setConfiguration(config)
+	//Then we set the configuration object on the call window
+	callWindow.setConfiguration(config)
 		
-		//We create the incoming call handling intent
-		let intent = HandleIncomingCallIntent(call: call)
+	//We create the incoming call handling intent
+	let intent = HandleIncomingCallIntent(call: call)
 		
-		//Finally, we present the call view controller on the window
+	//Finally, we present the call view controller on the window
     	callWindow.presentCallViewController(for: intent) { error in
-        	guard let error = error else { return }
+            guard let error = error else { return }
             
             switch error {
             case let presentationError as CallPresentationError where presentationError.errorCode == CallPresentationErrorCode.anotherCallOnGoing.rawValue:
@@ -87,7 +87,7 @@ class MyViewController: UIViewController, CallClientObserver {
                 //Configuration error...
             }
     	} 
-	}
+    }
 }
 
 extension MyViewController: CallWindowDelegate {
@@ -108,15 +108,15 @@ extension MyViewController: CallWindowDelegate {
 {
     if (!_callWindow)
     {
-		if (BDKCallWindow.instance)
-		{
-		    _callWindow = BDKCallWindow.instance;
-		} else
-		{
-		    //This will automatically save the new instance inside BDKCallWindow.instance.
-		    _callWindow = [[BDKCallWindow alloc] init];
-		}
-		_callWindow.callDelegate = self;
+	if (BDKCallWindow.instance)
+	{
+	    _callWindow = BDKCallWindow.instance;
+	} else
+	{
+	    //This will automatically save the new instance inside BDKCallWindow.instance.
+	    _callWindow = [[BDKCallWindow alloc] init];
+        }
+	_callWindow.callDelegate = self;
     }
 	
     return _callWindow;	
