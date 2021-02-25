@@ -124,14 +124,14 @@ extension MyViewController: ChannelViewControllerDelegate {
 - (void)openChatWithUser:(NSString *)user
 {
     BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatWith:user]
-	BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES];
+    BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES];
 
     BDKChannelViewController *channelViewController = [[BDKChannelViewController alloc] init];
     channelViewController.configuration = configuration;
     channelViewController.intent = intent;
     channelViewController.delegate = self;
     
-	[self presentViewController:channelViewController animated:YES, completion:NULL];
+    [self presentViewController:channelViewController animated:YES, completion:NULL];
 }
 
 #pragma mark - Channel view controller delegate
