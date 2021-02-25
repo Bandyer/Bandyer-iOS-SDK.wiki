@@ -1,5 +1,5 @@
 This guide will show you the basic steps you need to make in order to integrate the BandyerSDK in your iOS app. From now on we are assuming you already have obtained your Bandyer credentials.
-This guide will show you how to start integrating the BandyerSDK 2.x version. If you are looking for the 1.x version guide take a look at the [getting started guide for 1.x version](getting-started-guide-1.x) instead
+This guide will show you how to start integrating the BandyerSDK 2.x version. If you are looking for the 1.x version guide take a look at the [getting started guide for 1.x version][getting-started-guide-1.x] instead
 
 #Table of contents
 
@@ -23,7 +23,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
         //The sdk needs a configuration object where it is specified which environment the sdk should work in
-        let config = BDKConfig()
+        let config = Config()
 
         //Here we are telling the SDK we want to work in a sandbox environment.
         //Beware the default environment is production, we strongly recommend to test your app in a sandbox environment.
