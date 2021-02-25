@@ -67,7 +67,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {   
-	//This will set the main view background color as systemYellow color in all Bandyer view controllers.
+    //This will set the main view background color as systemYellow color in all Bandyer view controllers.
     BDKTheme.defaultTheme.primaryBackgroundColor = UIColor.systemYellowColor;
     return YES;
 }
@@ -152,7 +152,7 @@ To customize the in-app notification view, you can override the BDKTheme propert
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-	    //This will set the choosen font to all Bandyer in-app notification title labels.
+	//This will set the choosen font to all Bandyer in-app notification title labels.
         BandyerSDK.instance().notificationsCoordinator?.theme?.emphasisFont = UIFont.systemFont(ofSize: 20, weight: .heavy)
         return true
     }
@@ -167,7 +167,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {   
-	//This will set the chosen font to all Bandyer in-app notification title labels.
+    //This will set the chosen font to all Bandyer in-app notification title labels.
     BandyerSDK.instance.notificationsCoordinator.theme.emphasisFont = [UIFont systemFontOfSize:20 weight:UIFontWeightHeavy];
     return YES;
 }
