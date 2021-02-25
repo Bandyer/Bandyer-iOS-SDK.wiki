@@ -145,10 +145,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ```
 
-[config-whiteboard-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)whiteboardConfiguration
-[config-fileshare-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)fileshareConfiguration
-[whiteboard-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html
-[whiteboard-disabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)disabled
-[whiteboard-enabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)enabledWithUploadEnabled:
-[fileshare-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKFileshareToolConfiguration.html
-[fileshare-disabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKFileshareToolConfiguration.html#/c:objc(cs)BDKFileshareToolConfiguration(cm)disabled
+[config-whiteboard-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)whiteboardConfiguration
+[config-fileshare-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)fileshareConfiguration
+[whiteboard-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html
+[whiteboard-disabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)disabled
+[whiteboard-enabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)enabledWithUploadEnabled:
+[fileshare-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKFileshareToolConfiguration.html
+[fileshare-disabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKFileshareToolConfiguration.html#/c:objc(cs)BDKFileshareToolConfiguration(cm)disabled
