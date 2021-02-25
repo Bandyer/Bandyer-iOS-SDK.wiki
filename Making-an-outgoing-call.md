@@ -28,8 +28,6 @@ There are three call types supported:
 - Audio / Video
 - Audio Upgradable
 - Audio Only
-
-> The `Audio / Video` option is the default setting. If you don't provide a call type the BandyerSDK will assume you want to start a video call. 
  
 The [audioVideo][audio-video-call-type-doc-ref] call type, as the name suggests, will make the BandyerSDK start a video call. The [audioOnly][audio-only-call-type-doc-ref] call type will make the BandyerSDK start a voice call which cannot be updated to a video call. The [audioUpgradable][audio-upgradable-call-type-doc-ref] call type, is a special call type which will start as a voice call and can be upgraded to a video call at any time by one of the call participants.
  
@@ -38,7 +36,7 @@ In the following code we are going to show you how to create a [StartOutgoingCal
 ```swift
 class MyViewController: UIViewController {
 
-	func startOutgoingCall(callees: [String]) {
+    func startOutgoingCall(callees: [String]) {
         let intent = StartOutgoingCallIntent(callees: callees,
                                              options: .init(callType: .audioVideo))
     }
@@ -87,26 +85,25 @@ class MyViewController: UIViewController {
     }()
 	
     func startOutgoingCall(callees: [String]) {
-	
         //First we create the view controller configuration object
-		let config = CallViewControllerConfiguration()
-		let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
+	let config = CallViewControllerConfiguration()
+	let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
 
-		guard let path = filePath else {
+	guard let path = filePath else {
              fatalError("The fake file for the file capturer could not be found")
-		}
+	}
 	
         config.fakeCapturerFileURL = URL(fileURLWithPath:path)
 		
-		//Then we set the configuration object on the call window
-		callWindow.setConfiguration(config)
+	//Then we set the configuration object on the call window
+	callWindow.setConfiguration(config)
 		
-		//We create the call intent
-		let intent = StartOutgoingCallIntent(callees: callees,
+	//We create the call intent
+	let intent = StartOutgoingCallIntent(callees: callees,
                                              options: .init(callType: .audioVideo))
 		
-	    //Finally, we present the call view controller on the window
-	    callWindow.presentCallViewController(for: intent) { error in
+	//Finally, we present the call view controller on the window
+	callWindow.presentCallViewController(for: intent) { error in
             guard let error = error else { return }
             
             switch error {
@@ -127,16 +124,16 @@ class MyViewController: UIViewController {
 {
     if (!_callWindow)
     {
-		if (BDKCallWindow.instance)
-		{
+	if (BDKCallWindow.instance)
+	{
              _callWindow = BDKCallWindow.instance;
-		} else
-		{
+	} else
+	{
              //This will automatically save the new instance inside BDKCallWindow.instance.
              _callWindow = [[BDKCallWindow alloc] init];
-		}
+	}
 		
-		_callWindow.callDelegate = self;
+	_callWindow.callDelegate = self;
     }
 
     return _callWindow;	
