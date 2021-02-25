@@ -1,4 +1,4 @@
-This guide will show you how to interact with the Channel view controller. If you are integrating a 1.x version of the SDK you should take a look at this [guide](open-chat-guide-1.x) instead.
+This guide will show you how to interact with the Channel view controller. If you are integrating a 1.x version of the SDK you should take a look at this [guide][open-chat-guide-1.x] instead.
 
 ## Table of contents:
 
@@ -58,9 +58,9 @@ The intent will carry all the necessary information for opening the chat UI. Onc
 
 ## The configuration
 
-The [ChannelViewControllerConfiguration](channel-viewcontroller-configuration-doc-ref) class is the object responsible for holding the configuration options of the [ChannelViewController](channel-viewcontroller-doc-ref). 
+The [ChannelViewControllerConfiguration][channel-viewcontroller-configuration-doc-ref] class is the object responsible for holding the configuration options of the [ChannelViewController][channel-viewcontroller-doc-ref]. 
 
-> By default, if the default initializer is used or no configuration object is provided to the [ChannelViewController](channel-viewcontroller-doc-ref), the video and audio call buttons are showed on the view controller's navigation bar.
+> By default, if the default initializer is used or no configuration object is provided to the [ChannelViewController][channel-viewcontroller-doc-ref], the video and audio call buttons are showed on the view controller's navigation bar.
 
 ```swift
 // Here we are configuring the channel view controller:
@@ -80,7 +80,7 @@ BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControlle
 
 ## The ChannelViewController
 
-Once you have created an [OpenChatIntent][open-chat-intent-doc-ref] intent and a [ChannelViewControllerConfiguration](channel-viewcontroller-configuration-doc-ref) object, you can initialize a [ChannelViewController](channel-viewcontroller-doc-ref) instance and present it.
+Once you have created an [OpenChatIntent][open-chat-intent-doc-ref] intent and a [ChannelViewControllerConfiguration][channel-viewcontroller-configuration-doc-ref] object, you can initialize a [ChannelViewController][channel-viewcontroller-doc-ref] instance and present it.
 
 ```swift
 class MyViewController: UIViewController {
