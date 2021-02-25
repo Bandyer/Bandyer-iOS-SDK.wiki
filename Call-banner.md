@@ -1,5 +1,5 @@
 Starting from 1.2.0 version, the BandyerSDK allows the user to "leave" the call screen temporarely navigating back to the BandyerSDK host app. It goes without saying that user might want to navigate back to the call screen when they have finished handling their side task for which they left the call screen in the first place. When there is an ongoing call, your app should present a small banner reminding the user a call is in progress. This banner will also allow the user to come back to the call screen when touched. The [CallBannerController][1] handles all this logic for you, this guide will show you how use it. 
-If you are looking for the 1.x version guide take a look [here]().
+If you are looking for the 1.x version guide take a look [here][call-banner-guide-1.x].
 
 ## Table of contents:
 
