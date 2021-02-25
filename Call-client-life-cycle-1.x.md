@@ -35,7 +35,7 @@ There are two things to notice here. First, the call client will keep a weak ref
 
 ## Incoming calls
 
-The [BCXCallClientObserver](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Protocols/BCXCallClientObserver.html) protocol lists one method that is not related to call client state changes, this method is `callClient:didReceiveIncomingCall:` (`callClient(_, didReceiveIncomingCall:)` in swift). This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
+The [BCXCallClientObserver][call-client-observer-doc-ref] protocol lists one method that is not related to call client state changes, this method is `callClient:didReceiveIncomingCall:` (`callClient(_, didReceiveIncomingCall:)` in swift). This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
 This method will be called even when an incoming call is received through a VoIP notification.
 
 ## Start / Stop
@@ -48,9 +48,9 @@ Remember also to stop the client when you log out your user or your app is going
 - [Making an outgoing call][outgoing-call-guide]
 - [Receiving an incoming call][incoming-call-guide]
 
-[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClient.html
-[call-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BCXCallClientState.html
-[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClientObserver.html
+[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXCallClient.html
+[call-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BCXCallClientState.html
+[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXCallClientObserver.html
 [voip-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
 [outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
