@@ -1,5 +1,5 @@
 This guide will show you how to enable starting a Bandyer call from an URL. At the end of this guide you should be able to tap a link on an external app like Safari, Mail, Messages, Notes, or others and get your app open starting a call from the link you just tapped.
-This guide is divided into two sections. The first section will help you enabling "universal links" in your app. The second section will help you manage the URL received from the operating system and start a call using the BandyerSDK 2.0 version. If you are using a 1.x BandyerSDK version you should take a look at this [guide](call-from-url-guide-1.x) instead.
+This guide is divided into two sections. The first section will help you enabling "universal links" in your app. The second section will help you manage the URL received from the operating system and start a call using the BandyerSDK 2.0 version. If you are using a 1.x BandyerSDK version you should take a look at this [guide][call-from-url-guide-1.x] instead.
 
 ## Table of contents
 - [Universal links](#universal-links)
