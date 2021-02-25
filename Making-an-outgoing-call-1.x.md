@@ -10,7 +10,7 @@ This guide will show you how to make an outgoing call with the BandyerSDK and ho
 ## Overview
 
 Making an outgoing call with the BandyerSDK is a simple and straightforward process. It requires you to do make few simple steps in your code to setup the call and Bandyer will take care of the rest.
-From now on we are assuming you read the previous guides regarding the [call client initialization and its life cycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle). We are also assuming the Bandyer [call client](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClient.html) is started.
+From now on we are assuming you read the previous guides regarding the [call client initialization and its life cycle][call-client-lifecycle-guide-1.x]. We are also assuming the Bandyer [call client][call-client-doc-ref] is started.
 
 The steps required to place an outgoing call are the following: 
 
@@ -21,7 +21,7 @@ The steps required to place an outgoing call are the following:
 
 ## The BDKMakeCallIntent
 
-In order to tell the SDK who you want to call you must create a [BDKMakeCallIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKMakeCallIntent.html). You must provide this object the user aliases for the users you want to call, along with the options for the call that will take place. The most notable option you can provide to the BandyerSDK is the type of call you want to make. 
+In order to tell the SDK who you want to call you must create a [BDKMakeCallIntent][make-call-intent-doc-ref]. You must provide this object the user aliases for the users you want to call, along with the options for the call that will take place. The most notable option you can provide to the BandyerSDK is the type of call you want to make. 
 
 There are three types supported:
 
@@ -43,9 +43,9 @@ public enum BDKCallType : UInt8 {
 ```
 > The `audioVideo` option is the default setting. If you don't provide a call type the BandyerSDK will assume you want to start a video call. 
  
-The [audioVideo](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo) call type, as the name suggests, will make the BandyerSDK start a video call. The [audioOnly](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioOnly) call type will make the BandyerSDK start a voice call which cannot be updated to a video call. The [audioUpgradable](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioUpgradable) call type, is a special call type which will start as a voice call and can be upgraded to a video call at any time by one of the call participants.
+The [audioVideo][audio-video-doc-ref] call type, as the name suggests, will make the BandyerSDK start a video call. The [audioOnly][audio-only-doc-ref] call type will make the BandyerSDK start a voice call which cannot be updated to a video call. The [audioUpgradable][audio-upgradable-doc-ref] call type, is a special call type which will start as a voice call and can be upgraded to a video call at any time by one of the call participants.
  
-In the following code we are going to show you how to create a [BDKMakeCallIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKMakeCallIntent.html):
+In the following code we are going to show you how to create a [BDKMakeCallIntent][make-call-intent-doc-ref]:
 
 ```objective-c
 @implementation MyViewController
@@ -67,7 +67,7 @@ class MyViewController: UIViewController {
 }
 ```
 
-The [BDKMakeCallIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKMakeCallIntent.html) provides some factory methods (initializers in swift) you can use to specify the call options you want to enable for your call. At the moment the options available, apart from the call type, are:
+The [BDKMakeCallIntent][make-call-intent-doc-ref] provides some factory methods (initializers in swift) you can use to specify the call options you want to enable for your call. At the moment the options available, apart from the call type, are:
 
 - Recording
 - Maximum call duration
@@ -76,7 +76,7 @@ The former will tell our platform you want the call to be recorded. The latter w
 
 ## The BDKCallWindow
 
-Once you created the intent for the call, it's time to create the window where the call user interface will be presented. Starting from version 1.2.0 we introduced a subclass of UIWindow named [BDKCallWindow](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html) that will present the call UI in front of any content your app is displaying. This window will take care of creating and present a [call view controller](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html) for you. In your code you need to do three things: create the call window (or retrieve it if you have created one already), provide the call window a configuration object, tell it to handle the previously created intent
+Once you created the intent for the call, it's time to create the window where the call user interface will be presented. Starting from version 1.2.0 we introduced a subclass of UIWindow named [BDKCallWindow][call-window-doc-ref] that will present the call UI in front of any content your app is displaying. This window will take care of creating and present a [call view controller][call-viewcontroller-doc-ref] for you. In your code you need to do three things: create the call window (or retrieve it if you have created one already), provide the call window a configuration object, tell it to handle the previously created intent
 
 The following code will show you these three steps:
 
@@ -180,9 +180,9 @@ class MyViewController: UIViewController {
     }
 }
 ```
-The code listing above shows you how to present and start an outgoing call along with the call user interface. It doesn't show you how to dismiss the call user interface once the call has ended. To do that you must register as the [call window delegate](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallWindowDelegate.html) and implement the required methods of the protocol.
-As you might have noticed, in the code listing above we registered as the [call window delegate](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallWindowDelegate.html), when we lazily created the call window. The call window will call its delegate to inform it when important events have occurred, like the call interface must be dismissed or if the user has requested to open a chat with the user is performing the call.
-In the following code listing we implement the [CallWindowDelegate](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallWindowDelegate.html), and we dismiss the window when it informs us it has finished handling the call.
+The code listing above shows you how to present and start an outgoing call along with the call user interface. It doesn't show you how to dismiss the call user interface once the call has ended. To do that you must register as the [call window delegate][call-window-delegate-doc-ref] and implement the required methods of the protocol.
+As you might have noticed, in the code listing above we registered as the [call window delegate][call-window-delegate-doc-ref], when we lazily created the call window. The call window will call its delegate to inform it when important events have occurred, like the call interface must be dismissed or if the user has requested to open a chat with the user is performing the call.
+In the following code listing we implement the [CallWindowDelegate][call-window-delegate-doc-ref], and we dismiss the window when it informs us it has finished handling the call.
 
 ```objective-c
 @implementation MyViewController
@@ -263,9 +263,23 @@ extension MyViewController: CallWindowDelegate {
 
 ## Where to go from here
 
-The next guide [Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call) will show you how to receive an incoming call. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples) [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift)) to see how to make an outgoing call in a real app.
+The next guide [Receiving an incoming call][receiving-incoming-call-guide-1.x] will show you how to receive an incoming call. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c][objc-sample] [swift][swift-sample]) to see how to make an outgoing call in a real app.
 
 ## What's next 
 
-- [Receiving an incoming call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call)
-- [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) 
+- [Receiving an incoming call][receiving-incoming-call-guide-1.x]
+- [Customizing user information][customizing-user-information-guide-1.x] 
+
+[call-client-lifecycle-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle-1.x
+[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXCallClient.html
+[make-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKMakeCallIntent.html
+[audio-video-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo
+[audio-only-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioOnly
+[audio-upgradable-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioUpgradable
+[call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/CallWindow.html
+[call-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKCallViewController.html
+[call-window-delegate-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/CallWindowDelegate.html
+[receiving-incoming-call-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call-1.x
+[customizing-user-information-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information-1.x
+[objc-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
+[swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
