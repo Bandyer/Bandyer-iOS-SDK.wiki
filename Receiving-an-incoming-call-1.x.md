@@ -11,7 +11,7 @@ This guide will show you how to handle incoming calls and how to show the Bandye
 
 ## Overview
 
-From now on we are assuming you read the previous guides regarding the call client initialization and its [lifecycle](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle). We are also assuming the Bandyer call client is started.
+From now on we are assuming you read the previous guides regarding the call client initialization and its [lifecycle][lifecycle-guide]. We are also assuming the Bandyer call client is started.
 
 The steps required to handle an incoming call are the following: 
 
@@ -23,13 +23,13 @@ The steps required to handle an incoming call are the following:
 
 ## The BDKIncomingCallHandlingIntent
 
-When making an outgoing call you are required to create an intent that will contain all the information the SDK needs to place the outgoing call. The same is true when you need to handle an incoming call. The BandyerSDK provides a [BDKIncomingCallHandlingIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKIncomingCallHandlingIntent.html) you must instantiate and give to the Call window before the UI can be presented. The difference between a [BDKMakeCallIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKMakeCallIntent.html) and a [BDKIncomingCallHandlingIntent](https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKIncomingCallHandlingIntent.html) is that the latter doesn't provide any properties you can set on it. 
+When making an outgoing call you are required to create an intent that will contain all the information the SDK needs to place the outgoing call. The same is true when you need to handle an incoming call. The BandyerSDK provides a [BDKIncomingCallHandlingIntent][handle-incomingcall-intent-doc-ref] you must instantiate and give to the Call window before the UI can be presented. The difference between a [BDKMakeCallIntent][make-outgoingcall-intent-doc-ref] and a [BDKIncomingCallHandlingIntent][handle-incomingcall-intent-doc-ref] is that the latter doesn't provide any properties you can set on it. 
 
 ## The BDKCallWindow
 
 Once you created the intent for the call, it's time to create the window where the call user interface will be presented. Starting from version 1.2.0 we introduced a subclass of UIWindow that will present the call UI in front of any content your app is displaying. This window will take care of creating and present a call view controller for you. In your code you need to do three things: create the call window (or retrieve it if you have created one already), provide the call window a configuration object, tell it to handle the previously created intent. 
-As you might recall from the [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call) guide, the steps you need to make are the same that are needed to present the call user interface for an outgoing call. 
-The code listing below are the same presented in the [Making an outgoing call](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call) guide, with some small changes made for handling the incoming call received.
+As you might recall from the [Making an outgoing call][making-an-outgoing-call-guide-1.x] guide, the steps you need to make are the same that are needed to present the call user interface for an outgoing call. 
+The code listing below are the same presented in the [Making an outgoing call][making-an-outgoing-call-guide-1.x] guide, with some small changes made for handling the incoming call received.
 
 ```objective-c
 @implementation MyViewController
@@ -186,7 +186,7 @@ extension MyViewController: CallWindowDelegate {
 
 ## CallKit
 
-As a side note, if you have enabled [CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit) support in the SDK, when an incoming call is received the native system UI will be always displayed even if your application is in foreground and active.
+As a side note, if you have enabled [CallKit][callkit-guide] support in the SDK, when an incoming call is received the native system UI will be always displayed even if your application is in foreground and active.
 
 ## VoIP notifications
 
@@ -194,12 +194,21 @@ If your app supports VoIP notifications, when an incoming call is received from 
 
 ## Where to go from here
 
-If you followed our guides regarding the call client you should have now a complete integration with our call system. If you haven't already, we suggest you to take a look at our sample apps ([objective-c](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples) [swift](https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift)) to see how to handle incoming calls in a real world app. 
+If you followed our guides regarding the call client you should have now a complete integration with our call system. If you haven't already, we suggest you to take a look at our sample apps ([objective-c][objc-sample] [swift][swift-sample]) to see how to handle incoming calls in a real world app. 
 You should be now ready to move to more advanced topics, like enabling CallKit support in your app, or start integrating the VoIP notifications.
 
 ## What's next
 
-- [Customizing user information](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information) 
-- [CallKit](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit)
-- [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
+- [Customizing user information][customizing-user-information-guide-1.x]
+- [CallKit][callkit-guide]
+- [VoIP notifications][voip-notifications-guide]
 
+[lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
+[handle-incomingcall-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKIncomingCallHandlingIntent.html
+[make-outgoingcall-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKMakeCallIntent.html
+[making-an-outgoing-call-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call-1.x
+[callkit-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
+[customizing-user-information-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information-1.x
+[voip-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
+[objc-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
+[swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
