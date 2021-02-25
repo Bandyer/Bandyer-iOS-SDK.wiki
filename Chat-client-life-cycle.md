@@ -1,4 +1,4 @@
-The BandyerSDK chat client is the component responsible for managing the connection with our chat service. It's the unique entry point for enabling/disabling the chat service and it has a life cycle easy to understand and manage. If you are integrating a 1.x version of the SDK you should take a look a [this guide](chat-client-lifecycle-guide-1.x) instead.
+The BandyerSDK chat client is the component responsible for managing the connection with our chat service. It's the unique entry point for enabling/disabling the chat service and it has a life cycle easy to understand and manage. If you are integrating a 1.x version of the SDK you should take a look a [this guide][chat-client-lifecycle-guide-1.x] instead.
 
 ## Table of contents
 
