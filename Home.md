@@ -6,7 +6,7 @@
 
 ---
 
-Bandyer is an in-cloud collaborative solution for corporates, featuring a rich set of tools for enabling videoconferencing in your product. The BandyerSDK for iOS makes it easy to embed one to one, many to many high-quality voice and video calls into your mobile app, with a seamless integration with the iOS operating system. It features a fully fledged set of collaborative tools comprehensive of messaging, screen sharing, remote snapshot, collaborative interactive board and call recording capabilities.
+Bandyer is an in-cloud collaborative solution for corporates, featuring a rich set of tools for enabling videoconferencing in your product. The BandyerSDK for iOS makes it easy to embed one to one, many to many high-quality voice and video calls into your mobile app, with a seamless integration with the iOS operating system. It features a fully fledged set of collaborative tools comprehensive of: messaging, screen sharing, remote snapshot, collaborative interactive board and call recording capabilities.
 
 
 ## Contents
@@ -18,10 +18,9 @@ Bandyer is an in-cloud collaborative solution for corporates, featuring a rich s
 - [Code documentation](#code-documentation)
 - [Looking for other platforms?](#looking-for-other-platforms)
 
-## 2.0 Beta is out
+## 2.0 version is out
 
-The 2.0 version beta is out. We are planning to release the stable 2.0 version in few days, so we strongly suggest you to give it a try and start integrating the 2.0 version in your app. If you are still using the 1.x version branch don't worry, we are not dropping support to it.
-The BandyerSDK 2.0 version has some breaking changes you have to take into account when migrating to the new major version. We made a migration guide it will [guide][mig_2.0.0] you step by step in this endeavour.
+The 2.0 version is out. This version introduces some breaking changes you have to take into account when updating the BandyerSDK. We made a migration guide it will [guide][mig_2.0.0] you step by step in this endeavour.
 
 ## Installation
 
@@ -36,7 +35,7 @@ platform :ios, '10.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', '2.0.0-beta3'
+    pod 'Bandyer', '2.0.0'
 end
 ```
 
@@ -54,6 +53,12 @@ If you are not using cocoapods, you can still add the BandyerSDK to your app usi
 We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide][getting_started], it will teach you the basic interaction with our SDK.
 
 ## News
+
+**03/03/2021**
+Bandyer SDK 2.0 version is out. 
+
+* [Release notes][rel_2.0.0]
+* [Migration guide][mig_2.0.0]
 
 **22/02/2021**
 Bandyer SDK 2.0 beta3 version is out. 
@@ -179,6 +184,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [carthage]: https://github.com/Carthage/Carthage
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_2.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.0.0
 [rel_1.7.3]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.3
 [rel_1.7.2]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.2
 [rel_1.7.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.1
