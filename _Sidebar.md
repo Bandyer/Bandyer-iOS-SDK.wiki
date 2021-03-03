@@ -81,7 +81,7 @@ https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
 [voip]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
 [join_url]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL
 [call-tools-selection-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Tools-selection-guide
-[migration_1_7_x_to_2_0_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.x-to-2.0.0
+[migration_1_7_x_to_2_0_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.7.x-to-2.0.0
 [migration_1_4_0_to_1_5_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
 [migration_1_2_2_to_1_3_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
 [migration_1_1_x_to_1_2_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
