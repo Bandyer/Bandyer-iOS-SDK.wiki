@@ -236,9 +236,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     BDKConfig *config = [BDKConfig new];
     config.environment = BDKEnvironment.sandbox;
 
-    //The following statement is going to tell the BandyerSDK which object it must forward device push tokens to when one is received.
-    config.pushRegistryDelegate = self;
-
     if (@available(iOS 12.0, *))
     {
 #error("Please replace APP_GROUP_IDENTIFIER_GOES_HERE with your app group identifier")
