@@ -115,7 +115,7 @@ If you don't have created an App group yet, click on the small "+" icon in the "
 
 Then select the app extension target and do the same thing for this target, this time tough you should not create the app group because one has been already created. Again, if everything went fine, Xcode should have created another entitlement file, this time for the app extension, listing the app group entry.
 
-### RPBroadcastSampleHandler subclass
+### RPBroadcastSampleHandler subclass
 
 The last step you are required to do in order to have a fully fledged broadcast upload extension is to implement a RPBroadcastSampleHandler subclass. As you might have noticed when you created the Upload extension target, Xcode added a `SampleHandler.swift` file or a `SampleHandler.h` and a `SampleHandler.m` files (depending on which programming language you have choosen when creating the target) to your project. Open your implementation file and replace the Xcode template implementation with the following:
 
