@@ -35,7 +35,7 @@ platform :ios, '10.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', '2.0.0'
+    pod 'Bandyer'
 end
 ```
 
@@ -53,6 +53,27 @@ If you are not using cocoapods, you can still add the BandyerSDK to your app usi
 We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide][getting_started], it will teach you the basic interaction with our SDK.
 
 ## News
+
+**23/09/2021**
+Bandyer SDK 2.2.0 version is out.
+
+* [Release notes][rel_2.2.0]
+
+
+**21/09/2021**
+Bandyer SDK 2.1.2 version is out.
+
+* [Release notes][rel_2.1.2]
+
+**16/09/2021**
+Bandyer SDK 2.1.1 version is out.
+
+* [Release notes][rel_2.1.1]
+
+**28/06/2021**
+Bandyer SDK 2.1 version is out.
+
+* [Release notes][rel_2.1.0]
 
 **03/03/2021**
 Bandyer SDK 2.0 version is out. 
@@ -184,6 +205,10 @@ If you're looking for the Android platform head over to our [Android repository]
 [carthage]: https://github.com/Carthage/Carthage
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_2.2.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.2.0
+[rel_2.1.2]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.1.2
+[rel_2.1.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.1.1
+[rel_2.1.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.1.0
 [rel_2.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.0.0
 [rel_1.7.3]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.3
 [rel_1.7.2]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.7.2
