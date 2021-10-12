@@ -54,6 +54,9 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**12/10/2021**
+Bandyer Broadcast Extension 1.0.1 version is out.
+
 **11/10/2021**
 Bandyer SDK 2.3.0 version is out.
 
