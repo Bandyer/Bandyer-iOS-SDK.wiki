@@ -54,6 +54,12 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**03/12/2021**
+Bandyer SDK 2.5.0 version is out.
+
+* [Release notes][rel_2.5.0]
+* [Migration guide][mig_2.5.0]
+
 **29/10/2021**
 Bandyer SDK 2.4.1 version is out.
 
@@ -223,6 +229,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [carthage]: https://github.com/Carthage/Carthage
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_2.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.5.0
 [rel_2.4.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.4.1
 [rel_2.4.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.4.0
 [rel_2.3.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.3.0
@@ -247,6 +254,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [rel_1.1.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.1.0
 [rel_1.0.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.1
 [rel_1.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.0
+[mig_2.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-2.x-to-2.5.0
 [mig_2.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.7.x-to-2.0.0
 [mig_1.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
 [mig_1.3.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
