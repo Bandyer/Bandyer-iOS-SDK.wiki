@@ -19,7 +19,7 @@
 
 [Receiving an incoming call][incoming_call]
 
-[Call banner][call_banner]
+[Call banner (Deprecated)][call_banner]
 
 # Sending and receiving messages
 [Chat client life cycle][chat_client]
