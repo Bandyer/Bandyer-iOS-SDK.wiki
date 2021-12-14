@@ -54,6 +54,11 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**14/12/2021**
+Bandyer SDK 2.5.1 version is out.
+
+* [Release notes][rel_2.5.1]
+
 **03/12/2021**
 Bandyer SDK 2.5.0 version is out.
 
@@ -229,6 +234,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [carthage]: https://github.com/Carthage/Carthage
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_2.5.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.5.1
 [rel_2.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.5.0
 [rel_2.4.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.4.1
 [rel_2.4.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.4.0
