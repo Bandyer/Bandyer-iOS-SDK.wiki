@@ -12,8 +12,8 @@
 
 ### BandyerSDK
 
-The Bandyer SDK supports iOS platform only. It requires **iOS 10.0** or above.
-Starting from version 2.0 and its beta versions the BandyerSDK requires iOS 10.0 or above.
+The Kaleyra Video iOS SDK supports iOS platform only. It requires **iOS 10.0** or above.
+Starting from version 2.0 and its beta versions the Kaleyra Video iOS SDK requires iOS 10.0 or above.
 The 1.x branch required **iOS 9.0** or above.
 
 | Bandyer version        | Platform | Minimum deployment target |  
@@ -95,7 +95,7 @@ All versions starting from **1.0.0** to **1.1.1** do not contain any Swift code
 
 ### BandyerSDK
 
-The Bandyer SDK requires several system frameworks to be linked to your app. If you are using CocoaPods you can skip this chapter altogether. 
+The Kaleyra Video iOS SDK requires several system frameworks to be linked to your app. If you are using CocoaPods you can skip this chapter altogether. 
 The following Cocoa frameworks must be linked into the application target for proper compilation:
 
 1. **Foundation.framework**
@@ -116,9 +116,9 @@ The following Cocoa frameworks must be linked into the application target for pr
 1. **Intents.framework** 
 1. **ReplayKit.framework** 
 
-> BandyerSDK is linked with weak references to **CoreServices.framework**.
+> Kaleyra Video iOS SDK is linked with weak references to **CoreServices.framework**.
 
-Several third-party libraries are used within BandyerSDK, and must be linked and referenced in order to make your app compile and link without errors:
+Several third-party libraries are used within Kaleyra Video iOS SDK, and must be linked and referenced in order to make your app compile and link without errors:
 
 1. [Socket.IO-Client-Swift][socket-io] version >= 15.2
 2. [Starscream][starscream] version >= 3.1
@@ -135,24 +135,24 @@ The following Cocoa frameworks must be linked into the extension target for prop
 1. **CoreImage.framework**
 1. **CoreMedia.framework**
 
-Several third-party libraries are used within BandyerSDK, and must be linked and referenced in order to make your app compile and link without errors. Beware, these frameworks must be embedded only once in your application. You must NOT embed any framework in your extension:
+Several third-party libraries are used within Kaleyra Video iOS SDK, and must be linked and referenced in order to make your app compile and link without errors. Beware, these frameworks must be embedded only once in your application. You must NOT embed any framework in your extension:
 
 1. [Socket.IO-Client-Swift][socket-io] version >= 15.2
 2. [Starscream][starscream] version >= 3.1
 
 ## Permissions
 
-The Bandyer SDK requires Camera and Microphone permissions. Camera and Microphone permissions system alerts are prompted to the user automatically the first time the SDK is accessing camera or microphone devices. If you want to have more control about when those system alerts are prompted to the user, you must take care of that before the SDK view controller is presented to the user. 
+The Kaleyra Video iOS SDK requires Camera and Microphone permissions. Camera and Microphone permissions system alerts are prompted to the user automatically the first time the SDK is accessing camera or microphone devices. If you want to have more control about when those system alerts are prompted to the user, you must take care of that before the SDK view controller is presented to the user. 
 **Beware**, your app **Info.plist** must contain `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` keys along with the associated localized string messages that will be prompted to the user. Failing to do so will result in an app crash when the framework will try to capture video frames from the camera or audio frames from the microphone. You might also need to add the `NSPhotoLibraryUsageDescription` key along with the associated localized string message to your app **Info.plist** file if you are targeting iOS 10.0 or below.
 For more information head over to our [permission guide][permission-guide]
 
 ## ARC
 
-The Bandyer SDK uses ARC.
+The Kaleyra Video iOS SDK uses ARC.
 
 ## Bitcode
 
-The Bandyer SDK is compiled **without** bitcode support. This means you **must disable** bitcode support in your app too.
+The Kaleyra Video iOS SDK is compiled **without** bitcode support. This means you **must disable** bitcode support in your app too.
 
 The WebRTC framework available in this repository doesn't include bitcode. Even though bitcode is supported by the upstream, Google source code builder produces ~700Mb binary with enabled bitcode, so it's hardly possible to distribute it as a framework that's why bitcode is disabled.
 
