@@ -1,12 +1,12 @@
 <p align="center">
-    <img src="img/Bandyer-logotype-white-1024x500.png" />
+    <img src="img/kaleyra-logo.png" />
 <br/>
-    <p align="center">Your platform, our tech, videochat your users!</p>
+    <p align="center">The trusted communication platform as a service</p>
 <br/>
 
 ---
 
-Bandyer is an in-cloud collaborative solution for corporates, featuring a rich set of tools for enabling videoconferencing in your product. The BandyerSDK for iOS makes it easy to embed one to one, many to many high-quality voice and video calls into your mobile app, with a seamless integration with the iOS operating system. It features a fully fledged set of collaborative tools comprehensive of: messaging, screen sharing, remote snapshot, collaborative interactive board and call recording capabilities.
+Kaleyra Video is an in-cloud collaborative solution for corporates, featuring a rich set of tools for enabling videoconferencing in your product. The Kaleyra Video SDK for iOS makes it easy to embed one to one, many to many high-quality voice and video calls into your mobile app, with a seamless integration with the iOS operating system. It features a fully fledged set of collaborative tools comprehensive of: messaging, screen sharing, remote snapshot, collaborative interactive board and call recording capabilities.
 
 
 ## Contents
@@ -20,15 +20,15 @@ Bandyer is an in-cloud collaborative solution for corporates, featuring a rich s
 
 ## 2.0 version is out
 
-The 2.0 version is out. This version introduces some breaking changes you have to take into account when updating the BandyerSDK. We made a migration guide it will [guide][mig_2.0.0] you step by step in this endeavour.
+The 2.0 version is out. This version introduces some breaking changes you have to take into account when updating the Kaleyra Video SDK. We made a migration guide it will [guide][mig_2.0.0] you step by step in this endeavour.
 
 ## Installation
 
-Before installing the BandyerSDK in your project, we strongly advice you to checkout our [requirements guide][requirements]. You should also get your credentials to get access to the Bandyer platform. Head over to the [credentials guide][credentials] for more info about that.
+Before installing the **Kaleyra Video SDK** in your project, we strongly advice you to checkout our [requirements guide][requirements]. You should also get your credentials to get access to the **Kaleyra Video** platform. Head over to the [credentials guide][credentials] for more info about that.
 
-The most straightforward way to add the BandyerSDK to your app is using the [CocoaPods][cocoapods] dependency manager. If you're new to CocoaPods, head over to their [website][cocoapods] where you can find a lot of helpful documentation to get you started with it.
+The most straightforward way to add the **Kaleyra Video SDK** to your app is using the [CocoaPods][cocoapods] dependency manager. If you're new to Cocoapods, head over to their [website][cocoapods] where you can find a lot of helpful documentation to get you started with it.
 
-To integrate the SDK into your Xcode project using CocoaPods, you just need to specify it in your Podfile, like so:
+To integrate the SDK into your Xcode project using Cocoapods, you just need to specify it in your Podfile, like so:
 
 ```ruby
 platform :ios, '10.0'
@@ -46,32 +46,32 @@ $ pod install --repo-update
 ```
 
 **That's it!** Once cocoapods has finished installing all the dependencies for your project, you should be ready to start integrating our SDK in your app.
-If you are not using cocoapods, you can still add the BandyerSDK to your app using [Carthage][carthage] or through a manual installation. For further information head over to our [installation guide][installation-guide]. 
+If you are not using cocoapods, you can still add the **Kaleyra Video SDK** to your app using [Carthage][carthage] or through a manual installation. For further information head over to our [installation guide][installation-guide]. 
 
 ## Guides
 
-We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the BandyerSDK to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide][getting_started], it will teach you the basic interaction with our SDK.
+We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the **Kaleyra Video iOS SDK** to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide][getting_started], it will teach you the basic interaction with our SDK.
 
 ## News
 
 **14/12/2021**
-Bandyer SDK 2.5.1 version is out.
+Kaleyra Video iOS SDK 2.5.1 version is out.
 
 * [Release notes][rel_2.5.1]
 
 **03/12/2021**
-Bandyer SDK 2.5.0 version is out.
+Kaleyra Video iOS SDK 2.5.0 version is out.
 
 * [Release notes][rel_2.5.0]
 * [Migration guide][mig_2.5.0]
 
 **29/10/2021**
-Bandyer SDK 2.4.1 version is out.
+Kaleyra Video iOS SDK 2.4.1 version is out.
 
 * [Release notes][rel_2.4.1]
 
 **21/10/2021**
-Bandyer SDK 2.4.0 version is out.
+Kaleyra Video iOS SDK 2.4.0 version is out.
 
 * [Release notes][rel_2.4.0]
 
@@ -79,88 +79,88 @@ Bandyer SDK 2.4.0 version is out.
 Bandyer Broadcast Extension 1.0.1 version is out.
 
 **11/10/2021**
-Bandyer SDK 2.3.0 version is out.
+Kaleyra Video iOS SDK 2.3.0 version is out.
 
 * [Release notes][rel_2.3.0]
 
 **23/09/2021**
-Bandyer SDK 2.2.0 version is out.
+Kaleyra Video iOS SDK 2.2.0 version is out.
 
 * [Release notes][rel_2.2.0]
 
 
 **21/09/2021**
-Bandyer SDK 2.1.2 version is out.
+Kaleyra Video iOS SDK 2.1.2 version is out.
 
 * [Release notes][rel_2.1.2]
 
 **16/09/2021**
-Bandyer SDK 2.1.1 version is out.
+Kaleyra Video iOS SDK2.1.1 version is out.
 
 * [Release notes][rel_2.1.1]
 
 **28/06/2021**
-Bandyer SDK 2.1 version is out.
+Kaleyra Video iOS SDK 2.1 version is out.
 
 * [Release notes][rel_2.1.0]
 
 **03/03/2021**
-Bandyer SDK 2.0 version is out. 
+Kaleyra Video iOS SDK 2.0 version is out. 
 
 * [Release notes][rel_2.0.0]
 * [Migration guide][mig_2.0.0]
 
 **22/02/2021**
-Bandyer SDK 2.0 beta3 version is out. 
+Kaleyra Video iOS SDK 2.0 beta3 version is out. 
 
 * [Migration guide][mig_2.0.0]
 
 **27/10/2020**
 
-Bandyer SDK 1.7.3 version is out. This new version fixes some "CallWindow" related bugs
+Kaleyra Video iOS SDK 1.7.3 version is out. This new version fixes some "CallWindow" related bugs
 
 * [Release notes][rel_1.7.3]
 
 **20/10/2020**
 
-Bandyer SDK 1.7.2 version is out. This new version fixes a "Call Banner" related bug
+Kaleyra Video iOS SDK 1.7.2 version is out. This new version fixes a "Call Banner" related bug
 
 * [Release notes][rel_1.7.2]
 
 **13/10/2020**
 
-Bandyer SDK 1.7.1 version is out. This new version introduces some bug fixes and minor improvements
+Kaleyra Video iOS SDK 1.7.1 version is out. This new version introduces some bug fixes and minor improvements
 
 * [Release notes][rel_1.7.1]
 
 **05/10/2020**
 
-Bandyer SDK 1.7.0 version is out. This new version introduces UI theming, and call tools selection capability.
+Kaleyra Video iOS SDK 1.7.0 version is out. This new version introduces UI theming, and call tools selection capability.
 
 * [Release notes][rel_1.7.0]
 
 **08/07/2020**
 
-Bandyer SDK 1.6.0 version is out. This new version introduces automatic audio routing to speaker and user acknowledgement.
+Kaleyra Video iOS SDK 1.6.0 version is out. This new version introduces automatic audio routing to speaker and user acknowledgement.
 
 * [Release notes][rel_1.6.0]
 
 **10/06/2020**
 
-Bandyer SDK 1.5.0 version is out. This new version introduces in-call filesharing and bug fixes.
+Kaleyra Video iOS SDK 1.5.0 version is out. This new version introduces in-call filesharing and bug fixes.
 
 * [Release notes][rel_1.5.0]
 * [Migration guide][mig_1.5.0]
 
 **06/02/2020**
 
-Bandyer SDK 1.4.0 version is out. This new version introduces in-app screensharing and fixes some bugs.
+Kaleyra Video iOS SDK 1.4.0 version is out. This new version introduces in-app screensharing and fixes some bugs.
 
 * [Release notes][rel_1.4.0]
 
 **11/11/2019**
 
-Bandyer SDK 1.3.0 version is out. This new version rename the BandyerSDK module to "Bandyer", and enable swift libraries interoperability.
+Kaleyra Video iOS SDK 1.3.0 version is out. This new version rename the BandyerSDK module to "Bandyer", and enable swift libraries interoperability.
 > **Warning** this revision contains **breaking changes**.
 
 * [Release notes][rel_1.3.0]
@@ -168,19 +168,19 @@ Bandyer SDK 1.3.0 version is out. This new version rename the BandyerSDK module 
 
 **24/10/2019**
 
-BandyerSDK 1.2.2 version is out. This new version fixes some bugs and add some small improvements.
+Kaleyra Video iOS SDK 1.2.2 version is out. This new version fixes some bugs and add some small improvements.
 
 * [Release notes][rel_1.2.2]
 
 **11/10/2019**
 
-BandyerSDK 1.2.1 version is out. This new version fixes some bugs.
+Kaleyra Video iOS SDK 1.2.1 version is out. This new version fixes some bugs.
 
 * [Release notes][rel_1.2.1]
 
 **04/10/2019**
 
-BandyerSDK 1.2.0 version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
+Kaleyra Video iOS SDK 1.2.0 version is out. This new version adds messaging capability to our SDK, as well as support for iOS 13. 
 > **Warning** this revision contains **breaking changes** in the SDK public API.
  
 * [Release notes][rel_1.2.0]
@@ -188,32 +188,32 @@ BandyerSDK 1.2.0 version is out. This new version adds messaging capability to o
 
 **16/05/2019**
 
-BandyerSDK 1.1.1 version is out. Fix a bug in remote snapshot resulting in a dark image being captured. Fix a bug affecting audio upgradable calls.
+Kaleyra Video iOS SDK 1.1.1 version is out. Fix a bug in remote snapshot resulting in a dark image being captured. Fix a bug affecting audio upgradable calls.
 > **Warning** this revision contains some small **breaking changes** in the SDK public API. 
 
 * [Release notes][rel_1.1.1]
 
 **25/02/2019**
 
-BandyerSDK 1.1.0 version is out. This new version features a collaborative interactive board, and remote camera feed snapshot.
+Kaleyra Video iOS SDK 1.1.0 version is out. This new version features a collaborative interactive board, and remote camera feed snapshot.
 
 * [Release notes][rel_1.1.0]
 
 **20/02/2019**
 
-BandyerSDK 1.0.1 version is out. Fix a bug that lead to an app crash when handling a refused call.
+Kaleyra Video iOS SDK 1.0.1 version is out. Fix a bug that lead to an app crash when handling a refused call.
 
 * [Release notes][rel_1.0.1]
 
 **17/01/2019**
 
-BandyerSDK 1.0.0 version is out. The first release of our SDK contains support for: voice and video calls, call from URL, CallKit integration, voice calls upgradable to video calls.
+Kaleyra Video iOS SDK 1.0.0 version is out. The first release of our SDK contains support for: voice and video calls, call from URL, CallKit integration, voice calls upgradable to video calls.
 
 * [Release notes][rel_1.0.0] 
 
 ## Sample apps
 
-As developers we know that the most effective way to understand any piece of tecnology it's getting "your hands dirty" on it. We created two repositories containing a set of sample apps that will show you and teach you how to integrate our SDK in your mobile app. Both repositories contain the same sample apps, the only difference is in the language in which those apps are written. We chose to showcase the SDK capabilities both in objective-c and in swift making easy for developers, not used to one language or another, to see BandyerSDK in action in their language of choice. 
+As developers we know that the most effective way to understand any piece of tecnology it's getting "your hands dirty" on it. We created two repositories containing a set of sample apps that will show you and teach you how to integrate our SDK in your mobile app. Both repositories contain the same sample apps, the only difference is in the language in which those apps are written. We chose to showcase the SDK capabilities both in objective-c and in swift making easy for developers, not used to one language or another, to see **Kaleyra Video iOS SDK** in action in their language of choice. 
 In these repositories you'll find the code both for the basic and for the most advanced usage of our SDK 
 together with the code accompanying the user guides presented in this wiki:
 
