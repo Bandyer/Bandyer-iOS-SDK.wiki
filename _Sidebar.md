@@ -72,7 +72,7 @@
 [call_client]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
 [outgoing_call]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [incoming_call]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
-[call_banner]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-banner
+[call_banner]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-banner-(deprecated)
 [chat_client]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle
 [opening_chat]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat
 [in-app-notifications]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
