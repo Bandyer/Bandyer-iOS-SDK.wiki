@@ -1,7 +1,7 @@
 This guide will show you the basic steps you need to make in order to integrate the BandyerSDK in your iOS app. From now on we are assuming you already have obtained your Bandyer credentials.
-This guide will show you how to start integrating the BandyerSDK 2.x version. If you are looking for the 1.x version guide take a look at the [getting started guide for 1.x version][getting-started-guide-1.x] instead
+This guide will show you how to start integrating the Kaleyra Video iOS SDK 2.x version. If you are looking for the 1.x version guide take a look at the [getting started guide for 1.x version][getting-started-guide-1.x] instead
 
-#Table of contents
+# Table of contents
 
 - [SDK configuration](#sdk-configuration)
 - [Opening an user session](opening-an-user-session)
@@ -9,7 +9,7 @@ This guide will show you how to start integrating the BandyerSDK 2.x version. If
 - [Responding to call client events](#responding-to-call-client-events)
 
 ## SDK configuration
-The first thing we need to do in order to use the BandyerSDK is configuring and initializing it. In the code samples below, we are going to initialize the BandyerSDK in our sample AppDelegate. We do it there for convenience, but you are not required to do so, you can initialize the BandyerSDK in any point of your code, just make sure to do it only once.
+The first thing we need to do in order to use the Kaleyra Video iOS SDK is configuring and initializing it. In the code samples below, we are going to initialize the Kaleyra Video iOS SDK in our sample AppDelegate. We do it there for convenience, but you are not required to do so, you can initialize the Kaleyra Video iOS SDK in any point of your code, just make sure to do it only once.
  
 You must create a [configuration object][config-doc-ref] the SDK will read to configure itself during initialization. Once this object is created you should start setting the environment in which the SDK will run. In the following examples we tell the SDK to connect to the sandbox environment.
 
@@ -75,8 +75,8 @@ As you might have noticed, once we set all the flags and configuration needed on
 
 ## Opening an user session
 
-The next step you must perform in order for the SDK to start processing incoming calls and accept outgoing call is open an user session. Once your app user has been authenticated you should open an user session calling the `openSession(userId:)` [method](open-session-doc-ref) on the `Bandyer` [singleton instance](bandyer-singleton-instance-doc-ref) providing the "user alias" of the user that is connecting to the Bandyer platform. Beware the "user alias" it's an identifier identifying a particular user on the Bandyer platform; the user alias must exist on the Bandyer platform otherwise the call client won't be able to connect and authenticate with our servers. So do not try to start the client with a dummy value. 
-Let's pretend we are writing an app that has some kind of authentication mechanism. After we have authenticated our user (either she/he has provided hers/his authentication credential on a login screen or we resumed her/his user session) we show her/him our wonderful app main screen. There we are going to open the user session on the BandyerSDK.  
+The next step you must perform in order for the SDK to start processing incoming calls and accept outgoing call is open an user session. Once your app user has been authenticated you should open an user session calling the `openSession(userId:)` [method](open-session-doc-ref) on the `Bandyer` [singleton instance](bandyer-singleton-instance-doc-ref) providing the "user alias" of the user that is connecting to the Kaleyra Video platform. Beware the "user alias" it's an identifier identifying a particular user on the Bandyer platform; the user alias must exist on the Bandyer platform otherwise the call client won't be able to connect and authenticate with our servers. So do not try to start the client with a dummy value. 
+Let's pretend we are writing an app that has some kind of authentication mechanism. After we have authenticated our user (either she/he has provided hers/his authentication credential on a login screen or we resumed her/his user session) we show her/him our wonderful app main screen. There we are going to open the user session on the BandyerSDK singleton instance.  
 
 ```swift
 func onUserAuthenticated(_ userAlias: String) {
