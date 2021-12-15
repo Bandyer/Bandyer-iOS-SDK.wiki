@@ -1,4 +1,4 @@
-The following guide will help you installing the BandyerSDK in your app. Several installation methods are supported. [CocoaPods](http://cocoapods.org) is the most straightforward way to add the SDK to your project. 
+The following guide will help you installing the Kaleyra Video iOS SDK in your app. Several installation methods are supported. [Cocoapods](http://cocoapods.org) is the most straightforward way to add the SDK to your project. 
 
 ## Table of contents:
 
@@ -17,14 +17,14 @@ If you're new to CocoaPods, the website contains lots of helpful [documentation]
 
 ### BandyerSDK 2.x
 
-To integrate the latest SDK version into your Xcode project using CocoaPods, specify it in your `Podfile`:
+To integrate the latest SDK version into your Xcode project using Cocoapods, specify it in your `Podfile`:
 
 ```ruby
 platform :ios, '10.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', '2.0.0-beta3'
+    pod 'Bandyer', ~> '2.5'
 end
 ```
 
@@ -55,7 +55,7 @@ $ pod install --repo-update
 
 ## Carthage
 
-The BandyerSDK supports installation through Carthage dependency manager. If you are new to [Carthage][carthage] we strongly suggest you to take a look at its [documentation][carthage-doc] before continuing reading this chapter.
+The Kaleyra Video iOS SDK supports installation through Carthage dependency manager. If you are new to [Carthage][carthage] we strongly suggest you to take a look at its [documentation][carthage-doc] before continuing reading this chapter.
 
 ### BandyerSDK 2.x
 
