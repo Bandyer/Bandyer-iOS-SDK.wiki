@@ -1,4 +1,4 @@
-This guide will show you how to handle incoming calls and how to show the Bandyer call UI in your app for the BandyerSDK 2.0 version. If you are looking for the 1.x guide please take a look [here][receiving-an-incoming-call-guide-1.x]
+This guide will show you how to handle incoming calls and how to show the Kaleyra Video call UI in your app for the Kaleyra Video iOS SDK 2.0 version. If you are looking for the 1.x guide please take a look [here][receiving-an-incoming-call-guide-1.x]
 
 ## Table of contents
 - [Overview](#overview)
@@ -23,7 +23,7 @@ The steps required to handle an incoming call are the following:
 
 ## The HandleIncomingCallIntent
 
-When making an outgoing call you are required to create an intent that will contain all the information the SDK needs to place the outgoing call. The same is true when you need to handle an incoming call. The BandyerSDK provides a [HandleIncomingCallIntent][handle-incoming-call-intent-doc-ref] you must instantiate and give to the Call window before the UI can be presented. The difference between a [BDKStartOutgoingCallIntent][start-outgoing-call-intent-doc-ref] and a [BDKIncomingCallHandlingIntent][handle-incoming-call-intent-doc-ref] is that the latter requires you to provide it a `call` [object][call-object-doc-ref]. 
+When making an outgoing call you are required to create an intent that will contain all the information the SDK needs to place the outgoing call. The same is true when you need to handle an incoming call. The Kaleyra Video iOS SDK provides a [HandleIncomingCallIntent][handle-incoming-call-intent-doc-ref] you must instantiate and give to the Call window before the UI can be presented. The difference between a [BDKStartOutgoingCallIntent][start-outgoing-call-intent-doc-ref] and a [BDKIncomingCallHandlingIntent][handle-incoming-call-intent-doc-ref] is that the latter requires you to provide it a `call` [object][call-object-doc-ref]. 
 
 ## The CallWindow
 

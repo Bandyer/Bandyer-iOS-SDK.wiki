@@ -1,4 +1,4 @@
-This guide will show you how to make an outgoing call and how to present the call UI using the BandyerSDK 2.0 version. If you are looking for the 1.x version guide take a look [here][making-an-outgoing-call-guide-1.x].
+This guide will show you how to make an outgoing call and how to present the call UI using the Kaleyra Video iOS SDK 2.x version. If you are looking for the 1.x version guide take a look [here][making-an-outgoing-call-guide-1.x].
 
 ## Table of contents:
 - [Overview](#overview)
@@ -9,7 +9,7 @@ This guide will show you how to make an outgoing call and how to present the cal
 
 ## Overview
 
-Making an outgoing call with the BandyerSDK it's a simple and straightforward process. It requires you to do make few simple steps in your code to setup the call and Bandyer will take care of the rest.
+Making an outgoing call with the Kaleyra Video iOS SDK it's a simple and straightforward process. It requires you to do make few simple steps in your code to setup the call and Bandyer will take care of the rest.
 From now on we are assuming you read the previous guides regarding the [call client initialization and its life cycle][call-client-lifecycle-guide]. We are also assuming the Bandyer [call client][call-client-doc-ref] is started.
 
 The steps required to place an outgoing call are the following: 
@@ -21,7 +21,7 @@ The steps required to place an outgoing call are the following:
 
 ## The StartOutgoingCallIntent
 
-In order to tell the SDK who you want to call you must create a [StartOutgoingCallIntent][start-outgoing-call-intent-doc-ref]. You must provide this object the user aliases for the users you want to call, along with the options for the call that will take place. The most notable option you can provide to the BandyerSDK is the type of call you want to make. 
+In order to tell the SDK who you want to call you must create a [StartOutgoingCallIntent][start-outgoing-call-intent-doc-ref]. You must provide this object the user aliases for the users you want to call, along with the options for the call that will take place. The most notable option you can provide to the Kaleyra Video iOS SDK is the type of call you want to make. 
 
 There are three call types supported:
 
@@ -29,7 +29,7 @@ There are three call types supported:
 - Audio Upgradable
 - Audio Only
  
-The [audioVideo][audio-video-call-type-doc-ref] call type, as the name suggests, will make the BandyerSDK start a video call. The [audioOnly][audio-only-call-type-doc-ref] call type will make the BandyerSDK start a voice call which cannot be updated to a video call. The [audioUpgradable][audio-upgradable-call-type-doc-ref] call type, is a special call type which will start as a voice call and can be upgraded to a video call at any time by one of the call participants.
+The [audioVideo][audio-video-call-type-doc-ref] call type, as the name suggests, will make the Kaleyra Video iOS SDK start a video call. The [audioOnly][audio-only-call-type-doc-ref] call type will make the Kaleyra Video iOS SDK start a voice call which cannot be updated to a video call. The [audioUpgradable][audio-upgradable-call-type-doc-ref] call type, is a special call type which will start as a voice call and can be upgraded to a video call at any time by one of the call participants.
  
 In the following code we are going to show you how to create a [StartOutgoingCallIntent][start-outgoing-call-intent-doc-ref]:
 
