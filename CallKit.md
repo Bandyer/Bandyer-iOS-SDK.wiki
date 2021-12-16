@@ -1,4 +1,4 @@
-The Bandyer iOS SDK has built-in support for [CallKit][callkit-doc-ref] framework. The SDK leverages the power of [CallKit][callkit-doc-ref] framework allowing your app to seamlessly integrate with the iOS call system. The SDK will take care of interfacing with [CallKit][callkit-doc-ref] framework without you to know how it works or that it exists at all. Well, sort of... there are a few caveats that must be taken into account.
+The Kaleyra Video iOS SDK has built-in support for [CallKit][callkit-doc-ref] framework. The SDK leverages the power of [CallKit][callkit-doc-ref] framework allowing your app to seamlessly integrate with the iOS call system. The SDK will take care of interfacing with [CallKit][callkit-doc-ref] framework without you to know how it works or that it exists at all. Well, sort of... there are a few caveats that must be taken into account.
 
 ## Table of Contents:
 
@@ -26,7 +26,7 @@ The Bandyer iOS SDK has built-in support for [CallKit][callkit-doc-ref] framewor
 
 ## Application Setup
 
-The following steps will guide you through the configuration of your app to enable CallKit support in the BandyerSDK.
+The following steps will guide you through the configuration of your app to enable CallKit support in the Kaleyra Video SDK.
 
 ### App background modes
 
@@ -41,13 +41,13 @@ You can enable them in Xcode's Capabilities panel of your App. Make sure "Backgr
 
 If you plan to release your app in the Chinese AppStore, please follow along this chapter. If you know you are not going to ship your application on the Chinese AppStore you can safely skip this chapter altogether.
 
-Starting from May 2018, any app using the CallKit framework cannot be sold on the Chinese AppStore anymore. Chinese government has explicitly forbidden Apple from selling apps using CallKit on the Chinese AppStore. If you plan to release your app in the Chinese AppStore you **must** disable the BandyerSDK CallKit functionality before submitting your app for review. Even if you disable the CallKit functionality in your app, you **must** prove to app reviewers your app does not uses CallKit when it is downloaded from the Chinese AppStore (CallKit framework is linked to your app binary anyway because of BandyerSDK). 
+Starting from May 2018, any app using the CallKit framework cannot be sold on the Chinese AppStore anymore. Chinese government has explicitly forbidden Apple from selling apps using CallKit on the Chinese AppStore. If you plan to release your app in the Chinese AppStore you **must** disable the Kaleyra Video iOS SDK CallKit functionality before submitting your app for review. Even if you disable the CallKit functionality in your app, you **must** prove to app reviewers your app does not uses CallKit when it is downloaded from the Chinese AppStore (CallKit framework is linked to your app binary anyway because the Kaleyra Video SDK links it strongly). 
 
 In order to pass the app review process and comply with the Chinese laws, you have three options: 
 
 #### Disable CallKit only for users having the Chinese region locale
 
-This is the most preferred way to disable the CallKit framework only for Chinese audience. It can be easily accomplished by checking the device locale when setting up the BandyerSDK and disabling the SDK CallKit functionality when the locale country region is China. The following snippets of code show you how to do it:
+This is the most preferred way to disable the CallKit framework only for Chinese audience. It can be easily accomplished by checking the device locale when setting up the Kaleyra Video iOS SDK and disabling the SDK CallKit functionality when the locale country region is China. The following snippets of code show you how to do it:
 
 ```swift
 import UIKit
@@ -111,7 +111,7 @@ Even if it sounds dumb, one way to overcome this issue is two create two separat
 
 #### Disable CallKit for all users in any country
 
-In order to disable CallKit for all users you must initialise the BandyerSDK with CallKit disabled. This is the most restrictive solution because it disables CallKit for any user using your app, and because your app cannot take advantage of all the great features of CallKit. Take a look at the [Opt-out CallKit section](#opt-out-callkit) of this guide for an example of how to disable the SDK CallKit integration. 
+In order to disable CallKit for all users you must initialise the Kaleyra Video iOS SDK with CallKit disabled. This is the most restrictive solution because it disables CallKit for any user using your app, and because your app cannot take advantage of all the great features of CallKit. Take a look at the [Opt-out CallKit section](#opt-out-callkit) of this guide for an example of how to disable the SDK CallKit integration. 
 Beware, you are going to face an App review rejection even if you disabled CallKit in your app unless you explicitly tell the app reviewers how CallKit functionality is disabled in your app when the app is running on devices in China.
 
 ### App review rejection
@@ -120,8 +120,8 @@ In case your app build has been rejected by the AppStore reviewers because of Ca
 
 ## SDK Configuration
 
-Although **CallKit** support is enabled by default in the BandyerSDK, you might need to customize the system call UI, to do that you should provide your custom data to the SDK Configuration object. We will show you how to do it in the code section below.
-Let's pretend, we are configuring the Bandyer SDK in the `UIApplicationDelegate`'s `application:didFinishLaunchingWithOptions:` method. The following snippet of code will help you customize the system call UI:
+Although **CallKit** support is enabled by default in the Kaleyra Video iOS SDK, you might need to customize the system call UI, to do that you should provide your custom data to the SDK Configuration object. We will show you how to do it in the code section below.
+Let's pretend, we are configuring the Kaleyra Video iOS SDK in the application's `UIApplicationDelegate` `application:didFinishLaunchingWithOptions:` method. The following snippet of code will help you customize the system call UI:
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -209,7 +209,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ### Localized App Name
 
-In order to show a localized application name in the system UI, you should provide a value to the "nativeUILocalizedName" property of the BandyerSDK config object. For example if you provide "My Wonderful App" to that property like in the following code:
+In order to show a localized application name in the system UI, you should provide a value to the "nativeUILocalizedName" property of the Kaleyra Video iOS SDK config object. For example if you provide "My Wonderful App" to that property like in the following code:
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
@@ -242,7 +242,7 @@ When a call is in progress and the system UI is presented, the user has the abil
 
 ![CallKit App Icon 1](img/callkit-app-icon-no-image.png)
 
-If you want to show an icon for that button, you must tell the BandyerSDK which image must be shown, like so:
+If you want to show an icon for that button, you must tell the Kaleyra Video iOS SDK which image must be shown, like so:
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
@@ -298,7 +298,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ### Contact Handles
 
-Bandyer SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Bandyer platform through hers/his "user alias", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information on the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias". This holds also true for [CallKit][callkit-doc-ref]. Whenever the system call UI is presented to the end-user, we must provide it an handle object that has the purpose (in CallKit land) of identifying a contact in the end-user's address book.
+Kaleyra Video SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Kaleyra Video platform through hers/his "user alias", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information on the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias". This holds also true for [CallKit][callkit-doc-ref]. Whenever the system call UI is presented to the end-user, we must provide it an handle object that has the purpose (in CallKit land) of identifying a contact in the end-user's address book.
 
 The following image will show how the system looks like if you don't provide an handle provider to the SDK
 
@@ -308,7 +308,7 @@ If you look at the name of the caller in the image above, you'll see that instea
 
 #### TL;DR
 
-[CallKit][callkit-doc-ref] needs [CXHandle][cxhandle-doc-ref] objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by [CallKit][callkit-doc-ref], the Bandyer SDK must provide those [CXHandle][cxhandle-doc-ref] objects to it. In order to create [CXHandle][cxhandle-doc-ref] objects with meaningful user information, the SDK must be provided an object that is able to create [CXHandle][cxhandle-doc-ref] objects from "user aliases". The [UserDetailsProvider][user-details-provider-doc-ref] protocol serves this purpose. For more information take a look at our [guide][customizing-user-information-guide]. 
+[CallKit][callkit-doc-ref] needs [CXHandle][cxhandle-doc-ref] objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by [CallKit][callkit-doc-ref], the Kaleyra Video SDK must provide those [CXHandle][cxhandle-doc-ref] objects to it. In order to create [CXHandle][cxhandle-doc-ref] objects with meaningful user information, the SDK must be provided an object that is able to create [CXHandle][cxhandle-doc-ref] objects from "user aliases". The [UserDetailsProvider][user-details-provider-doc-ref] protocol serves this purpose. For more information take a look at our [guide][customizing-user-information-guide]. 
 This is the final result when you implement a custom [UserDetailsProvider][user-details-provider-doc-ref]:
 
 ![CallKit handle provider 2](img/callkit-handle-populated.png)
@@ -321,7 +321,7 @@ When a call is being performed the native system call UI will show a video butto
 
 ![CallKit video button](img/callkit-app-icon-with-image.png)
  
-If the user taps the button a SiriKit Intent is generated and forwarded to your App delegate. In order to enable the video in the call you must forward the received Siri intent to the BandyerSDK call view controller.
+If the user taps the button a SiriKit Intent is generated and forwarded to your App delegate. In order to enable the video in the call you must forward the received Siri intent to the Kaleyra Video SDK `CallViewController`.
 
 > Beware, SiriKit has changed its public api on iOS 13.0. In iOS 10.0 till iOS 13.0 you will receive an [NSUserActivity][nsuseractivity-doc-ref] containing an interaction object that carries a [INStartVideoCallIntent][instartvideocallintent-doc-ref] object whereas starting from iOS 13.0 the interaction object will carry a [INStartCallIntent][instartcallintent-doc-ref]. If your app has a minimum deployment target lower than iOS 13.0 it is likely you are going receive an [INStartVideoCallIntent][instartvideocallintent-doc-ref] even on iOS 13.0 anyway.
 
@@ -440,7 +440,7 @@ extension AppDelegate {
 
 ## Opt-out CallKit
 
-If you choose to opt-out CallKit altoghether, you can do so telling the BandyerSDK to not use CallKit during the SDK initialization. The "callKitEnabled" property on [Config][bdkconfig-doc-ref] class serves this purpose.
+If you choose to opt-out CallKit altoghether, you can do so telling the Kaleyra Video SDK to not use CallKit during the SDK initialization. The "callKitEnabled" property on [Config][bdkconfig-doc-ref] class serves this purpose.
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -456,7 +456,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ## Sample apps
 
-We created two sample apps, one in [objective-c][objective-c-sample] and one in [swift][swift-sample] to show you how to integrate the BandyerSDK in your app with CallKit support enabled.
+We created two sample apps, one in [objective-c][objective-c-sample] and one in [swift][swift-sample] to show you how to integrate the Kaleyra Video SDK in your app with CallKit support enabled.
 
 ## Where to go from here
 
