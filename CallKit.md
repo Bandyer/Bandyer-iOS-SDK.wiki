@@ -19,10 +19,28 @@ The Kaleyra Video iOS SDK has built-in support for [CallKit][callkit-doc-ref] fr
 - [Where to go from here](#where-to-go-from-here)
 - [What's next](#what-s-next)
 
+## Features
+
+Apple's CallKit framework enables VoIP apps to integrate their calling services with other call-related apps on the system. CallKit provides the calling interface, and your app handles the back-end communication with Kaleyra Video VoIP service through the Kaleyra Video iOS SDK. For incoming and outgoing calls, CallKit displays the same interfaces as the Phone app, giving your app a more native look and feel. CallKit also responds appropriately to system-level behaviors such as Do Not Disturb.
+Enabling CallKit support in the Kaleyra Video iOS SDK allows your app to take advantage of the following features (only a few are listed below) provided by the CallKit framework:
+
+- Calls won't be interrupted when the user puts the app in background
+- Calls won't be interrupted when the user locks her / his screen
+- Your app can receive incoming calls when it is in suspended state (requires VoIP notifications)
+- Your app can receive incoming calls when it is in background state (requires VoIP notifications)
+- Calls won't be interrupted when a regular phone call is received
+- Calls won't be interrupted when a VoIP calls is received by another app installed on the user's device
+- Seamless integration with the Phone app 
+- The device ringtone is played when an incoming call is received
+- Do not disturb is enforced by the system
+
+Beware, when Kaleyra Video SDK CallKit support is disabled all of the features above won't be available to your app. Thus, if your app is put in the background by the user while a call is in progress, the call will end.
+
 ## Requirements
 
 - [CallKit][callkit-doc-ref] framework requires you to specify some background application modes in your app configuration.
-- Applications downloaded from the Chinese AppStore **MUST** disable CallKit framework
+- Applications downloaded from the Chinese AppStore **MUST** disable CallKit framework.
+- [VoIP push notifications][voip-notifications-guide] are required in order to fully take advantage of CallKit features.
 
 ## Application Setup
 
@@ -36,6 +54,13 @@ The required background modes needed to make [CallKit][callkit-doc-ref] work are
 You can enable them in Xcode's Capabilities panel of your App. Make sure "Background modes" switch is on and both "Audio, AirPlay and Picture in Picture" and "Voice over IP" checkboxes are enabled.
 
 ![App Background Modes Xcode](img/callkit-background-modes.png)
+
+### PKPushRegistryDelegate
+
+You must provide a `PKPushRegistryDelegate` protocol implementation to the Kaleyra Video config object when CallKit is enabled. You must provide this object regardless of whether you plan to support VoIP notifications or not in your app. If you don't plan to support VoIP notifications in your app, you can provide an object conforming to the `PKPushRegistryDelegate` protocol with an empty implementation of the protocol's required method.
+For further information take a look at our [VoIP notifications guide][voip-notifications-guide] where we will explain you how VoIP notifications can be integrated in your app.
+> Beware, if you don't provide a `PKPushRegistryDelegate` protocol implementation the Kaleyra Video iOS SDK will raise an exception.
+
 
 ### Disabling CallKit for China AppStore
 
@@ -467,6 +492,7 @@ Now that you have configured your app to handle CallKit you should take a look a
 * [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
 
 [callkit-doc-ref]: https://developer.apple.com/documentation/callkit
+[voip-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
 [cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
 [instartvideocallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartvideocallintent
