@@ -4,8 +4,9 @@ The Kaleyra Video iOS SDK has built-in support for [CallKit][callkit-doc-ref] fr
 
 - [Requirements](#requirements)
 - [Application Setup](#application-setup)
- 	- [App background modes](#app-background-modes)
-	- [Linking CallKit](#linking-callkit)
+    - [App background modes](#app-background-modes)
+    - [PKPushRegistryDelegate](#PKPushRegistryDelegate)
+    - [Linking CallKit](#linking-callkit)
     - [Disabling CallKit for China AppStore](#disabling-callkit-for-china-appstore)
     - [App review rejection](#app-review-rejection)
 - [SDK Configuration](#sdk-configuration)
