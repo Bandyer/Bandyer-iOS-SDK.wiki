@@ -5,11 +5,11 @@ The Kaleyra Video iOS SDK has built-in support for [CallKit][callkit-doc-ref] fr
 - [Requirements](#requirements)
 - [Application Setup](#application-setup)
     - [App background modes](#app-background-modes)
-    - [PKPushRegistryDelegate](#PKPushRegistryDelegate)
     - [Linking CallKit](#linking-callkit)
     - [Disabling CallKit for China AppStore](#disabling-callkit-for-china-appstore)
     - [App review rejection](#app-review-rejection)
 - [SDK Configuration](#sdk-configuration)
+	- [PKPushRegistryDelegate](#PKPushRegistryDelegate)
 	- [Localized App Name](#localized-app-name)
 	- [App Icon](#app-icon)
 	- [Custom ringtone](#custom-ringtone)
@@ -55,13 +55,6 @@ The required background modes needed to make [CallKit][callkit-doc-ref] work are
 You can enable them in Xcode's Capabilities panel of your App. Make sure "Background modes" switch is on and both "Audio, AirPlay and Picture in Picture" and "Voice over IP" checkboxes are enabled.
 
 ![App Background Modes Xcode](img/callkit-background-modes.png)
-
-### PKPushRegistryDelegate
-
-You must provide a `PKPushRegistryDelegate` protocol implementation to the Kaleyra Video config object when CallKit is enabled. You must provide this object regardless of whether you plan to support VoIP notifications or not in your app. If you don't plan to support VoIP notifications in your app, you can provide an object conforming to the `PKPushRegistryDelegate` protocol with an empty implementation of the protocol's required method.
-For further information take a look at our [VoIP notifications guide][voip-notifications-guide] where we will explain you how VoIP notifications can be integrated in your app.
-> Beware, if you don't provide a `PKPushRegistryDelegate` protocol implementation the Kaleyra Video iOS SDK will raise an exception.
-
 
 ### Disabling CallKit for China AppStore
 
@@ -232,6 +225,79 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 
 ```
+
+### PKPushRegistryDelegate
+
+You must provide a `PKPushRegistryDelegate` protocol implementation to the Kaleyra Video config object when CallKit is enabled. You must provide this object regardless of whether you plan to support VoIP notifications or not in your app. If you don't plan to support VoIP notifications in your app, you can provide an object conforming to the `PKPushRegistryDelegate` protocol with an empty implementation of the protocol's required method.
+For further information take a look at our [VoIP notifications guide][voip-notifications-guide] where we will explain you how VoIP notifications can be integrated in your app.
+> Beware, if you don't provide a `PKPushRegistryDelegate` protocol implementation the Kaleyra Video iOS SDK will raise an exception.
+
+Here you'll find some snippets of code showing you how the `PKPushRegistryDelegate` protocol implementation must be provided to the Kaleyra Video SDK:
+
+```swift
+import Foundation
+import UIKit
+import PushKit
+import CallKit
+import Bandyer
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = Config()
+        config.isCallKitEnabled = true
+        config.pushRegistryDelegate = self
+
+        BandyerSDK.instance().initialize(withApplicationId: "PUT YOUR APP ID HERE", config: config)
+
+        return true
+    }
+}
+
+extension AppDelegate: PKPushRegistryDelegate {
+
+    func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
+        guard let token = pushCredentials.tokenAsString else { return }
+        
+        debugPrint("Push credentials updated \(token), you should send them to your backend system")
+    }
+}
+```
+
+```objective-c
+#import "AppDelegate.h"
+
+#import <Bandyer/Bandyer.h>
+#import <PushKit/PushKit.h>
+#import <CallKit/CallKit.h>
+
+@interface AppDelegate () <PKPushRegistryDelegate>
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    BDKConfig *config = [BDKConfig new];
+    config.callKitEnabled = YES;
+    config.pushRegistryDelegate = self;
+    
+    // Here you should put any other configuration options for the Kaleyra Video SDK
+
+    [BandyerSDK.instance initializeWithApplicationId:@"PUT YOUR APP ID HERE" config:config];
+
+    return YES;
+}
+
+- (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
+{
+    NSLog(@"Updated push credentials %@", pushCredentials.token);
+}
+
+``` 
 
 ### Localized App Name
 
