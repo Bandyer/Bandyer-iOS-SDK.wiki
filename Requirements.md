@@ -45,6 +45,7 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 2.6.0                  | 5.1           | 5.3                    | 12.0          |
 | 2.5.1                  | 5.1           | 5.3                    | 12.0          |
 | 2.5.0                  | 5.1           | 5.3                    | 12.0          |
 | 2.4.1                  | 5.1           | 5.3                    | 12.0          |
@@ -70,6 +71,7 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 1.1.0                  | 5.1           | 5.3                    | 12.0          |
 | 1.0.1                  | 5.1           | 5.3                    | 12.0          |
 | 1.0.0                  | 5.1           | 5.4.2                  | 12.5.1        |
 | 1.0.0-beta             | 5.1           | 5.2                    | 12.0          |
@@ -152,11 +154,8 @@ The Kaleyra Video iOS SDK uses ARC.
 
 ## Bitcode
 
-The Kaleyra Video iOS SDK is compiled **without** bitcode support. This means you **must disable** bitcode support in your app too.
-
-The WebRTC framework available in this repository doesn't include bitcode. Even though bitcode is supported by the upstream, Google source code builder produces ~700Mb binary with enabled bitcode, so it's hardly possible to distribute it as a framework that's why bitcode is disabled.
-
-Make sure to disable bitcode for your project: Go to your project's settings and find the Build settings tab, check All and search for bitcode, then set it to No.
+The Kaleyra Video iOS SDK starting from the 2.6.0 version of the SDK and the 1.1.0 version of the broadcast extension supports bitcode.
+Older version of the SDK and the broadcast extension do not support bitcode
 
 ## Supported Architectures
 
