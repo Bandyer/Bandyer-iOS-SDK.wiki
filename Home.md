@@ -56,6 +56,7 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 **17/12/2021**
 Kaleyra Video iOS SDK 2.6.0 version is out.
+BandyerBroadcastExtension 1.1.0 version is out.
 
 * [Release notes][rel_2.6.0]
 
