@@ -39,11 +39,11 @@ func setupCallWindow() {
 ```objective-c
 - (void)setupCallWindow
 {
-	[self createWindowIfNeeded];
+    [self createWindowIfNeeded];
 	
-	BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-	config.callRatingEnabled = YES;
-	[self.callWindow setConfiguration:config];
+    BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
+    config.callRatingEnabled = YES;
+    [self.callWindow setConfiguration:config];
 }
 ```
 
@@ -84,17 +84,17 @@ func setupCallWindow() {
 ```objective-c
 - (void)setupCallWindow
 {
-	[self createWindowIfNeeded];
+    [self createWindowIfNeeded];
 	
-	BDKTheme *theme = [BDKTheme new];
-	theme.accentColor = UIColor.magentaColor;
-	theme.font = [UIFont systemFontOfSize:11];
-	theme.emphasisFont = [UIFont boldSystemFontOfSize:13];
+    BDKTheme *theme = [BDKTheme new];
+    theme.accentColor = UIColor.magentaColor;
+    theme.font = [UIFont systemFontOfSize:11];
+    theme.emphasisFont = [UIFont boldSystemFontOfSize:13];
 	
-	BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-	config.callRatingEnabled = YES;
-	config.callRatingPopupTheme = theme;
-	[self.callWindow setConfiguration:config];
+    BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
+    config.callRatingEnabled = YES;
+    config.callRatingPopupTheme = theme;
+    [self.callWindow setConfiguration:config];
 }
 ```
 
