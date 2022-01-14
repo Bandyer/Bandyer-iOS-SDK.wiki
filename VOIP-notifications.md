@@ -94,7 +94,7 @@ Here a simple snippet of code showing you how the [PKPushRegistryDelegate][pkpus
 
 ```swift
 func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
-	let token = pushCredentials.tokenAsString
+    let token = pushCredentials.tokenAsString
     //Send the device token to your notification delivery system
 }
 
@@ -103,7 +103,7 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 ```objective-c
 - (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
 {
-	NSString *token = pushCredentials.bdk_tokenAsString;
+    NSString *token = pushCredentials.bdk_tokenAsString;
     //Send the device token to your notification delivery system
 }
 ```
