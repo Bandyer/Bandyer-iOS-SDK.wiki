@@ -8,6 +8,7 @@
 
 Starting from 2.7.0 version the Kaleyra Video SDK provides a built-in call rating mechanism that can be enabled in order to gather feedback from your app end users about the call they have just performed in your app through the Kaleyra Video SDK.
 If enabled (it is disabled by default), when a call ends, the Kaleyra Video SDK will display a popup asking the user to leave a rating for the call performed giving a vote between 1 to 5 stars and an optional comment.
+Beware, the 2.8.0 version changes the public APIs names in order to match those found in the Android and the Web SDKs (the wrong APIs are still there, they are just deprecated).
 
 It looks like this:
 
@@ -31,7 +32,7 @@ func setupCallWindow() {
     createWindowIfNeeded()
 
     let config = CallViewControllerConfiguration()
-    config.callRatingEnabled = true
+    config.isFeedbackEnabled = true
     callWindow?.setConfiguration(config)
 }
 ```
@@ -42,19 +43,19 @@ func setupCallWindow() {
     [self createWindowIfNeeded];
 	
     BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-    config.callRatingEnabled = YES;
+    config.isFeedbackEnabled = YES;
     [self.callWindow setConfiguration:config];
 }
 ```
 
-That's it, this is what you need to do to enable the rating popup in your app. The following section will show you what kind of customizations the rating dialog provides and how you can setup them up
+That's it! this is what it must be done in order to enable the call feedback popup in your app. The following section will show you what kind of customizations the feedback dialog provides and how you can setup them up.
 
 ## Customizations
 
 ### Appearance
 
-The visual appearance of the call rating UI can be customized matching the colors and the fonts of your app. 
-The color and font values can be provided to the SDK by means of a [Theme][Theme] object set in the `callRatingPopupTheme` property of the [CallViewControllerConfiguration][CallViewControllerConfiguration] object.
+The visual appearance of the call feedback UI can be customized matching the colors and the fonts of your app. 
+The color and font values can be provided to the SDK by means of a [Theme][Theme] object set in the `feedbackTheme` property of the [CallViewControllerConfiguration][CallViewControllerConfiguration] object.
 Below you'll find a table containing which [Theme][Theme] values are used and where.
 
 | **Theme property**       | **Applied to**                                    |
@@ -75,8 +76,8 @@ func setupCallWindow() {
     theme.emphasisFont = UIFont.boldFont(ofSize: 13)
     
     let config = CallViewControllerConfiguration()
-    config.callRatingEnabled = true
-    config.callRatingPopupTheme = theme
+    config.isFeedbackEnabled = true
+    config.feedbackTheme = theme
     callWindow?.setConfiguration(config)
 }
 ```
@@ -92,8 +93,8 @@ func setupCallWindow() {
     theme.emphasisFont = [UIFont boldSystemFontOfSize:13];
 	
     BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-    config.callRatingEnabled = YES;
-    config.callRatingPopupTheme = theme;
+    config.isFeedbackEnabled = YES;
+    config.feedbackTheme = theme;
     [self.callWindow setConfiguration:config];
 }
 ```
@@ -103,7 +104,7 @@ func setupCallWindow() {
 The call rating UI strings messages can be completely customized. This features is build around Apple's localization files.  
 In order to provide the SDK your string values you must tell it where it should look for them.
 The [CallViewControllerConfiguration][CallViewControllerConfiguration] object provides two properties named `assetsBundle` and `localizationTableName`. When those properties are set to a value different to **nil**, the SDK will look for a "strings" file in the `assetsBundle` with the name found in the `localizationTableName` property. The SDK will fallback using default strings when it cannot find the file or the value associated to a key.
-Below you'll find all the keys the call rating UI will look for when it is displayed on screen, along with a description of where the value associated to a key is used:
+Below you'll find all the keys the call feedback UI will look for when it is displayed on screen, along with a description of where the value associated to a key is used:
 
 | **Key**                                    | **Default value in english**                        | **Applies to**                                 |
 |--------------------------------------------|-----------------------------------------------------|------------------------------------------------|
