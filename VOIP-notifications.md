@@ -38,16 +38,16 @@ First of all, you must setup your project adding to your app target the push not
 
 To enable push notifications in your app, open Xcode and select your app project file in the "project navigator" panel on the left side of your screen. Then, select your app target in Xcode main panel and select the "Signing & Capabilities" tab.
 
-![push-notifications-step-1](img/push-notifications-1.png)
+![push-notifications-step-1](img/voip/setup-1.png)
 
 Then click on the "+ Capability" button in the upper left corner of the "Signing & Capabilities" tab, it should appear a dialog with a list of capabilities you can add to your app (if "Push Notifications" is not listed in the capabilities dialog, then you have already added the Push Notifications capability to your app). 
 Finally double click on the "Push Notifications" entry and you are good to go.
 
-![push-notifications-step-2](img/push-notifications-2.png) 
+![push-notifications-step-2](img/voip/setup-2.png) 
 
 Eventually an entitlement file should have been added to your project and a "Push Notifications" capability entry should have been added in Xcode's "Signing & Capabilities" tab, like in the following screenshot.
 
-![push-notifications-step-3](img/push-notifications-3.png)
+![push-notifications-step-3](img/voip/setup-3.png)
 
 
 ### SDK configuration
