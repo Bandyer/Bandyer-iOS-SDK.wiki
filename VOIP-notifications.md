@@ -63,9 +63,6 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     //The following statement is going to tell the BandyerSDK which object it must forward device push tokens to when one is received.
     config.pushRegistryDelegate = self
 
-    //This statement is going to tell the BandyerSDK where to look for incoming call information within the VoIP push notifications it receives
-    config.notificationPayloadKeyPath = "SET YOUR PAYLOAD KEY PATH HERE"
-
     //Now we are ready to initialize the SDK providing the app id token identifying your app in Bandyer platform.
     BandyerSDK.instance().initialize(withApplicationId: "PUT YOUR APP ID HERE", config: config)
 
@@ -80,9 +77,6 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
     //The following statement is going to tell the BandyerSDK which object it must forward device push tokens to when one is received.
     config.pushRegistryDelegate = self;
-
-    //This statement is going to tell the BandyerSDK where to look for incoming call information within the VoIP push notifications it receives.
-    config.notificationPayloadKeyPath = @"SET YOUR PAYLOAD KEY PATH HERE";
 
     //Now we are ready to initialize the SDK providing the app id token identifying your app in Bandyer platform.
     [BandyerSDK.instance initializeWithApplicationId:@"PUT YOUR APP ID HERE" config:config];
@@ -117,8 +111,8 @@ Beware, the [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] methods wo
 
 ### Receiving VoIP notifications
 
-You should not do anything to receive VoIP notifications, the BandyerSDK will handle that for you. Once a VoIP notification is received, the iOS operating system will wake-up or launch your app in background (it depends whether your app is in suspended state or not) like the user would launch it from the springboard, so your app delegate `application(_:didFinishLaunchingWithOptions:)` method will be called (only if the app was suspended actually), the root view controller will be loaded and installed in your app main window, your app will execute the same flow it would execute if it was launched by the user from the springboard. 
-Once the BandyerSDK call client is started, the VoIP notification will be handed to your app and processed by the BandyerSDK. The only thing you must do is present the call user interface when the [BCXCallClientObserver][call-client-observer-incoming-call-doc-ref] `callClient:didReceiveIncomingCall:` method is called
+You should not do anything to receive VoIP notifications, the Kaleyra Video SDK will handle that for you. Once a VoIP notification is received, the iOS operating system will wake-up or launch your app in background (it depends whether your app is in suspended state or not) like the user would launch it from the springboard, so your app delegate `application(_:didFinishLaunchingWithOptions:)` method will be called (only if the app was suspended actually), the root view controller will be loaded and installed in your app main window, your app will execute the same flow it would execute if it was launched by the user from the springboard. 
+Once the Kaleyra Video SDK call client is started, the VoIP notification will be handed to your app and processed by the Kaleyra Video SDK. The only thing you must do is present the call user interface when the [BCXCallClientObserver][call-client-observer-incoming-call-doc-ref] `callClient:didReceiveIncomingCall:` method is called
 
 ```swift
 extension MyViewController: CallClientObserver {
@@ -150,7 +144,8 @@ extension MyViewController: CallClientObserver {
 
 ### Notification payload key path
 
-The voip push notification payload received by your app is just a simple dictionary containing the information your server sent to APNS. The BandyerSDK needs to know where to look for the information it cares about. For example, let's pretend your device receives the following payload in a VoIP push notification:
+The voip push notification payload received by your app is just a simple dictionary containing the information your server sent to APNS. 
+It looks like this:
 
 ```json
 {
@@ -190,9 +185,11 @@ The voip push notification payload received by your app is just a simple diction
 }
 ```
 
-The BandyerSDK must be told where to look for the incoming call information it needs to process. Here comes into play the [notificationPayloadKeyPath][notification-keypath-doc-ref] property you set when you configured the BandyerSDK. If you set "data" as the key path during the SDK configuration, the BandyerSDK will be able to extract the information needed from the notification received, otherwise it won't be able to do it.
+When a VoIP notification is received, the Kaleyra Video SDK will search for the actual payload it needs to create an incoming call. It'll do that automatically, but you can help it out giving it the path it must look for the actual incoming call payload, through the [notificationPayloadKeyPath][notification-keypath-doc-ref] property found on the [BDKConfig][config-doc-ref] object.  
+You are not required to set any value on the [notificationPayloadKeyPath][notification-keypath-doc-ref] property, but if you do it, the Kaleyra Video SDK will use the keypath found in that property 
+when searching for the actual notification payload. 
 
-The Bandyer cares about information in the following format:
+The Kaleyra Video SDK cares about information in the following format:
 
 ```json
 {
@@ -224,7 +221,7 @@ The Bandyer cares about information in the following format:
 
 ## Sample apps
 
-We created two apps, one in [objective-c][objective-c-sample-app] and one in [swift][swift-sample-app] to show you how to integrate the BandyerSDK with support for VoIP push notifications in your app. The two apps show you how to enable CallKit and VoIP push notifications because they go hand to hand. Starting from iOS 13, VoIP push notifications require CallKit to work.
+We created two apps, one in [objective-c][objective-c-sample-app] and one in [swift][swift-sample-app] to show you how to integrate the Kaleyra Video with support for VoIP push notifications in your app. The two apps show you how to enable CallKit and VoIP push notifications because they go hand to hand. Starting from iOS 13, VoIP push notifications require CallKit to work.
 
 ## Where to go from here
 
