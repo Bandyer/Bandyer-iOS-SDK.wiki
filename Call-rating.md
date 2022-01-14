@@ -13,13 +13,13 @@ Beware, the 2.8.0 version changes the public APIs names in order to match those 
 It looks like this:
 
 <p align="center">
-  <img src="img/rating/call-rating-input.png" alt="Rating thank input card">
+  <img src="img/feedback/input.png" alt="Rating thank input card">
 </p>
 
 After the user has voted a thank you card is displayed:
 
 <p align="center">
-  <img src="img/rating/call-rating-thankyou.png" alt="Rating thank you card">
+  <img src="img/feedback/thankyou.png" alt="Rating thank you card">
 </p>
 
 ## Configuration
@@ -108,16 +108,16 @@ Below you'll find all the keys the call feedback UI will look for when it is dis
 
 | **Key**                                    | **Default value in english**                        | **Applies to**                                 |
 |--------------------------------------------|-----------------------------------------------------|------------------------------------------------|
-| sdk.rating.rating\_popup\_title              | Please rate the quality of your video call          | Rating input card title                        | 
-| sdk.rating.quality\_very\_bad                | Very bad                                            | Quality value (1 star)                         |
-| sdk.rating.quality\_poor                    | Poor                                                | Quality value (2 star)                         |
-| sdk.rating.quality\_neutral                 | Neutral                                             | Quality value (3 star)                         |
-| sdk.rating.quality\_good                    | Good                                                | Quality value (4 star)                         |
-| sdk.rating.quality\_excellent               | Excellent                                           | Quality value (5 star)                         |
+| sdk.rating.rating\_popup\_title            | Please rate the quality of your video call          | Rating input card title                        | 
+| sdk.rating.quality\_very\_bad              | Awful                                               | Quality value (1 star)                         |
+| sdk.rating.quality\_poor                   | Poor                                                | Quality value (2 star)                         |
+| sdk.rating.quality\_neutral                | Neutral                                             | Quality value (3 star)                         |
+| sdk.rating.quality\_good                   | Good                                                | Quality value (4 star)                         |
+| sdk.rating.quality\_excellent              | Excellent                                           | Quality value (5 star)                         |
 | sdk.rating.vote                            | Vote                                                | Submit button title                            |
-| sdk.rating.leave\_a\_comment                 | Leave a comment                                     | Text view placeholder                          |
-| sdk.rating.thank\_you\_popup\_title           | We thank you for helping us to improve our service! | Thank you card title                           |
-| sdk.rating.thank\_you\_popup\_body            | We hope to see you again soon.                      | Thank you card body                            |
+| sdk.rating.leave\_a\_comment               | Leave a comment...                                  | Text view placeholder                          |
+| sdk.rating.thank\_you\_popup\_title        | Thank you for your feedback!                        | Thank you card title                           |
+| sdk.rating.thank\_you\_popup\_body         | We hope to see you again soon.                      | Thank you card body                            |
 
 
 [CallViewControllerConfiguration]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html 
