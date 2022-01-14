@@ -93,6 +93,8 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ### Getting the device push token
 
+Beware, VoIP device push tokens are not regular push tokens, they look the same but they are not. If your app uses regular push tokens and you are integrating VoIP push also, you are going to get two push device tokens, one for the regular push notifications and one for the VoIP push notifications. 
+
 The object conforming to [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] you provided during BandyerSDK configuration will be called whenever the device push token is updated by the system. It is up to you to deliver the token received to your back-end system. 
 Here a simple snippet of code showing you how the [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] looks like:
 
