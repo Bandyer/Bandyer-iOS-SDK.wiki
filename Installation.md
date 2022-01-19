@@ -123,7 +123,7 @@ bothering you with a step by step guide.
 	* `PushKit.framework`
 	* `ReplayKit.framework`
 	
-7. In the "Build Settings" tab, check that **Enable bitcode** is set to **NO**, and if your app doesn't contain any swift code, set **Always Embed Swift Standard Libraries** to **YES**.
+7. In the "Build Settings" tab, if your app doesn't contain any swift code, set **Always Embed Swift Standard Libraries** to **YES**.
 
 8. Last thing, **Bandyer.framework**, **WebRTC.framework** are Fat frameworks and they contain x86 and x64 slices that must be **removed** before submitting your app to the App Store, otherwise your binary won't pass through the AppStore validation checks, and your binary **will be rejected**. 
 For an example of how to remove unsupported architecture see https://dzone.com/articles/creating-a-universal-framework-in-xcode-9
