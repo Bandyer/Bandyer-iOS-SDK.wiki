@@ -51,6 +51,8 @@
 [Call feedback][call-feedback-guide]
 
 # Migration guides
+[Migrating from 2.x to 3.0.0][mig_2_to_3]
+
 [Migrating from 2.x to 2.5.0][migration_2_x_to_2_5_0]
 
 [Migrating from 1.7.x to 2.0.0][migration_1_7_x_to_2_0_0]
@@ -89,6 +91,7 @@ https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
 [call-tools-selection-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Tools-selection-guide
 [screen-sharing-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Screen-sharing
 [call-feedback-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-rating
+[mig_2_to_3]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-2.x-to-3.0.0
 [migration_2_x_to_2_5_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-2.x-to-2.5.0
 [migration_1_7_x_to_2_0_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.7.x-to-2.0.0
 [migration_1_4_0_to_1_5_0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
