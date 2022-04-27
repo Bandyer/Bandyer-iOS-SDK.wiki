@@ -16,10 +16,11 @@ The Kaleyra Video iOS SDK supports iOS platform only. It requires **iOS 10.0** o
 Starting from version 2.0 and its beta versions the Kaleyra Video iOS SDK requires iOS 10.0 or above.
 The 1.x branch required **iOS 9.0** or above.
 
-| Bandyer version        | Platform | Minimum deployment target |  
-|------------------------|----------|---------------------------|
-| 2.x.x                  | iOS      | 10.0                      |
-| 1.x.x                  | iOS      | 9.0                       |  
+| Bandyer version        | Platform | Minimum deployment target (compile time) | Runtime target |  
+|------------------------|----------|------------------------------------------|----------------|
+| 3.x.x                  | iOS      | 10.0                                     | 12.0           |
+| 2.x.x                  | iOS      | 10.0                                     | 10.0           |
+| 1.x.x                  | iOS      | 9.0                                      | 10.0           |
 
 ### BandyerBroadcastExtension
 
@@ -45,6 +46,7 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 3.0.0-beta             | 5.1           | 5.3                    | 12.0          |
 | 2.9.0                  | 5.1           | 5.3                    | 12.0          |
 | 2.8.0                  | 5.1           | 5.3                    | 12.0          |
 | 2.7.0                  | 5.1           | 5.3                    | 12.0          |
