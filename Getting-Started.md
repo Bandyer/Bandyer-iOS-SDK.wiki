@@ -31,7 +31,7 @@ import Bandyer
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let config = try! ConfigBuilder(appID: "APP ID", environment: .sandbox, region: .europe)
                                 .callKit { callkit in
                                     callkit.enabled { provider in
@@ -103,14 +103,14 @@ Let's pretend we are writing an app that has some kind of authentication mechani
 
 ```swift
 func onUserAuthenticated(_ userAlias: String) {
-	let session = Session(userId: "alice", tokenProvider: TokenProvider())
+    let session = Session(userId: "alice", tokenProvider: TokenProvider())
     BandyerSDK.instance.connect(session) { error in }
 }
 ```
 ```objective-c
 - (void)onUserAuthenticated:(NSString *)userAlias
 {
-	BDKSession *session = [[BDKSession alloc] initWithUserId:@"alice" tokenProvider:[TokenProvider new] observer:nil];
+    BDKSession *session = [[BDKSession alloc] initWithUserId:@"alice" tokenProvider:[TokenProvider new] observer:nil];
     [BandyerSDK.instance connect:session completion:^(NSError * error) {
 
     }];
