@@ -18,9 +18,9 @@ Kaleyra Video is an in-cloud collaborative solution for corporates, featuring a 
 - [Code documentation](#code-documentation)
 - [Looking for other platforms?](#looking-for-other-platforms)
 
-## 2.0 version is out
+## 3.0 beta version is out
 
-The 2.0 version is out. This version introduces some breaking changes you have to take into account when updating the Kaleyra Video SDK. We made a migration guide it will [guide][mig_2.0.0] you step by step in this endeavour.
+The 3.0 beta version is out. This version introduces some breaking changes you have to take into account when updating the Kaleyra Video SDK. We made a migration guide it will [guide][mig_3.0.0] you step by step in this endeavour.
 
 ## Installation
 
@@ -53,6 +53,11 @@ If you are not using cocoapods, you can still add the **Kaleyra Video SDK** to y
 We created a collection of tutorials that will guide you to easily integrate our SDK, step by step, into your iOS app. These tutorials range from the most basic usage of the **Kaleyra Video iOS SDK** to the most advanced, they will also show you the capabilities of our SDK, as well as how it works and what is all about. You'll find the complete guides list in the sidebar on the right side of this page. We recommend you to start with the [getting started guide][getting_started], it will teach you the basic interaction with our SDK.
 
 ## News
+
+**26/04/2022**
+Kaleyra Video iOS SDK 3.0.0 beta version is out.
+
+* [Release notes][rel_3.0.0_beta]
 
 **01/02/2022**
 Kaleyra Video iOS SDK 2.9.0 version is out.
@@ -255,6 +260,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [carthage]: https://github.com/Carthage/Carthage
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_3.0.0_beta]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/3.0.0-beta
 [rel_2.9.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.9.0
 [rel_2.8.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.8.0
 [rel_2.7.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.7.0
@@ -285,6 +291,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [rel_1.1.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.1.0
 [rel_1.0.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.1
 [rel_1.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/1.0.0
+[mig_3.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-2.x-to-3.0.0
 [mig_2.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-2.x-to-2.5.0
 [mig_2.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.7.x-to-2.0.0
 [mig_1.5.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
