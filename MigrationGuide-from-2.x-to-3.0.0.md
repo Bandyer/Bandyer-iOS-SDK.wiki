@@ -27,7 +27,7 @@ In other words, the SDK minimum deployment target is **iOS 10**, the runtime tar
 
 #### Tools
 
-Any collaborative tool (such as Chat, File sharing, Whiteboard and so on...) are now **disabled** by default. If your use cases requires some collaborative tool you are required to enable them while setting up the Kaleyra Video SDK.
+Any collaborative tool (such as Chat, File sharing, Whiteboard and so on...) are now **disabled** by default. If your use cases require some collaborative tool you should enable them while setting up the Kaleyra Video SDK.
 
 #### User authentication
 
@@ -40,7 +40,7 @@ Beware, every Region has its own dedicated infrastructure. Regions don't talk to
 
 ### Migrating to 3.0.0
 
-#### Setup
+#### Setup
 
 First and foremost, the 3.0.0 version changed how you setup the Kaleyra Video and its features completely. You cannot create a [Config][config-doc-ref] objects directly anymore, now you use a set of **builder** objects that will guide you in the process of creating the configuration object.
 
@@ -98,7 +98,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-		let config = try ConfigBuilder(appID: "My app id", environment: .sandbox, region: .europe)
+	let config = try ConfigBuilder(appID: "My app id", environment: .sandbox, region: .europe)
                                 .callKit { callkit in
                                     callkit.enabled { provider in
                                         provider
@@ -165,7 +165,7 @@ func startClients() {
 
 #### Session
 
-As you might have noticed, the **connect** method takes a [Session][session-doc-ref] object as parameter. This object represents the current user's session used throughout the lifecycle of the SDK, from when you call **connect** until you **disconnect** the client explictly. 
+As you might have noticed, the **connect** method takes a [Session][session-doc-ref] object as parameter. This object represents the current user's session used throughout the lifecycle of the SDK, from when you **connect** the client until you **disconnect** it explictly. 
 You create a [Session][session-doc-ref] object providing the identifier of the user you want connect to the Kaleyra Video platform and a component conforming to the [AccessTokenProvider][access-token-provider-doc-ref] protocol (more on this later). You can optionally provide a component conforming to the [SessionObserver][session-observer-doc-ref] protocol that will be notified when session state changes occur.
 
 #### Access tokens
@@ -179,11 +179,11 @@ Here's an example of an [AccessTokenProvider][access-token-provider-doc-ref]:
 import Foundation
 import Bandyer
 
-class RestAccessTokenLoader: AccessTokenProvider {
+class RestAccessTokenProvider: AccessTokenProvider {
 
     private let client: HTTPClient
     
-    private lazy var jsonDecoder: JSONDecoder = {
+    private lazy var decoder: JSONDecoder = {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy =  .formatted(DateFormatter.remoteApiFormatter)
         return decoder
@@ -265,7 +265,7 @@ Let's pretend you were listening for incoming calls events in the 2.x.x SDK vers
 
 class ViewController: UIViewController {
 
-	func startClients() {
+    func startClients() {
         BandyerSDK.instance().openSession(userId: selectedUserId)
         BandyerSDK.instance().callClient.add(observer: self, queue: .main)
         BandyerSDK.instance().callClient.start()
@@ -275,19 +275,19 @@ class ViewController: UIViewController {
 extension ViewController: CallClientObserver {
 
     func callClientWillStart(_ client: CallClient) {
-		// Do something when client will start
+	// Do something when client will start
     }
 
     func callClientDidStart(_ client: CallClient) {
-		// Do something when client did start
+	// Do something when client did start
     }
 
     func callClient(_ client: CallClient, didFailWithError error: Error) {
-		// Do something when client fails
+	// Do something when client fails
     }
     
     func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
-		// Do something when a call is received
+	// Do something when a call is received
     }
 }
 ```
@@ -298,7 +298,7 @@ Now in the 3.0.0 version you must conform to a new protocol and subscribe as an 
 
 class ViewController: UIViewController {
 
-	func startClients() {
+    func startClients() {
         BandyerSDK.instance.callClient.add(observer: self, queue: .main)
         BandyerSDK.instance.callClient.addIncomingCall(observer: self, queue: .main)
         BandyerSDK.instance.callClient.start()
@@ -308,18 +308,18 @@ class ViewController: UIViewController {
 extension ViewController: CallClientObserver {
 
     func callClientDidChangeState(_ client: CallClient, oldState: CallClientState, newState: CallClientState) {
-		// Do something when client change its state
+	// Do something when client change its state
     }
 
     func callClient(_ client: CallClient, didFailWithError error: Error) {
-		// Do something when client change has failed
+	// Do something when client change has failed
     }
 }
 
 extension ViewController: IncomingCallObserver {
 
-	func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
-		// Do something when an incoming call is received
+   func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
+	// Do something when an incoming call is received
    }
 }
 ```
@@ -334,7 +334,7 @@ Let's pretend you were listening for call client state change events in the 2.x.
 
 class ViewController: UIViewController {
 
-	func startClients() {
+    func startClients() {
         BandyerSDK.instance().openSession(userId: selectedUserId)
         BandyerSDK.instance().callClient.add(observer: self, queue: .main)
         BandyerSDK.instance().callClient.start()
@@ -344,19 +344,19 @@ class ViewController: UIViewController {
 extension ViewController: CallClientObserver {
 
     func callClientDidStart(_ client: CallClient) {
-		// Do something when client started running
+	// Do something when client started running
     }
 
     func callClientDidStartReconnecting(_ client: CallClient) {
-		// Do something when client starts reconnecting
+	// Do something when client starts reconnecting
     }
 
     func callClientWillResume(_ client: CallClient) {
-		// Do something when client is about to resume
+	// Do something when client is about to resume
     }
 
     func callClientDidResume(_ client: CallClient) {
-		// Do something when client resumed
+	// Do something when client resumed
     }
 }
 ```
@@ -367,15 +367,15 @@ Now in the 3.0.0 version:
 
 class ViewController: UIViewController {
 
-	func startClients() {
+    func startClients() {
         BandyerSDK.instance.callClient.add(observer: self, queue: .main)
     }
 }
 
 extension ViewController: CallClientObserver {
 
-	 func callClientDidChangeState(_ client: CallClient, oldState: CallClientState, newState: CallClientState) {
-		// Do something after client state changed
+    func callClientDidChangeState(_ client: CallClient, oldState: CallClientState, newState: CallClientState) {
+	// Do something after client state changed
     }
 }
 ```
