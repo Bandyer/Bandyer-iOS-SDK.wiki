@@ -1,17 +1,28 @@
-This guide will show you the basic steps you need to make in order to integrate the BandyerSDK in your iOS app. From now on we are assuming you already have obtained your Bandyer credentials.
-This guide will show you how to start integrating the Kaleyra Video iOS SDK 2.x version. If you are looking for the 1.x version guide take a look at the [getting started guide for 1.x version][getting-started-guide-1.x] instead
+This guide will show you how to start integrating the Kaleyra Video iOS SDK **3.x versions**. 
+If you are looking for the **2.x versions** guide take a look at this [guide][getting-started-guide-2.x] instead
 
-# Table of contents
+# Getting started
+
+This guide will show you the basic steps you need to make in order to integrate the Kaleyra Video in your iOS app. From now on we are assuming you already have obtained your Bandyer credentials.
+
+## Table of contents
 
 - [SDK configuration](#sdk-configuration)
-- [Opening an user session](opening-an-user-session)
-- [Starting the call client](#starting-the-call-client)
-- [Responding to call client events](#responding-to-call-client-events)
+- [Connecting the SDK](#connecting-the-sdk)
+- [Access token provider](#access-token-provider)
 
 ## SDK configuration
-The first thing we need to do in order to use the Kaleyra Video iOS SDK is configuring and initializing it. In the code samples below, we are going to initialize the Kaleyra Video iOS SDK in our sample AppDelegate. We do it there for convenience, but you are not required to do so, you can initialize the Kaleyra Video iOS SDK in any point of your code, just make sure to do it only once.
- 
-You must create a [configuration object][config-doc-ref] the SDK will read to configure itself during initialization. Once this object is created you should start setting the environment in which the SDK will run. In the following examples we tell the SDK to connect to the sandbox environment.
+The first thing we need to do in order to use the Kaleyra Video iOS SDK is configuring and initializing it. In the code samples below, we are going to initialize the Kaleyra Video iOS SDK in our sample AppDelegate. We do it there for convenience, but you are not required to do so, you can initialize the Kaleyra Video iOS SDK in anywhere you want in your code, just make sure to do it only once.
+You must create a [configuration object][config-doc-ref] the SDK will read to configure itself during initialization, you create such object using the builders provided by the SDK. The SDK provides one builder for [Swift][config-builder-swift-doc-ref] code and one for [Objective-c][config-builder-objc-doc-ref] code. 
+You are required to provide three parameters to the builder:
+
+- The **appID** identifying your company in the Kaleyra Video platform (beware this identifier is bound to a particular environment and region, if you choose the wrong combination you might not be able to connect your client)
+- The **environment** you want your client to connect to
+- The **region** you want your client to connect to.
+
+Let's pretend we want to configure the SDK for the **sandbox** environment, in **europe** region, enabling [CallKit][callkit-guide], automatic VoIP notifications handling and enable the following tools: **chat**, **file share**, **in-app screen sharing** and the **whiteboard**. 
+
+In `Swift` you'd do like this: 
 
 ```swift
 import UIKit
@@ -20,50 +31,59 @@ import Bandyer
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        
-        //The sdk needs a configuration object where it is specified which environment the sdk should work in
-        let config = Config()
+	func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = try! ConfigBuilder(appID: "APP ID", environment: .sandbox, region: .europe)
+                                .callKit { callkit in
+                                    callkit.enabled { provider in
+                                        provider.supportedHandles([.generic])
+                                            .icon(try! UIImage(named: "callkit-icon"))
+                                    }
+                                }
+                                .tools { tools in
+                                    tools.chat()
+                                         .fileshare()
+                                         .whiteboard(uploadEnabled: true)
+                                         .inAppScreenSharing()
+                                }
+                                .voip { voip in
+                                    voip.automatic(pushRegistryDelegate: self)
+                                }
+                                .build()
 
-        //Here we are telling the SDK we want to work in a sandbox environment.
-        //Beware the default environment is production, we strongly recommend to test your app in a sandbox environment.
-        config.environment = .sandbox
-
-        //Here we are disabling CallKit support
-        config.isCallKitEnabled = false
-        
-        //Now we are ready to initialize the SDK providing the app id token identifying your app in Bandyer platform.
-    	 //You must provide the APP_ID you got from our sales departement
-        BandyerSDK.instance().initialize(withApplicationId: "PUT YOUR APP ID HERE", config: config)
+        BandyerSDK.instance.configure(config)
         
         return true
     }
-
 }
 ```
 
+In `Objective-c` you'd do like this: 
+
 ``` objective-c
-//Import the sdk umbrella header
 #import <Bandyer/Bandyer.h>
 
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    //The sdk needs a configuration object where it is specified which environment the sdk should work in
-    BDKConfig *config = [BDKConfig new];
-    
-    //Here we are telling the SDK we want to work in a sandbox environment.
-    //Beware the default environment is production, we strongly recommend to test your app in a sandbox environment. 
-    config.environment = BDKEnvironment.sandbox;
-    
-    //Here we are disabling CallKit support for the moment.
-    config.callKitEnabled = NO;
+    BDKConfig *config = BDKConfigBuilder.create(@"My APP id", BDKEnvironmentSandbox, BDKRegionEurope)
+        .callKit(^(BDKCallKitConfigurationBuilder * callkit){
+            callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider) {
+                provider
+                    .supportedHandles(@[@(CXHandleTypeGeneric)])
+                    .iconImage([UIImage imageNamed:@"callkit-icon"]);
+            });
+        }).voip(^(BDKVoIPPushConfigurationBuilder * voip){
+            voip.automaticBackground(self, nil);
+        }).tools(^(BDKToolsConfigurationBuilder *tools){
+            tools.chat()
+                 .fileshare()
+                 .inAppScreensharing()
+                 .whiteboard();
+        }).build();
 
-    //Now we are ready to initialize the SDK providing the app id token identifying your app in Bandyer platform.
-    //You must provide the APP_ID you got from our sales departement
 
-    [BandyerSDK.instance initializeWithApplicationId:@"PUT YOUR APP ID HERE" config:config];
+    [BandyerSDK.instance configure:config];
 
     return YES;
 }
@@ -71,122 +91,143 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 
 ```
-As you might have noticed, once we set all the flags and configuration needed on the configuration object, we told the SDK to initialize itself providing it an "App Id" and the configuration object created previously. This step, sets up the SDK internally, but you won't start receiving incoming calls nor you can make outgoing calls yet. We must open a user session and start the call client before we can do anything.
+As you might have noticed, once we set all the flags and configuration needed on the configuration object, we told the SDK to configure itself providing it the configuration object created previously. This step, sets up the SDK internally, but you won't start receiving incoming calls nor you can make outgoing calls yet. You must connect the SDK before you can do anything.
 
-## Opening an user session
+## Connecting the SDK
 
-The next step you must perform in order for the SDK to start processing incoming calls and accept outgoing call is open an user session. Once your app user has been authenticated you should open an user session calling the `openSession(userId:)` [method](open-session-doc-ref) on the `Bandyer` [singleton instance](bandyer-singleton-instance-doc-ref) providing the "user alias" of the user that is connecting to the Kaleyra Video platform. Beware the "user alias" it's an identifier identifying a particular user on the Bandyer platform; the user alias must exist on the Bandyer platform otherwise the call client won't be able to connect and authenticate with our servers. So do not try to start the client with a dummy value. 
-Let's pretend we are writing an app that has some kind of authentication mechanism. After we have authenticated our user (either she/he has provided hers/his authentication credential on a login screen or we resumed her/his user session) we show her/him our wonderful app main screen. There we are going to open the user session on the BandyerSDK singleton instance.  
+The next step you must perform in order for the SDK to start processing incoming calls and accept outgoing call is connect it providing a session object. 
+The [Session][session-doc-ref] object represents the session of the user identified by the **identifier** you provide in its initialiser. You create a [Session][session-doc-ref] object providing both an user identifier and an [AccessTokenProvider][access-token-provider-doc-ref] a component the SDK will use to retrieve access tokens for the user when needed.   
+Once your app user has been authenticated you should connect the SDK calling the `connect(_:completion:)` [method][connect-method-doc-ref] on the `BandyerSDK` [singleton instance][bandyer-singleton-instance-doc-ref] providing a session object.
+
+Let's pretend we are writing an app that has some kind of authentication mechanism. After we have authenticated our user (either she/he has provided hers/his authentication credential on a login screen or we resumed her/his user session) we show her/him our wonderful app main screen. There we are going to connect the Kaleyra Video SDK.  
 
 ```swift
 func onUserAuthenticated(_ userAlias: String) {
-    // Once the user has been authenticated and her/his Bandyer user alias has been retrieved
-    // We open a session telling it so the BandyerSDK.
-    BandyerSDK.instance().openSession(userId: userAlias)
+	let session = Session(userId: "alice", tokenProvider: TokenProvider())
+    BandyerSDK.instance.connect(session) { error in }
 }
 ```
 ```objective-c
 - (void)onUserAuthenticated:(NSString *)userAlias
 {
-    // Once the user has been authenticated and her/his Bandyer user alias has been retrieved
-    // We open a session telling it so the BandyerSDK.
-    [BandyerSDK.instance openSessionWithUserId:userAlias];
+	BDKSession *session = [[BDKSession alloc] initWithUserId:@"alice" tokenProvider:[TokenProvider new] observer:nil];
+    [BandyerSDK.instance connect:session completion:^(NSError * error) {
+
+    }];
 }
 ```
 
-When the user signs off don't forget to call the `closeSession()` [method](close-session-doc-ref) on the `Bandyer` [singleton instance](bandyer-singleton-instance-doc-ref). That method will stop any running client and it will close the user session.
+When the user signs off don't forget to call the `disconnect()` [method][disconnect-method-doc-ref] on the `BandyerSDK` [singleton instance][bandyer-singleton-instance-doc-ref]. That method will stop any running client and it will close the user session.
 
-## Starting the call client
+## Access token provider
 
-Once the SDK has been initialized and the user session has been opened, you must start the call client in order to be able to receive incoming calls, or make outgoing calls. The call client is the object responsible for connecting to the Bandyer platform, and for making and receiving calls. 
-To start the call client you must call the `start` [method](call-client-start-doc-ref). 
+Starting from 3.0 version the Kaleyra Video SDK uses a strong authentication mechanism based on [JWT][JWT-site] access tokens. Anytime the SDK needs to authenticate a user or refresh the user session it will call the `provideAccessToken(userId:completion:)` [method][provide-access-token-method-doc-ref] on the [AccessTokenProvider][access-token-provider-doc-ref] instance provided to the current [Session][session-doc-ref] object asking a for an access token (the `provideAccessTokenWithUserId:success:error` [method][provide-access-token-method-objc-doc-ref] is going to be called if you are using `Objective-c` instead).
+It is up to you how to retrieve the access token, however you must invoke the completion closure provided as second argument notifying whether the operation has succeeded or failed with a result value (in `Objective-c` you must call one of the two blocks provided as arguments).
+Access tokens are generated on demand by our back-end system through a REST api, please take a look at our [REST api documentation][rest-api-doc] for more information.
+
+In the code snippets below you'll find an example of an [AccessTokenProvider][access-token-provider-doc-ref] retreving the access token from a "fake" back-end through a REST call:
 
 ```swift
-class MainViewController: UIViewController {
+import Foundation
+import Bandyer
 
-	override func viewDidLoad() {
-        super.viewDidLoad()
+class RestAccessTokenProvider: AccessTokenProvider {
 
-        //We are registering as a call client observer in order to be notified when the client changes its state.
-        //We are also providing the main queue telling the SDK onto which queue should notify the observer provided,
-        //otherwise the SDK will notify the observer onto its background internal queue.
-        BandyerSDK.instance().callClient.add(observer: self, queue: .main)
+    private let client: HTTPClient
+    
+    private lazy var decoder: JSONDecoder = {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy =  .formatted(DateFormatter.remoteApiFormatter)
+        return decoder
+    }()
 
-        //Then we start the call client.        
-        BandyerSDK.instance().callClient.start()
+    init(client: HTTPClient) {
+        self.client = client
+    }
+
+    func provideAccessToken(userId: String, completion: @escaping (Result<String, Error>) -> Void) {
+        let request = URLRequest(url: URL(string: "https://my-app.com/user/access_token?user_id=\(userId)")!)
+
+        client.post(request) { (result) in
+            completion(Result {
+                switch result {
+                    case let .success(result):
+                        do {
+                            if (200..<300).contains(result.response.statusCode) {
+                                return try decoder.decode(String.self, from: result.data)
+                            } else {
+                                throw BadRequestError()
+                            }
+                        } catch let(error) {
+                            throw error
+                        }
+                    case let .failure(error):
+                        throw error
+                }
+            })
+        }
     }
 }
 
 ```
 
 ```objective-c
-@implementation MainViewController
+@interface RestAccessTokenProvider : NSObject <BDKAccessTokenProvider>
 
-- (void)viewDidLoad
+@property (nonatomic, strong, readonly) HTTPClient *client;
+
+@end
+
+@implementation RestAccessTokenProvider
+
+- (void)provideAccessTokenWithUserId:(NSString * _Nonnull)userId
+                             success:(void (^_Nonnull)(NSString * _Nonnull))success
+                               error:(void (^_Nonnull)(NSError * _Nonnull))failure 
 {
-    [super viewDidLoad];
+    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"https://my-app.com/user/access_token?user_id=%@", userId]];
+    NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:url];
 
-    //We are registering as a call client observer in order to be notified when the client changes its state.
-    //We are also providing the main queue telling the SDK onto which queue should notify the observer provided,
-    //otherwise the SDK will notify the observer onto its background internal queue.
-    [BandyerSDK.instance.callClient addObserver:self queue:dispatch_get_main_queue()];
-
-    //Then we start the call client.
-    [BandyerSDK.instance.callClient start];
+    [self.client post:request completion:^(NSString *accessToken, NSError *error) {
+        if (error != nil)
+        {
+            failure(error);
+        }else
+        {
+            success(accessToken);
+        }
+    }];
 }
 
 @end
 
 ```
 
-As you might have noticed we done two things: we started the call client calling the "start" method on it, but first we registered as a client observer. Any action requested to the call client will be executed asynchronously on a private background queue, so in order to be notified when the client changes it state or when an event is received the first thing you must do is subscribe as a client observer.
-
-## Responding to call client events
-
-The call client will notify its observers anytime it changes state or when an incoming call has been received. Let's see if we can connect to Bandyer successfully. We are going to conform the view controller we created to the [BDKCallClientObserver][call-client-observer-doc-ref] protocol. When the client starts successfully the `callClientDidStart:` method will be invoked. If an error occurs the `callClient:didFailWithError:` method will be invoked instead.
-
-```swift
-extension MainViewController: CallClientObserver{
-    public func callClientDidStart(_ client: CallClient) {
-    	print("Bandyer call client has started")
-    }
-
-    public func callClient(_ client: CallClient, didFailWithError error: Error) {
-    	print("Bandyer call client has failed because of error \(error)")
-    }
-}
-
-```
-
-```objective-c
-
-- (void)callClientDidStart:(id <BDKCallClient>)client
-{
-   NSLog(@"Bandyer call client has started");
-}
-
-- (void)callClient:(id <BDKCallClient>)client didFailWithError:(NSError *)error
-{
-   NSLog(@"Bandyer call client has failed because of error %@", error);   
-}
-
-```
 ## Where to go from here
 
-Now that you have a basic implementation that can connect to the Bandyer platform you are ready to start making outgoing calls or receive incoming calls. We also recommend you to take a look at the [call client lifecycle][call-client-life-guide] guide that will explain you how to respond to the call client state change events.
+Now that you have a basic implementation that can connect to the Kaleyra Video platform you are ready to start making outgoing calls or receive incoming calls. We also recommend you to take a look at the [call client lifecycle][call-client-life-guide] guide that will explain you how to respond to the call client state change events.
 
 ## What's next
 * [Call client lifecycle][call-client-life-guide]
 * [Making an outgoing call][outgoing-call-guide]
 * [Receiving an incoming call][incoming-call-guide]
 
-[config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html
+[config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Config.html
+[config-builder-swift-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ConfigBuilder.html
+[config-builder-objc-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ConfigBuilderObjcAdapter.html
+[callkit-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
+[session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Session.html
+[access-token-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/AccessTokenProvider.html
+[connect-method-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)connect:completion:
+[disconnect-method-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)disconnect
+[JWT-site]: https://jwt.io/
+[provide-access-token-method-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/AccessTokenProvider.html#/s:7Bandyer19AccessTokenProviderP07providebC06userId10completionySS_ys6ResultOySSs5Error_pGctF
+[provide-access-token-method-objc-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/AccessTokenProviderObjc.html#/c:@M@Bandyer@objc(pl)BDKAccessTokenProvider(im)provideAccessTokenWithUserId:success:error:
 [call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClientObserver.html
+[rest-api-doc]: https://docs.bandyer.com/Bandyer-RESTAPI/#generate-credentials
 [call-client-life-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle 
 [outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
-[getting-started-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started-1.x 
+[getting-started-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started-2.x 
 [open-session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
 [bandyer-singleton-instance-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
 [close-session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession
-[call-client-start-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClient.html#/c:objc(pl)BDKCallClient(im)start
