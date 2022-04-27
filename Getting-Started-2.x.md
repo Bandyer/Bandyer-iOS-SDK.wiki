@@ -179,13 +179,13 @@ Now that you have a basic implementation that can connect to the Bandyer platfor
 * [Making an outgoing call][outgoing-call-guide]
 * [Receiving an incoming call][incoming-call-guide]
 
-[config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html
-[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClientObserver.html
+[config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKConfig.html
+[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/BDKCallClientObserver.html
 [call-client-life-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle 
 [outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
 [getting-started-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started-1.x 
-[open-session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
-[bandyer-singleton-instance-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
-[close-session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession
-[call-client-start-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClient.html#/c:objc(pl)BDKCallClient(im)start
+[open-session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
+[bandyer-singleton-instance-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
+[close-session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession
+[call-client-start-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/BDKCallClient.html#/c:objc(pl)BDKCallClient(im)start
