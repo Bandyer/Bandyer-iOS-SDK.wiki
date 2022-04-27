@@ -170,7 +170,7 @@ You create a [Session][session-doc-ref] object providing the identifier of the u
 
 #### Access tokens
 
-The Kaleyra Video platform now uses a strong authentication mechanism based on JWT tokens while authenticating its clients. You are required to provide an object conforming to the [AccessTokenProvider][access-token-provider-doc-ref] protocol to the Session object before connecting the SDK. The Kaleyra Video SDK will call the `provideAccessToken(userId:completion:)` method every time it needs an access token. You can retrieve an access token from our back-end system through REST APIs. We strongly suggest you to make those REST calls from your back-end system to ours instead of making REST calls from your iOS App.
+The Kaleyra Video platform now uses a strong authentication mechanism based on JWT tokens while authenticating its clients. You are required to provide an object conforming to the [AccessTokenProvider][access-token-provider-doc-ref] protocol to the Session object before connecting the SDK. The Kaleyra Video SDK will call the `provideAccessToken(userId:completion:)` method every time it needs an access token. You can retrieve an access token from our back-end system through [REST APIs][access-token-rest]. We strongly suggest you to make those REST calls from your back-end system to ours instead of making REST calls from your iOS App.
 Once you retrieved an access token, you must call the completion closure provided in the `provideAccessToken(userId:completion:)` method with a **Result** value indicating **success** or **failure**.
 
 Here's an example of an [AccessTokenProvider][access-token-provider-doc-ref]:
@@ -429,3 +429,4 @@ func prepareCallWindow() {
 [incoming-call-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
 [call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClientObserver.html
 [chat-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/ChatClientObserver.html
+[access-token-rest]: https://docs.bandyer.com/Bandyer-RESTAPI/#generate-credentials
