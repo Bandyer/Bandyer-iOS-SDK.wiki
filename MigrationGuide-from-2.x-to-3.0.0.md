@@ -155,7 +155,7 @@ Now in the 3.0.0 version you call the **connect** method on the [BandyerSDK sing
 ```swift
 func startClients() {
     BandyerSDK.instance.callClient.add(observer: self, queue: .main)
-    BandyerSDK.instance.callClient.add(observer: self, queue: .main)
+    BandyerSDK.instance.chatClient.add(observer: self, queue: .main)
 
     let provider = MyAccessTokenProvider()
     let session = Session(userId: "alice", tokenProvider: provider)
