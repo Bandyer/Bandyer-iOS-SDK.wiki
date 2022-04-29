@@ -58,7 +58,7 @@ class MyViewController: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         
-        BandyerSDK.instance().notificationsCoordinator?.stop()
+        BandyerSDK.instance.notificationsCoordinator?.stop()
     }
 }
 ```
@@ -100,16 +100,19 @@ extension MyViewController: InAppChatNotificationTouchListener {
             return
         }
 
-	    let channelViewController = ChannelViewController()
-	    channelViewController.delegate = self
-	    channelViewController.intent = intent
-	    // Channel view controller configuration has been omitted to keep this snippet concise and simple. You are required to configure the controller properly before presenting it	    
+	let channelViewController = ChannelViewController()
+	channelViewController.delegate = self
+	channelViewController.intent = intent
+	// Channel view controller configuration has been omitted to keep this snippet concise and simple. You are required to configure the controller properly before presenting it	    
         present(channelViewController, animated: true)
     }
 }
 ```
 
 ```objective-c
+@interface MyViewController() <BDKInAppChatNotificationTouchListener>
+@end
+
 @implementation MyViewController
 
 - (void)didTouchChatNotification:(BDKChatNotification * _Nonnull)notification
@@ -146,21 +149,25 @@ The following snippets of code will show you how to respond to a file sharing no
 
 ```swift
 extension MyViewController: InAppFileShareNotificationTouchListener {
+
     func onTouch(_ notification: FileShareNotification) {
-		// Here we are assuming the CallWindow is referenced in MyViewController
+	// Here we are assuming the CallWindow is referenced in MyViewController
         callWindow?.presentCallViewController(for: OpenDownloadsIntent())
     }
 }
 ```
 
 ```objective-c
+@interface MyViewController() <BDKInAppFileShareNotificationTouchListener>
+@end
+
 @implementation MyViewController
 
 - (void)didTouchFileShareNotification:(BDKFileShareNotification *)notification
 {
     if (_callWindow)
     {
-		// Here we are assuming the CallWindow is referenced in MyViewController    
+	// Here we are assuming the CallWindow is referenced in MyViewController    
         [self.callWindow presentCallViewControllerFor:[BDKOpenDownloadsIntent new] completion:^(NSError *_Nullable error) {}];
     }
 }
