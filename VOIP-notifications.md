@@ -102,7 +102,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 ##### Getting the device push token
 
-Beware, VoIP device push tokens are not regular push tokens, they look the same but they are not. If your app uses regular push tokens and you are integrating VoIP push also, you are going to get two push device tokens, one for the regular push notifications (got from in your app delegate's `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)
+Beware, VoIP device push tokens are not regular push tokens, they look the same but they are not. If your app uses regular push tokens and you are integrating VoIP push also, you are going to get two push device tokens, one for the regular push notifications (got from your app delegate's `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)
 ` method) and one for the VoIP push notifications (got from the [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] `pushRegistry(_:didUpdate:for:)` method). 
 
 The object conforming to [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] you provided during Kaleyra Video SDK configuration will be called whenever the VoIP device push token is updated by the system. It is up to you to deliver the token received to your back-end system. 
@@ -244,8 +244,8 @@ Once your app has received a VoIP notification you must hand it over to the Kale
 class MyNotificationHandler: PKPushRegistryDelegate {
 
     func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType, completion: @escaping () -> Void) {
-	     BandyerSDK.instance.handleNotification(payload)
-	     completion()
+         BandyerSDK.instance.handleNotification(payload)
+	 completion()
     }
 }
 
@@ -259,8 +259,8 @@ class MyNotificationHandler: PKPushRegistryDelegate {
 
 - (void)pushRegistry:(PKPushRegistry *)registry didReceiveIncomingPushWithPayload:(PKPushPayload *)payload forType:(PKPushType)type withCompletionHandler:(void (^)(void))completion
 {
-	[BandyerSDK.instance handleNotification:payload];
-	completion();
+    [BandyerSDK.instance handleNotification:payload];
+     completion();
 }
 
 @end
@@ -280,15 +280,15 @@ I) Initialize the [PKPushRegistry][pkpushregistry-doc-ref] object providing it a
 ```swift
 
 func foo() {
-	// DO THIS
-	let queue = DispatchQueue(label: "foobar")
-	let registry = PKPushRegistry(queue: queue)
+    // DO THIS
+    let queue = DispatchQueue(label: "foobar")
+    let registry = PKPushRegistry(queue: queue)
 
-	// DO NOT DO THIS
-   let registry = PKPushRegistry(queue: .main)
+    // DO NOT DO THIS
+    let registry = PKPushRegistry(queue: .main)
    
-   // NOR THIS
-   let registry = PKPushRegistry(queue: nil)
+    // NOR THIS
+    let registry = PKPushRegistry(queue: nil)
 }
 ```
 
@@ -326,9 +326,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
     return YES;
 }
-```
-
- 
+``` 
 
 ### Notification payload key path
 
