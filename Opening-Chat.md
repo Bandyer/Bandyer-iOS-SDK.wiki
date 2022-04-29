@@ -1,4 +1,4 @@
-This guide will show you how to interact with the Channel view controller. If you are integrating a 1.x version of the SDK you should take a look at this [guide][open-chat-guide-1.x] instead.
+This guide will show you how to interact with the Channel view controller. If you are integrating a 2.x version of the SDK you should take a look at this [guide][open-chat-guide-2.x] instead.
 
 ## Table of contents:
 
@@ -11,9 +11,9 @@ This guide will show you how to interact with the Channel view controller. If yo
 
 ## Overview
 
-The [Channel view controller][channel-viewcontroller-doc-ref] is the UI designed for you surrounding the chat services. Using this controller is real easy to send/receive messages. All the job is made for you, you have just to init the view controller and configure it, following these steps:
+The [ChannelViewController][channel-viewcontroller-doc-ref] is the UI designed for you surrounding the chat services. Using this controller is real easy to send/receive messages. All the job is made for you, you have just to init the view controller and configure it, following these steps:
 
-1. **Start the chat client.**
+1. **Connect the SDK with the chat tool enabled.**
 2. **Create an intent containing the information needed to open a chat** (Required)**.**
 3. **Configure the navigation bar appearance** (Optional)**.**
 4. **Provide the intent and the configuration to the view controller.**
@@ -22,7 +22,7 @@ From now on we are assuming you read the previous guides regarding the [chat cli
 
 ## The OpenChat Intent
 
-In order to tell the SDK who you want to chat with you must create an [OpenChatIntent][open-chat-intent-doc-ref]. You must provide this object the user alias for the user you want to chat with, or a chat notification object received when an in-app notification is tapped by the user.
+In order to tell the SDK who you want to chat with you must create an [OpenChatIntent][open-chat-intent-doc-ref]. You must provide this object the user id for the user you want to chat with, or a chat notification object received when an in-app notification is tapped by the user.
 
 ```swift
 // This is the notification instance received by the SDK
@@ -54,7 +54,7 @@ NSString *userAlias; // This is the id of the user we want to chat with
 BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatWith:userAlias];
 ```
 
-The intent will carry all the necessary information for opening the chat UI. Once initialized, you have to pass it to a ChannelViewController instance through the `intent` property.
+The intent will carry all the necessary information for opening the chat UI. Once initialized, you have to pass it to a [ChannelViewController][channel-viewcontroller-doc-ref] instance through the `intent` property.
 
 ## The configuration
 
@@ -98,20 +98,21 @@ class MyViewController: UIViewController {
     }
 }
 
-//MARK: Channel view controller delegate
+// MARK: - Channel view controller delegate
+
 extension MyViewController: ChannelViewControllerDelegate {
 
-    public func channelViewControllerDidFinish(_ controller: ChannelViewController) {
+    func channelViewControllerDidFinish(_ controller: ChannelViewController) {
         // This delegate method is invoked when the Channel View Controller has finish his job.
         // Here you must dismiss BCHChannelViewController.
     }
 
-    public func channelViewController(_ controller: ChannelViewController, didTapAudioCallWith users: [String]) {
+    func channelViewController(_ controller: ChannelViewController, didTapAudioCallWith users: [String]) {
         // This delegate method is invoked when the user press on the audio call button on the NavigationBar.
         // Here you must present Call View controller.
     }
 
-    public func channelViewController(_ controller: ChannelViewController, didTapVideoCallWith users: [String]) {
+    func channelViewController(_ controller: ChannelViewController, didTapVideoCallWith users: [String]) {
         // This delegate method is invoked when the user press on the video call button on the NavigationBar.
         // Here you must present Call View controller.
     }
@@ -176,5 +177,5 @@ The next guide [In-app notifications][in-app-notifications-guide] will teach you
 [custom-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [objc-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [swift-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
-[open-chat-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat-1.x
+[open-chat-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat-2.x
  
