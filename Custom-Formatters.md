@@ -8,16 +8,16 @@
 
 ## Overview
 
-The BandyerSDK provides a set of UI screens ready to be used out of the box saving you from the hassle of making and mantaining complex UI screens that don't belong to your app domain. Examples of these UI screens are the [ChannelViewController][channel-view-controller-doc-ref] or the [CallViewController][call-view-controller-doc-ref]. However, at the moment, those UI screens are not a lot customizable, you cannot change the layout of the call UI for example. One point of customization, though, is represented by formatters. [ChannelViewController][channel-view-controller-doc-ref], [CallViewController][call-view-controller-doc-ref] and in-app notifications can be customized a little bit when they present user related information. 
+The Kaleyra Video provides a set of UI screens ready to be used out of the box saving you from the hassle of making and mantaining complex UI screens that don't belong to your app domain. Examples of these UI screens are the [ChannelViewController][channel-view-controller-doc-ref] or the [CallViewController][call-view-controller-doc-ref]. However, at the moment, those UI screens are not a lot customizable, you cannot change the layout of the call UI for example. One point of customization, though, is represented by formatters. [ChannelViewController][channel-view-controller-doc-ref], [CallViewController][call-view-controller-doc-ref] and in-app notifications can be customized a little bit when they present user related information. 
 
 ![Call UI with formatted title](img/custom-user-info-2.png)
 
-If you take a look a the image above, you'll notice at the top of the screen the callee full name is shown. As you might recall from the [customizing user information guide][customizing-user-information-guide] the BandyerSDK does know nothing about user information, so how is it possible the callee fullname is presented on the top of that screen? It happens that the BandyerSDK uses two customizable components, one for retrieving user information, the [UserDetailsProvider][user-details-provider-doc-ref] (if you want to know how it works, you should head over to the [Fetching user information][customizing-user-information-guide-fetching-info-section] section in the [customizing user information guide][customizing-user-information-guide]), one for "formatting" the user information retrieved using the [UserDetailsProvider][user-details-provider-doc-ref], namely a [formatter][nsformatter-doc-ref]. 
-The BandyerSDK allows you to change how user information are presented in three major places: the callee information in the call UI, the navigation bar item in the chat UI, and the in-app notification title. You can make those changes providing a custom [NSFormatter][nsformatter-doc-ref] subclass when you are about to present the [CallViewController][call-view-controller-doc-ref] or the [ChannelViewController][channel-view-controller-doc-ref]. You can also provide your custom formatter to the [In-app notifications coordinator][in-app-notifications-coordinator-doc-ref].
+If you take a look a the image above, you'll notice at the top of the screen the callee full name is shown. As you might recall from the [customizing user information guide][customizing-user-information-guide] the BandyerSDK does know nothing about user information, so how is it possible the callee fullname is presented on the top of that screen? It happens that the Kaleyra Video SDK uses two customizable components, one for retrieving user information, the [UserDetailsProvider][user-details-provider-doc-ref] (if you want to know how it works, you should head over to the [Fetching user information][customizing-user-information-guide-fetching-info-section] section in the [customizing user information guide][customizing-user-information-guide]), one for "formatting" the user information retrieved using the [UserDetailsProvider][user-details-provider-doc-ref], namely a [formatter][nsformatter-doc-ref]. 
+The Kaleyra Video SDK allows you to change how user information are presented in three major places: the callee information in the call UI, the navigation bar item in the chat UI, and the in-app notification title. You can make those changes providing a custom [NSFormatter][nsformatter-doc-ref] subclass when you are about to present the [CallViewController][call-view-controller-doc-ref] or the [ChannelViewController][channel-view-controller-doc-ref]. You can also provide your custom formatter to the [In-app notifications coordinator][in-app-notifications-coordinator-doc-ref].
 
 ## NSFormatter
 
-Your custom formatter is just an [NSFormatter][nsformatter-doc-ref] subclass, some data comes in (will get to that in a moment), a string comes out. The BandyerSDK will call the [NSFormatter][nsformatter-doc-ref] [stringForObjectValue][stringForObjectValue-doc-ref] method providing a [UserDetails][user-details-doc-ref] or an array filled with [UserDetails][user-details-doc-ref] items as first argument. It is up to you to decide what the returned string should or should not contain.
+Your custom formatter is just an [NSFormatter][nsformatter-doc-ref] subclass, some data comes in (will get to that in a moment), a string comes out. The Kaleyra Video SDK will call the [NSFormatter][nsformatter-doc-ref] [stringForObjectValue][stringForObjectValue-doc-ref] method providing a [UserDetails][user-details-doc-ref] or an array filled with [UserDetails][user-details-doc-ref] items as first argument. It is up to you to decide what the returned string should or should not contain.
 
 The following snippet of code will show you how to use a custom formatter that concatenate the user's first and last name joined by an asterisk (for example, given the user is named "John Doe" the returned string will look like "John * Doe").
 
@@ -71,40 +71,41 @@ class AsteriskFormatter: Formatter {
 
 ## The Call title formatter
 
-To change visualization of user related properties inside a `CallViewController` you need to configure the [CallWindow][call-window-doc-ref] passing your custom formatter to the instance of [CallViewControllerConfiguration][call-view-controller-configuration-doc-ref].
+To change visualization of user related properties inside a `CallViewController` you need to configure the [CallWindow][call-window-doc-ref] passing your custom formatter to the builder of the [CallViewControllerConfiguration][call-view-controller-configuration-doc-ref].
 
-> By default, if no `callInfoTitleFormatter` is set, the Bandyer SDK will use a default one, concatenating the user's first and last name with an empty space (for example "John Doe" will be displayed).
-
-```objective-c
- BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
- 
- config.callInfoTitleFormatter = [[AsteriskFormatter alloc] init];
-          
- [self.callWindow setConfiguration:config];
-```
+> By default, if no `callInfoTitleFormatter` is set, the Kaleyra Video SDK will use a default one, concatenating the user's first and last name with an empty space (for example "John Doe" will be displayed).
 
 ```swift    
-let config = CallViewControllerConfiguration()
-
-config.callInfoTitleFormatter = AsteriskFormatter()
+let config = CallViewControllerConfigurationBuilder()
+                 .withCallInfoTitleFormatter(AsteriskFormatter())
+                 .build()
 
 callWindow.setConfiguration(config)
+```
+
+```objective-c
+BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
+                                                                              .create()
+                                                                              .withCallInfoTitleFormatter([AsteriskFormatter new])
+                                                                              .build();
+          
+[self.callWindow setConfiguration:config];
 ```
 
 ## The Channel title formatter
 
 To change visualization of user related properties inside `ChannelViewController` navigation title you need to configure the `ChannelViewController ` instance, passing your custom formatter to the instance of [ChannelViewControllerConfiguration][channel-view-controller-configuration-doc-ref].
 
-> By default, if no `formatter ` is set, the Bandyer SDK will use a default one, concatenating the user's first and last name with an empty space (for example "John Doe" will be displayed).
-
-```objective-c
-BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] formatter:[AsteriskFormatter new]]; 
-channelViewController.configuration = configuration;
-```
+> By default, if no `formatter ` is set, the Kaleyra Video SDK will use a default one, concatenating the user's first and last name with an empty space (for example "John Doe" will be displayed).
 
 ```swift    
 let config = ChannelViewControllerConfiguration(formatter: AsteriskFormatter())
 channelViewController.configuration = configuration
+```
+
+```objective-c
+BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] formatter:[AsteriskFormatter new]]; 
+channelViewController.configuration = configuration;
 ```
 
 ## In-app notifications coordinator formatter
@@ -114,7 +115,7 @@ The following snippets of code will show how to setup the [InAppNotificationsCoo
 
 ```swift
 let formatter = AsteriskFormatter()
-BandyerSDK.instance().notificationsCoordinator?.formatter = formatter
+BandyerSDK.instance.notificationsCoordinator?.formatter = formatter
 ```
 
 ```objective-c
@@ -126,11 +127,11 @@ BandyerSDK.instance.notificationsCoordinator.formatter = formatter;
 [call-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html
 [channel-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
 [stringForObjectValue-doc-ref]: https://developer.apple.com/documentation/foundation/nsformatter/1415993-stringforobjectvalue 
-[user-details-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKUserDetails.html
+[user-details-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/UserDetails.html
 [call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
 [call-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
 [channel-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
 [customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [customizing-user-information-guide-fetching-info-section]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information#fetching-user-information
-[user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKUserDetailsProvider.html
+[user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
 [in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
