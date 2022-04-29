@@ -154,7 +154,7 @@ class MyViewController: UIViewController {
     [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
     	if (error != nil) 
     	{
-    		NSLog(@"An error occurred while presenting the call interface %@", error);
+    	    NSLog(@"An error occurred while presenting the call interface %@", error);
     	}
     }];
 }
