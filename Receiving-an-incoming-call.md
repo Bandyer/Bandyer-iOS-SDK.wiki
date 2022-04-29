@@ -1,7 +1,8 @@
-This guide will show you how to handle incoming calls and how to show the Kaleyra Video call UI in your app for the Kaleyra Video iOS SDK 2.0 version. If you are looking for the 1.x guide please take a look [here][receiving-an-incoming-call-guide-1.x]
+This guide will show you how to handle incoming calls and how to show the Kaleyra Video call UI in your app for the Kaleyra Video iOS SDK 3.0 version. If you are looking for the 2.x guide please take a look [here][receiving-an-incoming-call-guide-2.x]
 
 ## Table of contents
 - [Overview](#overview)
+- [Incoming call observer](#incoming-call-observer)
 - [The HandleIncomingCallIntent](#the-handleincomingcallintent)
 - [The CallWindow](#the-callwindow)
 - [CallKit](#CallKit)
@@ -11,19 +12,67 @@ This guide will show you how to handle incoming calls and how to show the Kaleyr
 
 ## Overview
 
-From now on we are assuming you read the previous guides regarding the call client initialization and its [lifecycle][call-client-lifecycle-guide]. We are also assuming the Bandyer call client is started.
+From now on we are assuming you read the previous guides regarding the call client initialization and its [lifecycle][call-client-lifecycle-guide]. We are also assuming the Kaleyra Video SDK has started connecting.
 
 The steps required to handle an incoming call are the following: 
 
 1. **Register as an observer on the call client**
-1. **Implement the `CallClientObserver` protocol `callClient:didReceiveIncomingCall:` method**
+1. **Implement the `IncomingCallObserver` protocol `callClient:didReceiveIncomingCall:` method**
 1. **Create or retrieve the call window**
 1. **Provide a `HandleIncomingCallIntent` to the call window**
+
+## Incoming call observer
+
+The first thing you must do in order to be notified when an incoming call is received, whether it is received from VoIP notification or from the WebSocket connection, is to register as an [IncomingCallObserver][incoming-call-observer-doc-ref] on the [CallClient][call-client-doc-ref] object. 
+
+```swift
+class MyViewController: UIViewController, IncomingCallObserver {
+	
+    override func viewDidLoad() {
+        super.viewDidLoad()
+	
+        //When the view loads we register as an incoming call observer, in order to receive notifications about incoming calls received and client state changes.
+        BandyerSDK.instance.callClient.addIncomingCall(observer: self, queue: .main)
+    }
+    
+    // MARK: - IncomingCallObserver
+	
+    func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
+        //When the call client notify an incoming call is received we handle it showing the user interface for it, more on this later...
+        handleIncoming(call)
+    }
+}
+```
+
+```objective-c
+@interface MyViewController <BDKIncomingCallObserver>
+@end
+
+@implementation MyViewController
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+
+    //When the view loads we register as an incoming call observer, in order to receive notifications about incoming calls received and client state changes.
+    [BandyerSDK.instance.callClient addIncomingCallObserver:self queue:dispatch_get_main_queue()];
+}
+
+#pragma mark - BDKCallClientObserver 
+
+- (void)callClient:(id <BDKCallClient>)client didReceiveIncomingCall:(id <BDKCall>)call
+{
+    //When the call client notify an incoming call is received we handle it showing the user interface for it, more on this later...
+    [self handleIncomingCall:call];
+}
+
+@end
+```
 
 
 ## The HandleIncomingCallIntent
 
-When making an outgoing call you are required to create an intent that will contain all the information the SDK needs to place the outgoing call. The same is true when you need to handle an incoming call. The Kaleyra Video iOS SDK provides a [HandleIncomingCallIntent][handle-incoming-call-intent-doc-ref] you must instantiate and give to the Call window before the UI can be presented. The difference between a [BDKStartOutgoingCallIntent][start-outgoing-call-intent-doc-ref] and a [BDKIncomingCallHandlingIntent][handle-incoming-call-intent-doc-ref] is that the latter requires you to provide it a `call` [object][call-object-doc-ref]. 
+When making an outgoing call you are required to create an intent that will contain all the information the SDK needs to place the outgoing call. The same is true when you need to handle an incoming call. The Kaleyra Video iOS SDK provides a [HandleIncomingCallIntent][handle-incoming-call-intent-doc-ref] you must instantiate and give to the Call window before the UI can be presented. The difference between a [StartOutgoingCallIntent][start-outgoing-call-intent-doc-ref] and a [IncomingCallHandlingIntent][handle-incoming-call-intent-doc-ref] is that the latter requires you to provide it a `call` [object][call-object-doc-ref]. 
 
 ## The CallWindow
 
@@ -32,7 +81,7 @@ As you might recall from the [Making an outgoing call][making-an-outgoing-call-g
 The code listing below are the same presented in the [Making an outgoing call][making-an-outgoing-call-guide] guide, with some small changes made for handling the incoming call received.
 
 ```swift
-class MyViewController: UIViewController, CallClientObserver {
+class MyViewController: UIViewController, IncomingCallObserver {
 
     //The call window instance must be created only once and kept alive keeping a reference to it
     lazy var callWindow: CallWindow = {
@@ -50,47 +99,42 @@ class MyViewController: UIViewController, CallClientObserver {
     override func viewDidLoad() {
         super.viewDidLoad()
 	
-        //When the view loads we register as a client observer, in order to receive notifications about incoming calls received and client state changes.
-        BandyerSDK.instance().callClient.add(observer: self, queue: .main)
+        //When the view loads we register as an incoming call observer, in order to receive notifications about incoming calls received and client state changes.
+        BandyerSDK.instance.callClient.addIncomingCall(observer: self, queue: .main)
     }
 	
-    public func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
+    func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
 	//When the call client notify an incoming call is received we handle it showing the user interface for it
         handleIncoming(call)
     }
 	
     func handleIncoming(_ call: Call) {
-	//First we create the view controller configuration object
-	let config = CallViewControllerConfiguration()
-	let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
+        guard let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
+            fatalError("The fake file for the file capturer could not be found")
+        }
 
-	guard let path = filePath else {
-	    fatalError("The fake file for the file capturer could not be found")
-	}
+        let config = CallViewControllerConfigurationBuilder()
+            .withFakeCapturerFileURL(URL(fileURLWithPath: filePath))
+            .withCallInfoTitleFormatter(ContactInfoFormatter())
+            .withFeedbackEnabled()
+            .build()
+        
+        callWindow.setConfiguration(config)
 		
-	config.fakeCapturerFileURL = URL(fileURLWithPath:path)
+        //We create the incoming call handling intent
+        let intent = HandleIncomingCallIntent(call: call)
 		
-	//Then we set the configuration object on the call window
-	callWindow.setConfiguration(config)
-		
-	//We create the incoming call handling intent
-	let intent = HandleIncomingCallIntent(call: call)
-		
-	//Finally, we present the call view controller on the window
-    	callWindow.presentCallViewController(for: intent) { error in
+        //Finally, we present the call view controller on the window
+        callWindow.presentCallViewController(for: intent) { error in
             guard let error = error else { return }
-            
-            switch error {
-            case let presentationError as CallPresentationError where presentationError.errorCode == CallPresentationErrorCode.anotherCallOnGoing.rawValue:
-                //Another call is already in progress...
-            default:
-                //Configuration error...
-            }
-    	} 
+        
+            debugPrint("An error occurred while presenting the call interface \(error))    
+    	 } 
     }
 }
 
 extension MyViewController: CallWindowDelegate {
+
     func callWindowDidFinish(_ window: CallWindow) {
         window.isHidden = true
     }
@@ -101,6 +145,9 @@ extension MyViewController: CallWindowDelegate {
 }
 ```
 ```objective-c
+@interface MyViewController <BDKIncomingCallObserver>
+@end
+
 @implementation MyViewController
 
 //The call window instance must be created only once and kept alive keeping a reference to it
@@ -108,17 +155,17 @@ extension MyViewController: CallWindowDelegate {
 {
     if (!_callWindow)
     {
-	if (BDKCallWindow.instance)
-	{
-	    _callWindow = BDKCallWindow.instance;
-	} else
-	{
-	    //This will automatically save the new instance inside BDKCallWindow.instance.
-	    _callWindow = [[BDKCallWindow alloc] init];
+        if (BDKCallWindow.instance)
+        {
+            _callWindow = BDKCallWindow.instance;
+        } else
+        {
+	         //This will automatically save the new instance inside BDKCallWindow.instance.
+            _callWindow = [[BDKCallWindow alloc] init];
         }
-	_callWindow.callDelegate = self;
+        _callWindow.callDelegate = self;
     }
-	
+
     return _callWindow;	
 }
 
@@ -126,8 +173,8 @@ extension MyViewController: CallWindowDelegate {
 {
     [super viewDidLoad];
 
-    //When the view loads we register as a client observer, in order to receive notifications about incoming calls received and client state changes.
-    [BandyerSDK.instance.callClient addObserver:self queue:dispatch_get_main_queue()];
+    //When the view loads we register as an incoming call observer, in order to receive notifications about incoming calls received and client state changes.
+    [BandyerSDK.instance.callClient addIncomingCallObserver:self queue:dispatch_get_main_queue()];
 }
 
 #pragma mark - BDKCallClientObserver 
@@ -141,27 +188,25 @@ extension MyViewController: CallWindowDelegate {
 - (void)handleIncomingCall:(id<BDKCall>)call
 {
     //First we create the view controller configuration object
-    BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-
-    NSURL *url = [NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SIMULATOR MP4 VIDEO" ofType:@"mp4"]];
-    config.fakeCapturerFileURL = url;
+    BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
+        .create()
+        .withFakeCapturerFileURL([NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SampleVideo_640x360_10mb" ofType:@"mp4"]])
+        .withFeedbackEnabled()
+        .withCallInfoTitleFormatter([ContactInfoFormatter new])
+        .build();
     
     //Then we set the configuration object on the call window   
     [self.callWindow setConfiguration:config];
-
+    
     //We create the incoming call handling intent
     BDKHandleIncomingCallIntent* intent = [[BDKHandleIncomingCallIntent alloc] initWithCall:call];
 
     //Finally, we present the call view controller on the window
     [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
-         if ([error.domain isEqualToString:BDKCallPresentationErrorDomain.value] && error.code == BDKCallPresentationErrorCodeAnotherCallOnGoing)
-             {
-                 //Another call is already in progress...
-             }
-             else if (error)
-             {
-                //Configuration error...
-             }
+       if (error != nil) 
+    	{
+    		NSLog(@"An error occurred while presenting the call interface %@", error);
+    	}
     }];
 }
 
@@ -188,7 +233,7 @@ As a side note, if you have enabled [CallKit][callkit-guide] support in the SDK,
 
 ## VoIP notifications
 
-If your app supports VoIP notifications, when an incoming call is received from notifications the call client will call the `CallClientObserver` protocol `callClient:didReceiveIncomingCall:` method as if it where an incoming call received when your app is in foreground.
+If your app supports VoIP notifications, when an incoming call is received from notifications the call client will call the `IncomingCallObserver` protocol `callClient:didReceiveIncomingCall:` method as if it where an incoming call received when your app is in foreground.
 
 ## Where to go from here
 
@@ -201,11 +246,13 @@ You should be now ready to move to more advanced topics, like enabling CallKit s
 - [CallKit][callkit-guide]
 - [VoIP notifications][voip-guide]
 
-[receiving-an-incoming-call-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call-1.x 
+[receiving-an-incoming-call-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call-2.x 
 [call-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
-[handle-incoming-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKHandleIncomingCallIntent.html
-[start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKStartOutgoingCallIntent.html
-[call-object-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCall.html
+[incoming-call-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
+[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClient.html
+[handle-incoming-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/HandleIncomingCallIntent.html
+[start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/StartOutgoingCallIntent.html
+[call-object-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/Call.html
 [making-an-outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [callkit-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
 [voip-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
