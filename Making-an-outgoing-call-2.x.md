@@ -263,15 +263,15 @@ The next guide [Receiving an incoming call][incoming-call-guide] will show you h
 
 [making-an-outgoing-call-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call-1.x
 [call-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
-[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClient.html
-[start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKStartOutgoingCallIntent.html
-[audio-video-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo  
-[audio-upgradable-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioUpgradable
-[audio-only-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioOnly
-[call-options-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallOptions.html
-[call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
-[call-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html
-[call-window-delegate-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallWindowDelegate.html
+[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/BDKCallClient.html
+[start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKStartOutgoingCallIntent.html
+[audio-video-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo  
+[audio-upgradable-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioUpgradable
+[audio-only-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioOnly
+[call-options-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKCallOptions.html
+[call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/CallWindow.html
+[call-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKCallViewController.html
+[call-window-delegate-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/CallWindowDelegate.html
 [incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
 [customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [objc-sample-apps]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
