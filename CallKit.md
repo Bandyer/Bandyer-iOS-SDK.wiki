@@ -1,16 +1,15 @@
 The Kaleyra Video iOS SDK has built-in support for [CallKit][callkit-doc-ref] framework. The SDK leverages the power of [CallKit][callkit-doc-ref] framework allowing your app to seamlessly integrate with the iOS call system. The SDK will take care of interfacing with [CallKit][callkit-doc-ref] framework without you to know how it works or that it exists at all. Well, sort of... there are a few caveats that must be taken into account.
 
+This guide is meant for the 3.0 SDK version. If you need the guide for a previous SDK version, please take a look at this [guide][callkit-guide-2.x] instead.
+
 ## Table of Contents:
 
 - [Requirements](#requirements)
 - [Application Setup](#application-setup)
     - [App background modes](#app-background-modes)
-    - [Linking CallKit](#linking-callkit)
     - [Disabling CallKit for China AppStore](#disabling-callkit-for-china-appstore)
     - [App review rejection](#app-review-rejection)
 - [SDK Configuration](#sdk-configuration)
-	- [PKPushRegistryDelegate](#PKPushRegistryDelegate)
-	- [Localized App Name](#localized-app-name)
 	- [App Icon](#app-icon)
 	- [Custom ringtone](#custom-ringtone)
 	- [Contact Handles](#contact-handles)
@@ -78,15 +77,23 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config = BDKConfig()
+        let config: Config
 
         if let regionCode = Locale.current.regionCode, regionCode.lowercased() == "cn" {
-            config.isCallKitEnabled = false
+            config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+					        .callKit { callkit in
+					                   callkit.disabled()
+					        }
+					        .build()
         } else {
-            config.isCallKitEnabled = true
+            config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+					        .callKit { callkit in
+					                   callkit.enabled()
+					        }
+					        .build()
         }
 
-        BandyerSDK.instance().initialize(withApplicationId: "mAppId_31f6da9f24c1c7s01bd2c66a", config: config)
+        BandyerSDK.instance.configure(config)
 
         return true
     }
@@ -104,16 +111,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BDKConfig *config = [BDKConfig new];
+    BDKConfig *config;
     if ([[NSLocale.currentLocale.countryCode lowercaseString] isEqualToString:@"cn"])
     {
-        config.callKitEnabled = NO;
+		config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                      .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                                                  callkit.disabled();
+                                      })
+                                      .build();
     } else
     {
-        config.callKitEnabled = YES;
+		config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                      .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                                                  callkit.enabled();
+                                      })
+                                      .build();
     }
 
-    [BandyerSDK.instance initializeWithApplicationId:@"APP ID HERE" config:config];
+    [BandyerSDK.instance configure:config];
 
     return YES;
 }
@@ -144,43 +159,18 @@ Let's pretend, we are configuring the Kaleyra Video iOS SDK in the application's
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    let config = Config()
-    config.environment = .production
+    let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+					        .callKit { callkit in
+					                   callkit.enabled { providerBuilder in
+					                                      providerBuilder.supportedHandles([.generic])
+					                                                     .ringtoneSound("ringtone.mp3")
+					                                                     .icon(UIImage(named: "callkit-icon")!)
+					                   }
+					        }
+					        .build()
         
-    //On iOS 10 and above this statement is not needed, the default configuration object
-    //enables CallKit by default, it is here for completeness sake
-    config.isCallKitEnabled = true
-        
-    //The following statement is going to change the name of the app that is going to be shown by the system call UI.
-    //If you don't set this value during the configuration, the SDK will look for to the value of the
-    //CFBundleDisplayName key (or the CFBundleName, if the former is not available) found in your App Info.plist
-        
-    config.nativeUILocalizedName = "My wonderful app"
-        
-    //The following statement is going to change the ringtone used by the system call UI when an incoming call
-    //is received. You should provide the name of the sound resource in the app bundle that is going to be used as
-    //ringtone. If you don't set this value, the SDK will use the default system ringtone.
-        
-    config.nativeUIRingToneSound = @"MyRingtoneSound";
-        
-    //The following statements are going to change the app icon shown in the system call UI. When the user answers
-    //a call from the lock screen or when the app is not in foreground and a call is in progress, the system
-    //presents the system call UI to the end user. One of the buttons gives the user the ability to get back into your
-    //app. The following statements allows you to change that icon.
-    //Beware, the configuration object property expects the image as an NSData object. You must provide a side
-    //length 40 points square png image.
-    //It is highly recommended to set this property, otherwise a "question mark" icon placeholder is used instead.
-        
-    let callKitIcon = UIImage(named: "callkit-icon")
-    config.nativeUITemplateIconImageData = callKitIcon?.pngData()
+    BandyerSDK.instance.configure(config)
 
-    //The following statement is going to tell CallKit the app supports email address as handles for contacts
-    //For a complete list of handle types see https://developer.apple.com/documentation/callkit/cxhandle/handletype
-    let handleTypes: Set<NSNumber> = [NSNumber(value: CXHandle.HandleType.emailAddress.rawValue)]
-    config.supportedHandleTypes = handleTypes
-
-    BandyerSDK.instance().initialize(withApplicationId: "YOUR_APP_ID", config: config)
-                
     return true
 }
 ```
@@ -188,145 +178,21 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BDKConfig *config = [BDKConfig new];
-    config.environment = BDKEnvironment.production;
-
-    //On iOS 10 and above this statement is not needed, the default configuration object
-    //enables CallKit by default, it is here for completeness sake    
-    config.callKitEnabled = YES;
-    
-    //The following statement is going to change the name of the app that is going to be shown by the system call UI.
-    //If you don't set this value during the configuration, the SDK will look for to the value of the 
-    //CFBundleDisplayName key (or the CFBundleName, if the former is not available) found in your App Info.plist 
-    config.nativeUILocalizedName = @"My wonderful app";
-
-    //The following statement is going to change the ringtone used by the system call UI when an incoming call
-    //is received. You should provide the name of the sound resource in the app bundle that is going to be used as 
-    //ringtone. If you don't set this value, the SDK will use the default system ringtone.
-    config.nativeUIRingToneSound = @"MyRingtoneSound";
-
-    //The following statements are going to change the app icon shown in the system call UI. When the user answers
-    //a call from the lock screen or when the app is not in foreground and a call is in progress, the system 
-    //presents the system call UI to the end user. One of the buttons gives the user the ability to get back into your
-    //app. The following statements allows you to change that icon.
-    //Beware, the configuration object property expects the image as an NSData object. You must provide a side 
-    //length 40 points square png image.
-    //It is highly recommended to set this property, otherwise a "question mark" icon placeholder is used instead.
-    UIImage *callKitIconImage = [UIImage imageNamed:@"callkit_icon"];
-    config.nativeUITemplateIconImageData = UIImagePNGRepresentation(callKitIconImage);
-
-    //The following statement is going to tell CallKit the app supports email address as handles for contacts
-    //For a complete list of handle types see https://developer.apple.com/documentation/callkit/cxhandletype?language=objc
-    config.supportedHandleTypes = [NSSet setWithObject:@(CXHandleTypeEmailAddress)];
-
-    [BandyerSDK.instance initializeWithApplicationId:APP_ID config:config];
+	BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                     .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                            callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
+                                                                provider.ringtoneSound(@"my ringtone.mp3")
+                                                                        .iconImage([UIImage imageNamed:@"callkit-icon"])
+                                                                        .supportedHandles(@[@(CXHandleTypePhoneNumber), @(CXHandleTypeEmailAddress)]);
+                             });
+                     })
+                     .build();
+                                      
+    [BandyerSDK.instance configure:config];
 
     return YES;
 }
-
 ```
-
-### PKPushRegistryDelegate
-
-You must provide a `PKPushRegistryDelegate` protocol implementation to the Kaleyra Video config object when CallKit is enabled. You must provide this object regardless of whether you plan to support VoIP notifications or not in your app. If you don't plan to support VoIP notifications in your app, you can provide an object conforming to the `PKPushRegistryDelegate` protocol with an empty implementation of the protocol's required method.
-For further information take a look at our [VoIP notifications guide][voip-notifications-guide] where we will explain you how VoIP notifications can be integrated in your app.
-> Beware, if you don't provide a `PKPushRegistryDelegate` protocol implementation the Kaleyra Video iOS SDK will raise an exception.
-
-Here you'll find some snippets of code showing you how the `PKPushRegistryDelegate` protocol implementation must be provided to the Kaleyra Video SDK:
-
-```swift
-import Foundation
-import UIKit
-import PushKit
-import CallKit
-import Bandyer
-
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
-
-    var window: UIWindow?
-
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config = Config()
-        config.isCallKitEnabled = true
-        config.pushRegistryDelegate = self
-
-        BandyerSDK.instance().initialize(withApplicationId: "PUT YOUR APP ID HERE", config: config)
-
-        return true
-    }
-}
-
-extension AppDelegate: PKPushRegistryDelegate {
-
-    func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
-        guard let token = pushCredentials.tokenAsString else { return }
-        
-        debugPrint("Push credentials updated \(token), you should send them to your backend system")
-    }
-}
-```
-
-```objective-c
-#import "AppDelegate.h"
-
-#import <Bandyer/Bandyer.h>
-#import <PushKit/PushKit.h>
-#import <CallKit/CallKit.h>
-
-@interface AppDelegate () <PKPushRegistryDelegate>
-@end
-
-@implementation AppDelegate
-
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    BDKConfig *config = [BDKConfig new];
-    config.callKitEnabled = YES;
-    config.pushRegistryDelegate = self;
-    
-    // Here you should put any other configuration options for the Kaleyra Video SDK
-
-    [BandyerSDK.instance initializeWithApplicationId:@"PUT YOUR APP ID HERE" config:config];
-
-    return YES;
-}
-
-- (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
-{
-    NSLog(@"Updated push credentials %@", pushCredentials.token);
-}
-
-``` 
-
-### Localized App Name
-
-In order to show a localized application name in the system UI, you should provide a value to the "nativeUILocalizedName" property of the Kaleyra Video iOS SDK config object. For example if you provide "My Wonderful App" to that property like in the following code:
-
-```swift
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
-    [...]
-    
-    config.nativeUILocalizedName = "My Wonderful App"
-    
-    [...] 
-}
-```
-
-```objective-c
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    [...]
-
-    config.nativeUILocalizedName = @"My Wonderful App";
-
-    [...]   
-}
-``` 
-
-When an incoming call or an outgoing call is in progress the system UI will be presented like this:
-
-![CallKit Localized App Name](img/callkit-configuration-localized-app-name.png)
 
 ### App Icon
 
@@ -337,28 +203,39 @@ When a call is in progress and the system UI is presented, the user has the abil
 If you want to show an icon for that button, you must tell the Kaleyra Video iOS SDK which image must be shown, like so:
 
 ```swift
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
-    [...]
-    
-    let callKitIcon = UIImage(named: "callkit-icon")
-    config.nativeUITemplateIconImageData = callKitIcon?.pngData()
-    
-    [...] 
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+					        .callKit { callkit in
+					                   callkit.enabled { providerBuilder in
+					                                      providerBuilder.icon(UIImage(named: "callkit-icon")!)
+					                   }
+					        }
+					        .build()
+        
+    BandyerSDK.instance.configure(config)
+
+    return true
 }
 ```
+
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    [...]
+	BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                     .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                            callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
+                                                                provider.iconImage([UIImage imageNamed:@"callkit-icon"])
+                             });
+                     })
+                     .build();
+                                      
+    [BandyerSDK.instance configure:config];
 
-    UIImage *callKitIconImage = [UIImage imageNamed:@"callkit-icon"];
-    config.nativeUITemplateIconImageData = UIImagePNGRepresentation(callKitIconImage);
-
-    [...]   
+    return YES;
 }
 ```
 
-> Beware you must provide the raw png data of a 40 points square image. The alpha channel of the image will be used to create a white mask for the native system UI. For more info head over to https://developer.apple.com/documentation/callkit/cxproviderconfiguration/2274376-icontemplateimagedata.
+> Beware you must provide a png image 40x40 points. The alpha channel of the image will be used to create a white mask for the native system UI. For more info head over to https://developer.apple.com/documentation/callkit/cxproviderconfiguration/2274376-icontemplateimagedata.
 
 This is the final result when an icon is provided:
 
@@ -369,28 +246,41 @@ This is the final result when an icon is provided:
 When an incoming call is received CallKit will play the default system ringtone based on user preferences on the device. If you want to play a different ringtone anytime an incoming call is received you can do so providing the name of the file to reproduce found in your Application Main Bundle.
 
 ```swift
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {       
-    [...]
-    
-    config.nativeUIRingToneSound = "MyRingtoneSound"
-    
-    [...] 
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+					        .callKit { callkit in
+					                   callkit.enabled { providerBuilder in
+					                                      providerBuilder.ringtoneSound("ringtone.mp3")
+					                   }
+					        }
+					        .build()
+        
+    BandyerSDK.instance.configure(config)
+
+    return true
 }
 ```
+
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    [...]
+	BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                     .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                            callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
+                                                                provider.ringtoneSound(@"my ringtone.mp3")
+                             });
+                     })
+                     .build();
+                                      
+    [BandyerSDK.instance configure:config];
 
-    config.nativeUIRingToneSound = @"MyRingtoneSound";
-
-    [...]   
+    return YES;
 }
-``` 
+```
 
 ### Contact Handles
 
-Kaleyra Video SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Kaleyra Video platform through hers/his "user alias", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information on the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias". This holds also true for [CallKit][callkit-doc-ref]. Whenever the system call UI is presented to the end-user, we must provide it an handle object that has the purpose (in CallKit land) of identifying a contact in the end-user's address book.
+Kaleyra Video SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Kaleyra Video platform through hers/his "userId", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information on the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias". This holds also true for [CallKit][callkit-doc-ref]. Whenever the system call UI is presented to the end-user, we must provide it an handle object that has the purpose (in CallKit land) of identifying a contact in the end-user's address book.
 
 The following image will show how the system looks like if you don't provide an handle provider to the SDK
 
@@ -441,34 +331,25 @@ extension AppDelegate {
         //The code below will handle the siri intent received from the system and it will hand it to the call view controller
         //if the controller is presented
 
-        if #available(iOS 13.0, *) {
-            guard let callController = callWindow?.rootViewController as? CallViewController else {
+        guard let siriIntent = userActivity.interaction?.intent else {
                 return false
-            }
-            
-            if let startCallIntent = userActivity.interaction?.intent as? INStartCallIntent {
-				callController.handle(startCallIntent: callIntent)
-				return true
-            } 
-            
-            if let videoCallIntent = userActivity.interaction?.intent as? INStartVideoCallIntent {
-				callController.handle(startVideoCallIntent: videoCallIntent)
-				return true
-            }
-            
-            return false
-        } else {
-            guard let videoCallIntent = userActivity.interaction?.intent as? INStartVideoCallIntent else {
-                return false
-            }
-            guard let callController = callWindow?.rootViewController as? CallViewController else {
-                return false
-            }
-
-            callController.handle(startVideoCallIntent: videoCallIntent)
-            return true
         }
-    }
+
+        guard let window = CallWindow.instance else {
+            return false
+        }
+
+        if #available(iOS 13.0, *) {
+            if let startCallIntent = siriIntent as? INStartCallIntent {
+                window.handle(startCallIntent: startCallIntent)
+                return true
+            }
+        }
+
+        if let videoCallIntent = siriIntent as? INStartVideoCallIntent {
+            window.handle(startVideoCallIntent: videoCallIntent)
+            return true
+       }
 }
 ```
 
@@ -532,19 +413,36 @@ extension AppDelegate {
 
 ## Opt-out CallKit
 
-If you choose to opt-out CallKit altoghether, you can do so telling the Kaleyra Video SDK to not use CallKit during the SDK initialization. The "callKitEnabled" property on [Config][bdkconfig-doc-ref] class serves this purpose.
+If you choose to opt-out CallKit altoghether, you can do so telling the Kaleyra Video SDK to not use CallKit during the SDK initialization. 
+
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+					        .callKit { callkit in
+					                   callkit.disabled()
+					        }
+					        .build()
+        
+    BandyerSDK.instance.configure(config)
+
+    return true
+}
+```
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    config.callKitEnabled = NO;
+	BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                     .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                            callkit.disabled()
+                     })
+                     .build();
+                                      
+    [BandyerSDK.instance configure:config];
+
+    return YES;
 }
 ```
-```swift
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    config.isCallKitEnabled = false
-}
-```  
 
 ## Sample apps
 
@@ -552,20 +450,21 @@ We created two sample apps, one in [objective-c][objective-c-sample] and one in 
 
 ## Where to go from here
 
-Now that you have configured your app to handle CallKit you should take a look at our VoIP notifications guide which will show you how to integrate VoIP nofications enabling your app to receive calls even when the app is suspended or in background. 
+Now that you have configured your app to handle CallKit you should take a look at our [VoIP notifications guide][voip-notifications-guide] which will show you how to integrate VoIP nofications enabling your app to receive calls even when the app is suspended or in background. 
 
 ## What's next
 
 * [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
 
+[callkit-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit-2.x
 [callkit-doc-ref]: https://developer.apple.com/documentation/callkit
 [voip-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
 [cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
 [instartvideocallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartvideocallintent
 [instartcallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartcallintent
-[bdkconfig-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html
+[config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Config.html
 [objective-c-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
 [customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
-[user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKUserDetailsProvider.html
+[user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
