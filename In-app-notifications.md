@@ -1,5 +1,5 @@
-Starting from 1.5.0 version the BandyerSDK offers a component, namely [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref], handling the lifecycle of in-app notifications. 
-If you are using an earlier BandyerSDK version you should take a look at the [In-app message notifications guide][in-app-message-notifications-guide] instead.
+Starting from 1.5.0 version the Kaleyra Video offers a component, namely [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref], handling the lifecycle of in-app notifications.
+This guide is meant for Kaleyra Video 3.0 version. If you are using a 2.x version please take a look this [guide][in-app-notifications-guide-2.x] instead.
 
 ## Table of contents
 
@@ -14,8 +14,6 @@ If you are using an earlier BandyerSDK version you should take a look at the [In
 The [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref] component is responsible for managing when in-app notifications should be displayed, where the should appear on screen and respond to user interaction. It provides a convenient API you can use to be notified when a user interacts with one in-app notification. [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref] clients are responsible for enabling or disabling in-app notifications, they are also responsible for updating the user interface of their app, navigating the user to the Bandyer provided app screens when the user interacts with any in-app notification. 
 We will guide you through all the steps required to integrate Bandyer in-app notifications in your app in a moment, but first let us point out what in-app notifications are not. In-app notifications are not a replacement for standard push notifications, nor they are related whatsoever.
 
-The [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref] replaces the [MessageNotificationController][message-notification-controller-doc-ref], if you are upgrading from 1.4.0 version or lower you should take a look at the migration guide showing you how to replace the old [MessageNotificationController][message-notification-controller-doc-ref] with the new [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref].
-
 ## Start / Stop
 
 In order to start showing in-app notifications to users, the [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref] must be started. You can retrieve an [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref] instance from the BandyerSDK singleton instance, then you can start it calling the `start` method. We strongly suggest you to do it in one of your main view controllers after the user as signed-in.
@@ -28,9 +26,9 @@ class MyViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        BandyerSDK.instance().notificationsCoordinator?.chatListener = self
-        BandyerSDK.instance().notificationsCoordinator?.fileShareListener = self
-        BandyerSDK.instance().notificationsCoordinator?.start()
+        BandyerSDK.instance.notificationsCoordinator?.chatListener = self
+        BandyerSDK.instance.notificationsCoordinator?.fileShareListener = self
+        BandyerSDK.instance.notificationsCoordinator?.start()
     }
 }
 ```
@@ -56,6 +54,7 @@ Don't forget to stop the [InAppNotificationsCoordinator][in-app-notifications-co
 
 ```swift
 class MyViewController: UIViewController {
+
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         
@@ -85,6 +84,7 @@ The following snippets of code will show you how to respond to a chat notificati
 
 ```swift
 extension MyViewController: InAppChatNotificationTouchListener {
+
     func onTouch(_ notification: ChatNotification) {
         if presentedViewController is ChannelViewController {
             presentedViewController?.dismiss(animated: true) { [weak self] in
@@ -172,11 +172,10 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 
 - [Customizing the user information][customizing-user-info-guide]
 
-[in-app-message-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications
-[in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
-[message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/MessageNotificationController.html
-[in-app-chat-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppChatNotificationTouchListener.html 
-[in-app-fileshare-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppFileShareNotificationTouchListener.html 
+[in-app-notifications-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications-2.x
+[in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppNotificationsCoordinator.html
+[in-app-chat-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppChatNotificationTouchListener.html
+[in-app-fileshare-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/InAppFileShareNotificationTouchListener.html
 [channel-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
 [call-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html
 [open-chat-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-Chat
