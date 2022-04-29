@@ -58,7 +58,7 @@ class MyViewController: UIViewController, IncomingCallObserver {
     [BandyerSDK.instance.callClient addIncomingCallObserver:self queue:dispatch_get_main_queue()];
 }
 
-#pragma mark - BDKCallClientObserver 
+#pragma mark - BDKIncomingCallObserver
 
 - (void)callClient:(id <BDKCallClient>)client didReceiveIncomingCall:(id <BDKCall>)call
 {
@@ -129,7 +129,7 @@ class MyViewController: UIViewController, IncomingCallObserver {
             guard let error = error else { return }
         
             debugPrint("An error occurred while presenting the call interface \(error))    
-    	 } 
+    	} 
     }
 }
 
@@ -177,7 +177,7 @@ extension MyViewController: CallWindowDelegate {
     [BandyerSDK.instance.callClient addIncomingCallObserver:self queue:dispatch_get_main_queue()];
 }
 
-#pragma mark - BDKCallClientObserver 
+#pragma mark - BDKIncomingCallObserver 
 
 - (void)callClient:(id <BDKCallClient>)client didReceiveIncomingCall:(id <BDKCall>)call
 {
@@ -203,9 +203,9 @@ extension MyViewController: CallWindowDelegate {
 
     //Finally, we present the call view controller on the window
     [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
-       if (error != nil) 
+        if (error != nil) 
     	{
-    		NSLog(@"An error occurred while presenting the call interface %@", error);
+    	    NSLog(@"An error occurred while presenting the call interface %@", error);
     	}
     }];
 }
