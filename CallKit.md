@@ -114,18 +114,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     BDKConfig *config;
     if ([[NSLocale.currentLocale.countryCode lowercaseString] isEqualToString:@"cn"])
     {
-		config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
-                                      .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
-                                                  callkit.disabled();
-                                      })
-                                      .build();
+	config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                 .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                                            callkit.disabled();
+                                 })
+                                 .build();
     } else
     {
-		config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
-                                      .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
-                                                  callkit.enabled();
-                                      })
-                                      .build();
+	config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                 .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                                            callkit.enabled();
+                                 })
+                                 .build();
     }
 
     [BandyerSDK.instance configure:config];
@@ -160,14 +160,14 @@ Let's pretend, we are configuring the Kaleyra Video iOS SDK in the application's
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
-					        .callKit { callkit in
-					                   callkit.enabled { providerBuilder in
-					                                      providerBuilder.supportedHandles([.generic])
-					                                                     .ringtoneSound("ringtone.mp3")
-					                                                     .icon(UIImage(named: "callkit-icon")!)
-					                   }
-					        }
-					        .build()
+                                   .callKit { callkit in
+					      callkit.enabled { providerBuilder in
+					                        providerBuilder.supportedHandles([.generic])
+					                                       .ringtoneSound("ringtone.mp3")
+					                                       .icon(UIImage(named: "callkit-icon")!)
+					      }
+				   }
+		                   .build()
         
     BandyerSDK.instance.configure(config)
 
@@ -178,16 +178,16 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
-                     .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
-                            callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                                              callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
                                                                 provider.ringtoneSound(@"my ringtone.mp3")
                                                                         .iconImage([UIImage imageNamed:@"callkit-icon"])
                                                                         .supportedHandles(@[@(CXHandleTypePhoneNumber), @(CXHandleTypeEmailAddress)]);
-                             });
-                     })
-                     .build();
-                                      
+                                                                });
+                                        })
+                                        .build();
+                  
     [BandyerSDK.instance configure:config];
 
     return YES;
@@ -205,12 +205,12 @@ If you want to show an icon for that button, you must tell the Kaleyra Video iOS
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
-					        .callKit { callkit in
-					                   callkit.enabled { providerBuilder in
-					                                      providerBuilder.icon(UIImage(named: "callkit-icon")!)
-					                   }
-					        }
-					        .build()
+			           .callKit { callkit in
+					      callkit.enabled { providerBuilder in
+					                        providerBuilder.icon(UIImage(named: "callkit-icon")!)
+					      }
+		                   }
+			           .build()
         
     BandyerSDK.instance.configure(config)
 
@@ -221,13 +221,13 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
-                     .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
-                            callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                                                 callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
                                                                 provider.iconImage([UIImage imageNamed:@"callkit-icon"])
-                             });
-                     })
-                     .build();
+                                                 });
+                                        })
+                                        .build();
                                       
     [BandyerSDK.instance configure:config];
 
@@ -248,12 +248,12 @@ When an incoming call is received CallKit will play the default system ringtone 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
-					        .callKit { callkit in
-					                   callkit.enabled { providerBuilder in
-					                                      providerBuilder.ringtoneSound("ringtone.mp3")
-					                   }
-					        }
-					        .build()
+		                   .callKit { callkit in
+					      callkit.enabled { providerBuilder in
+					                        providerBuilder.ringtoneSound("ringtone.mp3")
+					      }
+			           }
+			           .build()
         
     BandyerSDK.instance.configure(config)
 
@@ -264,13 +264,13 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
-                     .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
-                            callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                                                  callkit.enabledWithConfiguration(^(BDKCallKitProviderConfigurationBuilder * provider {
                                                                 provider.ringtoneSound(@"my ringtone.mp3")
-                             });
-                     })
-                     .build();
+                                                  });
+                                        })
+                                        .build();
                                       
     [BandyerSDK.instance configure:config];
 
@@ -327,29 +327,30 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 extension AppDelegate {
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
-        //When System call ui is shown to the user, it will show a "video" button if the call supports it.
-        //The code below will handle the siri intent received from the system and it will hand it to the call view controller
-        //if the controller is presented
+     //When System call ui is shown to the user, it will show a "video" button if the call supports it.
+     //The code below will handle the siri intent received from the system and it will hand it to the call view controller
+     //if the controller is presented
 
-        guard let siriIntent = userActivity.interaction?.intent else {
-                return false
-        }
+     guard let siriIntent = userActivity.interaction?.intent else {
+         return false
+     }
 
-        guard let window = CallWindow.instance else {
-            return false
-        }
+     guard let window = CallWindow.instance else {
+         return false
+     }
 
-        if #available(iOS 13.0, *) {
-            if let startCallIntent = siriIntent as? INStartCallIntent {
-                window.handle(startCallIntent: startCallIntent)
-                return true
-            }
-        }
+     if #available(iOS 13.0, *) {
+         if let startCallIntent = siriIntent as? INStartCallIntent {
+              window.handle(startCallIntent: startCallIntent)
+              return true
+         }
+     }
 
-        if let videoCallIntent = siriIntent as? INStartVideoCallIntent {
-            window.handle(startVideoCallIntent: videoCallIntent)
-            return true
-       }
+     if let videoCallIntent = siriIntent as? INStartVideoCallIntent {
+          window.handle(startVideoCallIntent: videoCallIntent)
+          return true
+     }
+     return false
 }
 ```
 
@@ -418,10 +419,10 @@ If you choose to opt-out CallKit altoghether, you can do so telling the Kaleyra 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
-					        .callKit { callkit in
-					                   callkit.disabled()
-					        }
-					        .build()
+			           .callKit { callkit in
+					      callkit.disabled()
+			           }
+			           .build()
         
     BandyerSDK.instance.configure(config)
 
@@ -432,11 +433,11 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
-                     .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
-                            callkit.disabled()
-                     })
-                     .build();
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .callKit(^(BDKCallKitConfigurationBuilder * callkit) {
+                                                   callkit.disabled()
+                                        })
+                                        .build();
                                       
     [BandyerSDK.instance configure:config];
 
