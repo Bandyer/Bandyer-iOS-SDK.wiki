@@ -203,9 +203,9 @@ You should be now ready to move to more advanced topics, like enabling CallKit s
 
 [receiving-an-incoming-call-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call-1.x 
 [call-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
-[handle-incoming-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKHandleIncomingCallIntent.html
-[start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKStartOutgoingCallIntent.html
-[call-object-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCall.html
+[handle-incoming-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKHandleIncomingCallIntent.html
+[start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKStartOutgoingCallIntent.html
+[call-object-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/BDKCall.html
 [making-an-outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [callkit-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
 [voip-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
