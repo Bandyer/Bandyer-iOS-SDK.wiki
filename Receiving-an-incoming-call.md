@@ -109,7 +109,7 @@ class MyViewController: UIViewController, IncomingCallObserver {
     }
 	
     func handleIncoming(_ call: Call) {
-        guard let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
+        guard let filePath = Bundle.main.path(forResource: "SAMPLE VIDEO URL", ofType: "mp4") else {
             fatalError("The fake file for the file capturer could not be found")
         }
 
@@ -128,7 +128,7 @@ class MyViewController: UIViewController, IncomingCallObserver {
         callWindow.presentCallViewController(for: intent) { error in
             guard let error = error else { return }
         
-            debugPrint("An error occurred while presenting the call interface \(error))    
+            debugPrint("An error occurred while presenting the call interface \(error)")    
     	} 
     }
 }
@@ -190,7 +190,7 @@ extension MyViewController: CallWindowDelegate {
     //First we create the view controller configuration object
     BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
         .create()
-        .withFakeCapturerFileURL([NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SampleVideo_640x360_10mb" ofType:@"mp4"]])
+        .withFakeCapturerFileURL([NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SAMPLE VIDEO URL" ofType:@"mp4"]])
         .withFeedbackEnabled()
         .withCallInfoTitleFormatter([ContactInfoFormatter new])
         .build();
