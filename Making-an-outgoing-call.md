@@ -9,8 +9,8 @@ This guide will show you how to make an outgoing call and how to present the cal
 
 ## Overview
 
-Making an outgoing call with the Kaleyra Video iOS SDK it's a simple and straightforward process. It requires you to do make few simple steps in your code to setup the call and Bandyer will take care of the rest.
-From now on we are assuming you read the previous guides regarding the [call client initialization and its life cycle][call-client-lifecycle-guide]. We are also assuming the Bandyer [call client][call-client-doc-ref] is started.
+Making an outgoing call with the Kaleyra Video iOS SDK it's a simple and straightforward process. It requires you to do make few simple steps in your code to setup the call and the SDK will take care of the rest.
+From now on we are assuming you read the previous guides regarding the [call client initialization and its life cycle][call-client-lifecycle-guide]. We are also assuming the Kaleyra Video SDK has connected.
 
 The steps required to place an outgoing call are the following: 
 
@@ -21,7 +21,7 @@ The steps required to place an outgoing call are the following:
 
 ## The StartOutgoingCallIntent
 
-In order to tell the SDK who you want to call you must create a [StartOutgoingCallIntent][start-outgoing-call-intent-doc-ref]. You must provide this object the user aliases for the users you want to call, along with the options for the call that will take place. The most notable option you can provide to the Kaleyra Video iOS SDK is the type of call you want to make. 
+In order to tell the SDK who you want to call you must create a [StartOutgoingCallIntent][start-outgoing-call-intent-doc-ref]. You must provide this object the user ids for the users you want to call, along with the options for the call that will take place. The most notable option you can provide to the Kaleyra Video iOS SDK is the type of call you want to make. 
 
 There are three call types supported:
 
@@ -74,18 +74,18 @@ class MyViewController: UIViewController {
     //The call window instance must be created only once and kept alive keeping a reference to it
     lazy var callWindow: CallWindow = {
     	var window: CallWindow
-		if CallWindow.instance != nil {
-		    window = CallWindow.instance!
-		} else {
-		    window = CallWindow()
-		}
+        if CallWindow.instance != nil {
+            window = CallWindow.instance!
+        } else {
+            window = CallWindow()
+        }
 
-		window.callDelegate = self
-		return window
+        window.callDelegate = self
+        return window
     }()
 	
     func startOutgoingCall(callees: [String]) {
-		guard let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
+	guard let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
             fatalError("The fake file for the file capturer could not be found")
         }
 
@@ -97,16 +97,16 @@ class MyViewController: UIViewController {
         
         callWindow.setConfiguration(config)
 		
-		//We create the call intent
-		let intent = StartOutgoingCallIntent(callees: callees,
-	                                             options: .init(callType: .audioVideo))
-		
-		//Finally, we present the call view controller on the window
-		callWindow.presentCallViewController(for: intent) { error in
-	        guard let error = error else { return }
+	//We create the call intent
+	let intent = StartOutgoingCallIntent(callees: callees,
+	                                     options: .init(callType: .audioVideo))
+
+	//Finally, we present the call view controller on the window
+	callWindow.presentCallViewController(for: intent) { error in
+	    guard let error = error else { return }
 	        
-	        debugPrint("An error occurred while presenting the call interface \(error))
-	    }
+	    debugPrint("An error occurred while presenting the call interface \(error))
+	}
     }
 }
 ```
@@ -118,16 +118,16 @@ class MyViewController: UIViewController {
 {
     if (!_callWindow)
     {
-		if (BDKCallWindow.instance)
-		{
-			_callWindow = BDKCallWindow.instance;
-		} else
-		{
-			//This will automatically save the new instance inside BDKCallWindow.instance.
-			_callWindow = [[BDKCallWindow alloc] init];
-		}
+	if (BDKCallWindow.instance)
+	{
+	    _callWindow = BDKCallWindow.instance;
+	} else
+        {
+	    //This will automatically save the new instance inside BDKCallWindow.instance.
+	    _callWindow = [[BDKCallWindow alloc] init];
+	}
 		
-		_callWindow.callDelegate = self;
+	_callWindow.callDelegate = self;
     }
 
     return _callWindow;	
@@ -136,7 +136,7 @@ class MyViewController: UIViewController {
 - (void)startOutgoingCall:(NSArray<NSString *>*)callees
 {
     //First we create the view controller configuration object
-	BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
+    BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
         .create()
         .withFakeCapturerFileURL([NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SampleVideo_640x360_10mb" ofType:@"mp4"]])
         .withFeedbackEnabled()
@@ -171,19 +171,19 @@ class MyViewController: UIViewController {
 
     //The call window instance must be created only once and kept alive keeping a reference to it
     lazy var callWindow: CallWindow = {
-		var window: CallWindow
-		if CallWindow.instance != nil {
-			window = CallWindow.instance!
-		} else {
-			window = CallWindow()
-		}
+	var window: CallWindow
+	if CallWindow.instance != nil {
+	    window = CallWindow.instance!
+	} else {
+	    window = CallWindow()
+        }
 	
-		window.callDelegate = self
-		return window
+	window.callDelegate = self
+	return window
     }()
 	
     func startOutgoingCall(callees: [String]) {
-		// .....
+	// .....
     }
 }
 
@@ -202,22 +202,22 @@ extension MyViewController: CallWindowDelegate {
 
 - (BDKCallWindow *)callWindow
 {
-	if (!_callWindow)
+    if (!_callWindow)
+    {
+	if (BDKCallWindow.instance)
 	{
-		if (BDKCallWindow.instance)
-		{
-			_callWindow = BDKCallWindow.instance;
-		} else
-		{
-			//This will automatically save the new instance inside BDKCallWindow.instance.
-			_callWindow = [[BDKCallWindow alloc] init];
-		}
-		
-		//Here we are registering as the call window delegate
-		_callWindow.callDelegate = self;
+	    _callWindow = BDKCallWindow.instance;
+	} else
+	{
+	    //This will automatically save the new instance inside BDKCallWindow.instance.
+	    _callWindow = [[BDKCallWindow alloc] init];
 	}
+		
+	//Here we are registering as the call window delegate
+	_callWindow.callDelegate = self;
+    }
 	
-	return _callWindow;	
+    return _callWindow;	
 }
 
 - (void)startOutgoingCall:(NSArray<NSString *>*)callees
