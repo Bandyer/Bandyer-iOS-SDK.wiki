@@ -1,4 +1,4 @@
-This guide will show you how to make an outgoing call and how to present the call UI using the Kaleyra Video iOS SDK 2.x version. If you are looking for the 1.x version guide take a look [here][making-an-outgoing-call-guide-1.x].
+This guide will show you how to make an outgoing call and how to present the call UI using the Kaleyra Video iOS SDK 3.x version. If you are looking for the 2.x version guide take a look [here][making-an-outgoing-call-guide-2.x].
 
 ## Table of contents:
 - [Overview](#overview)
@@ -73,46 +73,40 @@ class MyViewController: UIViewController {
 
     //The call window instance must be created only once and kept alive keeping a reference to it
     lazy var callWindow: CallWindow = {
-        var window: CallWindow
-	if CallWindow.instance != nil {
-	    window = CallWindow.instance!
-	} else {
-	    window = CallWindow()
-	}
+    	var window: CallWindow
+		if CallWindow.instance != nil {
+		    window = CallWindow.instance!
+		} else {
+		    window = CallWindow()
+		}
 
-	window.callDelegate = self
-	return window
+		window.callDelegate = self
+		return window
     }()
 	
     func startOutgoingCall(callees: [String]) {
-        //First we create the view controller configuration object
-	let config = CallViewControllerConfiguration()
-	let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
-
-	guard let path = filePath else {
-             fatalError("The fake file for the file capturer could not be found")
-	}
-	
-        config.fakeCapturerFileURL = URL(fileURLWithPath:path)
-		
-	//Then we set the configuration object on the call window
-	callWindow.setConfiguration(config)
-		
-	//We create the call intent
-	let intent = StartOutgoingCallIntent(callees: callees,
-                                             options: .init(callType: .audioVideo))
-		
-	//Finally, we present the call view controller on the window
-	callWindow.presentCallViewController(for: intent) { error in
-            guard let error = error else { return }
-            
-            switch error {
-            case let presentationError as CallPresentationError where presentationError.errorCode == CallPresentationErrorCode.anotherCallOnGoing.rawValue:
-                //Another call is already in progress...
-            default:
-                //Configuration error...
-            }       
+		guard let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
+            fatalError("The fake file for the file capturer could not be found")
         }
+
+        let config = CallViewControllerConfigurationBuilder()
+            .withFakeCapturerFileURL(URL(fileURLWithPath: filePath))
+            .withCallInfoTitleFormatter(ContactInfoFormatter())
+            .withFeedbackEnabled()
+            .build()
+        
+        callWindow.setConfiguration(config)
+		
+		//We create the call intent
+		let intent = StartOutgoingCallIntent(callees: callees,
+	                                             options: .init(callType: .audioVideo))
+		
+		//Finally, we present the call view controller on the window
+		callWindow.presentCallViewController(for: intent) { error in
+	        guard let error = error else { return }
+	        
+	        debugPrint("An error occurred while presenting the call interface \(error))
+	    }
     }
 }
 ```
@@ -124,16 +118,16 @@ class MyViewController: UIViewController {
 {
     if (!_callWindow)
     {
-	if (BDKCallWindow.instance)
-	{
-             _callWindow = BDKCallWindow.instance;
-	} else
-	{
-             //This will automatically save the new instance inside BDKCallWindow.instance.
-             _callWindow = [[BDKCallWindow alloc] init];
-	}
+		if (BDKCallWindow.instance)
+		{
+			_callWindow = BDKCallWindow.instance;
+		} else
+		{
+			//This will automatically save the new instance inside BDKCallWindow.instance.
+			_callWindow = [[BDKCallWindow alloc] init];
+		}
 		
-	_callWindow.callDelegate = self;
+		_callWindow.callDelegate = self;
     }
 
     return _callWindow;	
@@ -142,10 +136,12 @@ class MyViewController: UIViewController {
 - (void)startOutgoingCall:(NSArray<NSString *>*)callees
 {
     //First we create the view controller configuration object
-    BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-
-    NSURL *url = [NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SIMULATOR MP4 VIDEO" ofType:@"mp4"]];
-    config.fakeCapturerFileURL = url;
+	BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
+        .create()
+        .withFakeCapturerFileURL([NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SampleVideo_640x360_10mb" ofType:@"mp4"]])
+        .withFeedbackEnabled()
+        .withCallInfoTitleFormatter([ContactInfoFormatter new])
+        .build();
     
     //Then we set the configuration object on the call window   
     [self.callWindow setConfiguration:config];
@@ -156,19 +152,14 @@ class MyViewController: UIViewController {
 
     //Finally, we present the call view controller on the window
     [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
-         if ([error.domain isEqualToString:BDKCallPresentationErrorDomain.value] && error.code == BDKCallPresentationErrorCodeAnotherCallOnGoing)
-         {
-              //Another call is already in progress...
-         }
-         else if (error)
-         {
-              //Configuration error...
-          }
-     }];
+    	if (error != nil) 
+    	{
+    		NSLog(@"An error occurred while presenting the call interface %@", error);
+    	}
+    }];
 }
 
 @end
-
 ```
 
 The code listing above shows you how to present and start an outgoing call along with the call user interface. It doesn't show you how to dismiss the call user interface once the call has ended. To do that you must register as the [call window delegate][call-window-delegate-doc-ref] and implement the required methods of the protocol.
@@ -180,19 +171,19 @@ class MyViewController: UIViewController {
 
     //The call window instance must be created only once and kept alive keeping a reference to it
     lazy var callWindow: CallWindow = {
-        var window: CallWindow
-	if CallWindow.instance != nil {
-	    window = CallWindow.instance!
-	} else {
-	    window = CallWindow()
-	}
+		var window: CallWindow
+		if CallWindow.instance != nil {
+			window = CallWindow.instance!
+		} else {
+			window = CallWindow()
+		}
 	
-        window.callDelegate = self
-	return window
+		window.callDelegate = self
+		return window
     }()
 	
     func startOutgoingCall(callees: [String]) {
-	// .....
+		// .....
     }
 }
 
@@ -211,22 +202,22 @@ extension MyViewController: CallWindowDelegate {
 
 - (BDKCallWindow *)callWindow
 {
-    if (!_callWindow)
-    {
-         if (BDKCallWindow.instance)
-	 {
-	     _callWindow = BDKCallWindow.instance;
-	 } else
-	 {
-	     //This will automatically save the new instance inside BDKCallWindow.instance.
-	     _callWindow = [[BDKCallWindow alloc] init];
-	 }
+	if (!_callWindow)
+	{
+		if (BDKCallWindow.instance)
+		{
+			_callWindow = BDKCallWindow.instance;
+		} else
+		{
+			//This will automatically save the new instance inside BDKCallWindow.instance.
+			_callWindow = [[BDKCallWindow alloc] init];
+		}
 		
-	 //Here we are registering as the call window delegate
-	 _callWindow.callDelegate = self;
-    }
-
-    return _callWindow;	
+		//Here we are registering as the call window delegate
+		_callWindow.callDelegate = self;
+	}
+	
+	return _callWindow;	
 }
 
 - (void)startOutgoingCall:(NSArray<NSString *>*)callees
@@ -261,14 +252,14 @@ The next guide [Receiving an incoming call][incoming-call-guide] will show you h
 - [Receiving an incoming call][incoming-call-guide]
 - [Customizing user information][customizing-user-information-guide]
 
-[making-an-outgoing-call-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call-1.x
+[making-an-outgoing-call-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call-2.x
 [call-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
-[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKCallClient.html
-[start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKStartOutgoingCallIntent.html
-[audio-video-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo  
-[audio-upgradable-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioUpgradable
-[audio-only-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioOnly
-[call-options-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallOptions.html
+[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClient.html
+[start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/StartOutgoingCallIntent.html
+[audio-video-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioVideo
+[audio-upgradable-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioUpgradable
+[audio-only-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioOnly
+[call-options-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallOptions.html
 [call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
 [call-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html
 [call-window-delegate-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallWindowDelegate.html
