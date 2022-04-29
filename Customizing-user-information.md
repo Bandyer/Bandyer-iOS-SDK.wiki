@@ -1,4 +1,4 @@
-This guide will discuss how you can customize the appeareance of the BandyerSDK Call and Chat user interface changing the user information shown to the end user while taking a call or messaging through the BandyerSDK 2.0 version. If you are looking at the guide for 1.x versions please take a look at this [guide][customizing-user-information-guide-1.x] instead.
+This guide will discuss how you can customize the appeareance of the Kaleyra Video Call and Chat user interface changing the user information shown to the end user while taking a call or messaging through the Kaleyra Video 3.0 version. If you are looking at the guide for 2.x versions please take a look at this [guide][customizing-user-information-guide-2.x] instead.
 
 ## Table of contents
 
@@ -9,16 +9,16 @@ This guide will discuss how you can customize the appeareance of the BandyerSDK 
 
 ## User alias
 
-Bandyer SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Bandyer platform through hers/his "user alias", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information over the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias".
+Kaleyra Video SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Kaleyra Video platform through hers/his "userId", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information over the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias".
 
 ![custom-user-info-1](img/custom-user-info-1.png)
 
-As you can see from the image above, when the call user interface is presented to the user, the BandyerSDK will show the user alias of the user by default, because it doesn't have any other information to show about the user being called.
+As you can see from the image above, when the call user interface is presented to the user, the Kaleyra Video will show the user id of the user by default, because it doesn't have any other information to show about the user being called.
 In order for the SDK to show some other user information it must be given those information and it must be told how to present them.  
 
 ## Fetching user information
 
-The BandyerSDK provides a protocol named [UserDetailsProvider][user-details-provider-doc-ref] which serve the purpose of "retrieving" the user information to be displayed when the call or the chat user interface is displayed to the end-user. In order for the BandyerSDK to use it, you must conform one of your class to the [UserDetailsProvider][user-details-provider-doc-ref] protocol and provide an instance of that class to the BandyerSDK before initializing it or to the call (or chat) view controller configuration object before presenting it. 
+The Kaleyra Video provides a protocol named [UserDetailsProvider][user-details-provider-doc-ref] which serve the purpose of "retrieving" the user information to be displayed when the call or the chat user interface is displayed to the end-user. In order for the Kaleyra Video to use it, you must conform one of your class to the [UserDetailsProvider][user-details-provider-doc-ref] protocol and provide an instance of that class to the Kaleyra Video SDK before initializing it or to the call (or chat) view controller configuration object before presenting it. 
 The following snippet of code shows how the [UserDetailsProvider][user-details-provider-doc-ref] protocol can be implemented:
 
 ```swift
@@ -33,18 +33,18 @@ class Provider: UserDetailsProvider {
         self.addressBook = addressBook
     }
 
-    func provideDetails(_ aliases: [String], completion: @escaping ([UserDetails]) -> Void) {
+    func provideDetails(_ userIds: [String], completion: @escaping ([UserDetails]) -> Void) {
         var details = [UserDetails]()
-        for alias in aliases {
-            let contact = addressBook.findContact(alias: alias)
-            let detail = UserDetails(alias: alias, firstname: contact?.firstName, lastname: contact?.lastName, email: contact?.email, imageURL: contact?.profileImageURL)
+        for userId in userIds {
+            let contact = addressBook.findContact(userId: userId)
+            let detail = UserDetails(userID: userId, firstname: contact?.firstName, lastname: contact?.lastName, email: contact?.email, imageURL: contact?.profileImageURL)
             details.append(detail)
         }
         
         completion(details)
     }
     
-    func provideHandle(_ aliases: [String], completion: @escaping (CXHandle) -> Void) {
+    func provideHandle(_ userIds: [String], completion: @escaping (CXHandle) -> Void) {
 		[...]
     }
 
@@ -73,14 +73,14 @@ class Provider: UserDetailsProvider {
     return self;
 }
 
-- (void)provideDetails:(NSArray<NSString *> *)aliases completion:(void (^)(NSArray<BDKUserDetails *> * _Nonnull))completion
+- (void)provideDetails:(NSArray<NSString *> *)userIds completion:(void (^)(NSArray<BDKUserDetails *> * _Nonnull))completion
 {
-    NSMutableArray<BDKUserDetails *> *details = [NSMutableArray arrayWithCapacity:aliases.count];
+    NSMutableArray<BDKUserDetails *> *details = [NSMutableArray arrayWithCapacity:userIds.count];
 
-    for (NSString *alias in aliases)
+    for (NSString *userId in userIds)
     {
         Contact *contact = [self.addressBook contactForAlias:alias];
-        BDKUserDetails *detail = [[BDKUserDetails alloc] initWithAlias:alias
+        BDKUserDetails *detail = [[BDKUserDetails alloc] initWithUserID:userId
                                                            firstname:contact.firstName
                                                             lastname:contact.lastName
                                                                email:contact.email
@@ -91,7 +91,7 @@ class Provider: UserDetailsProvider {
     completion(details);
 }
 
-- (void)provideHandle:(NSArray<NSString *> *)aliases completion:(void (^)(CXHandle * _Nonnull))completion
+- (void)provideHandle:(NSArray<NSString *> *)userIds completion:(void (^)(CXHandle * _Nonnull))completion
 {
 	[...]
 }
@@ -100,8 +100,8 @@ class Provider: UserDetailsProvider {
 
 ```
 
-In the above snippet of code, we are pretending there's a class in our app named "AddressBook" which contains "Contact" information for any user. The class `Provider` conforms to the SDK protocol and creates an array of [UserDetails][user-details-doc-ref] getting the information from the "AddressBook" and then calls the completion block to signal the BandyerSDK it finished gathering the user information the SDK requested.
-In order for the BandyerSDK to use an instance of the "Provider" class we created, we must provide it to the `userDetailsProvider` [property][user-details-provider-property-doc-ref] on the BandyerSDK singleton [instance][bandyersdk-singleton-instance-doc-ref].
+In the above snippet of code, we are pretending there's a class in our app named "AddressBook" which contains "Contact" information for any user. The class `Provider` conforms to the SDK protocol and creates an array of [UserDetails][user-details-doc-ref] getting the information from the "AddressBook" and then calls the completion block to signal the Kaleyra Video SDK it finished gathering the user information the SDK requested.
+In order for the Kaleyra Video SDK to use an instance of the "Provider" class we created, we must provide it to the `userDetailsProvider` [property][user-details-provider-property-doc-ref] on the Kaleyra Video singleton [instance][bandyersdk-singleton-instance-doc-ref].
 Eventually, the final result looks like this:
 
 ![custom-user-info-2](img/custom-user-info-2.png)
@@ -124,12 +124,12 @@ class Provider: UserDetailsProvider {
         self.addressBook = addressBook
     }
 
-    func provideDetails(_ aliases: [String], completion: @escaping ([UserDetails]) -> Void) {
+    func provideDetails(_ userIds: [String], completion: @escaping ([UserDetails]) -> Void) {
 		[...]
     }
     
-    func provideHandle(_ aliases: [String], completion: @escaping (CXHandle) -> Void) {
-        let contacts = addressBook.findContacts(aliases: aliases)
+    func provideHandle(_ userIds: [String], completion: @escaping (CXHandle) -> Void) {
+        let contacts = addressBook.findContacts(userIds: userIds)
         let names = contacts.compactMap({$0.value.fullName})
         let handle = CXHandle(type: .generic, value: names.joined(separator: ", "))
         completion(handle)
@@ -160,14 +160,14 @@ class Provider: UserDetailsProvider {
     return self;
 }
 
-- (void)provideDetails:(NSArray<NSString *> *)aliases completion:(void (^)(NSArray<BDKUserDetails *> * _Nonnull))completion
+- (void)provideDetails:(NSArray<NSString *> *)userIds completion:(void (^)(NSArray<BDKUserDetails *> * _Nonnull))completion
 {
 	[...]
 }
 
-- (void)provideHandle:(NSArray<NSString *> *)aliases completion:(void (^)(CXHandle * _Nonnull))completion
+- (void)provideHandle:(NSArray<NSString *> *) userIds completion:(void (^)(CXHandle * _Nonnull))completion
 {	
-    NSArray<Contact*> *contacts = [self.addressBook findContactsByAliases:aliases];
+    NSArray<Contact*> *contacts = [self.addressBook findContactsByUserIds: userIds];
     NSMutableArray<NSString*> *names = [NSMutableArray array];
     for (Contact *contact in contacts) {
        NSString *name = [contact fullName];
@@ -192,13 +192,12 @@ Eventually, the final result should look like this:
 - [CallKit][callkit-guide-ref]
 - [VoIP notifications][voip-notifications-guide-ref]
 
-[user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKUserDetailsProvider.html
-[user-details-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKUserDetails.html
-[user-details-provider-property-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(py)userDetailsProvider
+[user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
+[user-details-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/UserDetails.html
 [bandyersdk-singleton-instance-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html
 [callkit-doc-ref]: https://developer.apple.com/documentation/callkit
 [cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
 [callkit-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
 [contact-handles-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit#contact-handles
 [voip-notifications-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
-[customizing-user-information-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information-1.x
+[customizing-user-information-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information-2.x
