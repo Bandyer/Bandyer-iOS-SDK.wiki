@@ -1,5 +1,5 @@
-This guide will show you how to enable starting a Bandyer call from an URL. At the end of this guide you should be able to tap a link on an external app like Safari, Mail, Messages, Notes, or others and get your app open starting a call from the link you just tapped.
-This guide is divided into two sections. The first section will help you enabling "universal links" in your app. The second section will help you manage the URL received from the operating system and start a call using the BandyerSDK 2.0 version. If you are using a 1.x BandyerSDK version you should take a look at this [guide][call-from-url-guide-1.x] instead.
+This guide will show you how to enable starting a Kaleyra Video call from an URL. At the end of this guide you should be able to tap a link on an external app like Safari, Mail, Messages, Notes, or others and get your app open starting a call from the link you just tapped.
+This guide is divided into two sections. The first section will help you enabling "universal links" in your app. The second section will help you manage the URL received from the operating system and start a call using the Kaleyra Video SDK 3.0 version. If you are using a 2.x SDK version you should take a look at this [guide][call-from-url-guide-2.x] instead.
 
 ## Table of contents
 - [Universal links](#universal-links)
@@ -108,24 +108,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ## Start the call
 
 Now that you are able to retrieve the URL received we can move to the next section of this guide which will explain how this URL can be handed to the BandyerSDK.
-The BandyerSDK can handle URLs in the following format:
+The Kaleyra Video SDK can handle URLs in the following format:
 
 ```
 https://ANY HOST WHATSOEVER/SOME PATH/rest-call-handler/ff8b0e6c3dfa949de451ed9317
-
-or 
-
 https://ANY HOST WHATSOEVER/SOME PATH/direct-rest-call-handler/ff8b0e6c3dfa949de451ed9317
+https://ANY HOST WHATSOEVER/SOME PATH/eu/direct-rest-call-handler/ff8b0e6c3dfa949de451ed9317
+https://ANY HOST WHATSOEVER/SOME PATH/in/direct-rest-call-handler/ff8b0e6c3dfa949de451ed9317
 ``` 
 
 For example the following URL will be handled by the sdk:
 
 ```
 https://www.acme.com/call_with_bandyer/01/a/rest-call-handler/ff8b0e6c3dfa949de451ed9317
-
-or 
-
 https://www.acme.com/call_with_bandyer/01/a/direct-rest-call-handler/ff8b0e6c3dfa949de451ed9317
+https://www.acme.com/call_with_bandyer/01/a/eu/direct-rest-call-handler/ff8b0e6c3dfa949de451ed9317
+https://www.acme.com/call_with_bandyer/01/a/in/direct-rest-call-handler/ff8b0e6c3dfa949de451ed9317
 ```
 
 The following URL won't be handled by the sdk instead:
@@ -134,11 +132,11 @@ The following URL won't be handled by the sdk instead:
 https://www.acme.com/call_with_bandyer/02/b/foo/bar/ff8b0e6c3dfa949de451ed9317
 ```
 
-In order for BandyerSDK to open the URL you must make sure the URL you are passing to it has a **path** component ending either with **/rest-call-handler/token** or **/direct-rest-call-handler/token**.
+In order for Kaleyra Video SDK to open the URL you must make sure the URL you are passing to it has a **path** component ending either with **/rest-call-handler/token** or **/direct-rest-call-handler/token**.
 
 ### The JoinURLIntent
 
-As you might recall from our [Making an outgoing call][make-outgoing-call-guide] guide, in order to start a call with the BandyerSDK you must create an intent before presenting the call user interface. Once created, the [JoinURLIntent][joinurl-intent-doc-ref] can be passed to the call window for showing the call user interface. Don't forget to start the [call client][callclient-doc-ref] and wait until it's running before handing the intent to the BandyerSDK.
+As you might recall from our [Making an outgoing call][make-outgoing-call-guide] guide, in order to start a call with the Kaleyra Video SDK you must create an intent before presenting the call user interface. Once created, the [JoinURLIntent][joinurl-intent-doc-ref] can be passed to the call window for showing the call user interface. Don't forget to connect the SDK and wait until the [call client][callclient-doc-ref] it's running before handing the intent to the window.
 The following code listing will show how to present a [call window][callwindow-doc-ref] when your app receives an open URL request from the system. We are doing it in the AppDelegate only for keeping this sample code simple and short, in a real app it is very unlikely that you are going to present the call window from the AppDelegate. 
 
 ```swift
@@ -160,15 +158,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([Any]?) -> Void) -> Bool {
         guard userActivity.activityType == NSUserActivityTypeBrowsingWeb, let url = userActivity.webpageURL else { return false }
             
-        let config = CallViewControllerConfiguration()
-        let filePath = Bundle.main.path(forResource: "SIMULATOR MP4 VIDEO", ofType: "mp4")
-
-        guard let path = filePath else {
+        guard let filePath = Bundle.main.path(forResource: "SAMPLE MP4", ofType: "mp4") else {
             fatalError("The fake file for the file capturer could not be found")
         }
-            
-        config.fakeCapturerFileURL = URL(fileURLWithPath:path)
-            
+
+        let config = CallViewControllerConfigurationBuilder()
+            .withFakeCapturerFileURL(URL(fileURLWithPath: filePath))
+            .withCallInfoTitleFormatter(ContactInfoFormatter())
+            .withFeedbackEnabled()
+            .build()
+        
         callWindow.setConfiguration(config)
             
         let intent = JoinURLIntent(url: url)
@@ -176,12 +175,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         callWindow.presentCallViewController(for: intent) { error in
             guard let error = error else { return }
             
-            switch error {
-            case let presentationError as CallPresentationError where presentationError.errorCode == CallPresentationErrorCode.anotherCallOnGoing.rawValue:
-                //Another call is already in progress...
-            default:
-                //Configuration error...
-            }        
+            debugPrint("An error occurred while presenting the call interface \(error)")
+        }
+             
         return true
     }
 }
@@ -210,40 +206,33 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 - (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler
 {
-    if ([userActivity.activityType isEqualToString:NSUserActivityTypeBrowsingWeb])
-    {
-        NSURL *url = userActivity.webpageURL;
+    if (![userActivity.activityType isEqualToString:NSUserActivityTypeBrowsingWeb])
+        return NO;
 
-        BDKJoinURLIntent *intent = [BDKJoinURLIntent intentWithURL:url];
-        
-        BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-
-        NSURL *fakeCapturerURL = [NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SampleVideo_640x360_10mb" ofType:@"mp4"]];
-        config.fakeCapturerFileURL = fakeCapturerURL;
-        
-        [self.callWindow setConfiguration:config];
-        
-        [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
-                 if ([error.domain isEqualToString:BDKCallPresentationErrorDomain.value] && error.code == BDKCallPresentationErrorCodeAnotherCallOnGoing)
-                 {
-                     //Another call is already in progress...
-                 }
-                 else if (error)
-                 {
-                    //Configuration error...
-                 }
-        }];
-
-        return YES;
-    }
+     NSURL *url = userActivity.webpageURL;
+     BDKJoinURLIntent *intent = [BDKJoinURLIntent intentWithURL:url];        
+     
+     BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
+        .create()
+        .withFakeCapturerFileURL([NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:@"SAMPLE MP4" ofType:@"mp4"]])
+        .withFeedbackEnabled()
+        .withCallInfoTitleFormatter([ContactInfoFormatter new])
+        .build();
     
-    return NO;
+    [self.callWindow setConfiguration:config];    
+       
+    [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
+        if (error)
+        	NSLog(@"An error occurred while presenting the call interface %@", error);
+    }];
+    
+    return YES;
 }
 
 @end
 ```
 
-Beware, the code listing above omits any initialization code for the BandyerSDK and the call client. You are required to do it, otherwise the call won't start. So, remember to initialize the BandyerSDK first, and then when you are ready to start the call client and wait until it is running, only then you can create an intent and hand it to the [call window][callwindow-doc-ref].
+Beware, the code listing above omits any configuration code for the Kaleyra Video SDK. You are required to do it, otherwise the call won't start. So, remember to configure the Kaleyra Video SDK first, and then when you are ready to connect the SDK and wait until the call client is running, only then you can create an intent and hand it to the [call window][callwindow-doc-ref].
 
 ## What's next
 
@@ -259,4 +248,4 @@ Beware, the code listing above omits any initialization code for the BandyerSDK 
 [callclient-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClient.html
 [callwindow-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
 [customizing-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
-[call-from-url-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL-1.x
+[call-from-url-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL-2.x
