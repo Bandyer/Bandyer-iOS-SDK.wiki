@@ -3,7 +3,7 @@ The Kaleyra Video allows you to selectively enable or disable some of the call t
 ## Table of contents
 - [Overview](#overview)
 - [Screen sharing tools](#screen-sharing-tools)
-	- [in-app screen sharing](#in--app-screen-sharing)
+	- [in-app screen sharing](#in-app-screen-sharing)
 	- [broadcast screen sharing](#broadcast-screen-sharing)
 - [Whiteboard](#whiteboard)
 - [Filesharing](#filesharing)
@@ -263,6 +263,57 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
                                         .tools(^(BDKToolsConfigurationBuilder *tools){
                                               tools.fileshare()
+                                        })
+                                        .build()
+    [BandyerSDK.instance configure:config];
+
+    return YES;
+}
+
+@end
+```
+
+## Chat
+
+In order to opt-in for the **chat** tool, you must enable it while configuring the SDK. By default the tool is disabled.
+The following snippets of code will show you how you can enable this tool in your app:
+
+```swift
+import Bandyer
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+                                      .tools { tools in
+                                               tools.chat()
+                                      }
+                                      .build()
+        BandyerSDK.instance.configure(config)
+
+        return true
+    }
+}
+```
+
+```objective-c
+#import "AppDelegate.h"
+
+#import <Bandyer/Bandyer.h>
+
+@interface AppDelegate ()
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .tools(^(BDKToolsConfigurationBuilder *tools){
+                                              tools.chat()
                                         })
                                         .build()
     [BandyerSDK.instance configure:config];
