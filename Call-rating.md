@@ -1,3 +1,5 @@
+This guide is meant for 3.0 version. If you are integrating a 2.x SDK version, please take a look at this [guide][guide-2.x] instead.
+
 ## Table of contents
 
 - [Summary](#summary)
@@ -8,7 +10,6 @@
 
 Starting from 2.7.0 version the Kaleyra Video SDK provides a built-in call rating mechanism that can be enabled in order to gather feedback from your app end users about the call they have just performed in your app through the Kaleyra Video SDK.
 If enabled (it is disabled by default), when a call ends, the Kaleyra Video SDK will display a popup asking the user to leave a rating for the call performed giving a vote between 1 to 5 stars and an optional comment.
-Beware, the 2.8.0 version changes the public APIs names in order to match those found in the Android and the Web SDKs (the wrong APIs are still there, they are just deprecated).
 
 It looks like this:
 
@@ -24,15 +25,16 @@ After the user has voted a thank you card is displayed:
 
 ## Configuration
 
-In order to enable this feature you must tell the SDK to show the rating UI at the end of a call through the [CallViewControllerConfiguration][CallViewControllerConfiguration] object. This object exposes some new properties one can use to enable or disable the rating popup as well as control its appearance and the messages displayed on screen.
+In order to enable this feature you must tell the SDK to show the rating UI at the end of a call through the [CallViewControllerConfiguration][CallViewControllerConfiguration] object. The [CallViewControllerConfigurationBuilder][CallViewControllerConfigurationBuilder] object exposes some methods one can use to enable or disable the rating popup as well as control its appearance and the messages displayed on screen.
 Let's take a look at some examples:
 
 ```swift
 func setupCallWindow() {
     createWindowIfNeeded()
 
-    let config = CallViewControllerConfiguration()
-    config.isFeedbackEnabled = true
+    let config = CallViewControllerConfigurationBuilder()
+                 .withFeedbackEnabled()
+                 .build()
     callWindow?.setConfiguration(config)
 }
 ```
@@ -42,8 +44,10 @@ func setupCallWindow() {
 {
     [self createWindowIfNeeded];
 	
-    BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-    config.isFeedbackEnabled = YES;
+    BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
+                                                                              .create()
+                                                                              .withFeedbackEnabled()
+                                                                              .build();
     [self.callWindow setConfiguration:config];
 }
 ```
@@ -75,9 +79,9 @@ func setupCallWindow() {
     theme.font = UIFont.systemFont(ofSize: 11)
     theme.emphasisFont = UIFont.boldFont(ofSize: 13)
     
-    let config = CallViewControllerConfiguration()
-    config.isFeedbackEnabled = true
-    config.feedbackTheme = theme
+    let config = CallViewControllerConfigurationBuilder()
+                 .withFeedbackEnabled(theme: theme)
+                 .build()
     callWindow?.setConfiguration(config)
 }
 ```
@@ -92,9 +96,10 @@ func setupCallWindow() {
     theme.font = [UIFont systemFontOfSize:11];
     theme.emphasisFont = [UIFont boldSystemFontOfSize:13];
 	
-    BDKCallViewControllerConfiguration *config = [BDKCallViewControllerConfiguration new];
-    config.isFeedbackEnabled = YES;
-    config.feedbackTheme = theme;
+    BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
+                                                                              .create()
+                                                                              .withFeedbackEnabledUsingTheme(theme)
+                                                                              .build();
     [self.callWindow setConfiguration:config];
 }
 ```
@@ -103,7 +108,46 @@ func setupCallWindow() {
 
 The call rating UI strings messages can be completely customized. This features is build around Apple's localization files.  
 In order to provide the SDK your string values you must tell it where it should look for them.
-The [CallViewControllerConfiguration][CallViewControllerConfiguration] object provides two properties named `assetsBundle` and `localizationTableName`. When those properties are set to a value different to **nil**, the SDK will look for a "strings" file in the `assetsBundle` with the name found in the `localizationTableName` property. The SDK will fallback using default strings when it cannot find the file or the value associated to a key.
+The [CallViewControllerConfigurationBuilder][CallViewControllerConfigurationBuilder] object provides a method `withCustomLocalizations(bundle: Bundle, tableName: String)` you can use to tell the SDK where to look for the strings value it must put on screen. 
+
+```swift
+func setupCallWindow() {
+    createWindowIfNeeded()
+
+    let theme = Theme()
+    theme.accentColor = .magenta
+    theme.font = UIFont.systemFont(ofSize: 11)
+    theme.emphasisFont = UIFont.boldFont(ofSize: 13)
+    
+    let config = CallViewControllerConfigurationBuilder()
+                 .withFeedbackEnabled(theme: theme)
+                 .withCustomLocalizations(bundle: .main, tableName: "CallRatingUI")
+                 .build()
+    callWindow?.setConfiguration(config)
+}
+```
+
+```objective-c
+- (void)setupCallWindow
+{
+    [self createWindowIfNeeded];
+	
+    BDKTheme *theme = [BDKTheme new];
+    theme.accentColor = UIColor.magentaColor;
+    theme.font = [UIFont systemFontOfSize:11];
+    theme.emphasisFont = [UIFont boldSystemFontOfSize:13];
+	
+    BDKCallViewControllerConfiguration *config = BDKCallViewControllerConfigurationBuilder
+                                                                              .create()
+                                                                              .withFeedbackEnabledUsingTheme(theme)
+                                                                              .withCustomLocalizationsUsingBundleAndTableName(NSBundle.mainBundle, @"CallRatingUI")
+                                                                              .build();
+    [self.callWindow setConfiguration:config];
+}
+```
+
+
+The SDK will fallback using default strings when it cannot find the file or the value associated to a key.
 Below you'll find all the keys the call feedback UI will look for when it is displayed on screen, along with a description of where the value associated to a key is used:
 
 | **Key**                                    | **Default value in english**                        | **Applies to**                                 |
@@ -120,5 +164,7 @@ Below you'll find all the keys the call feedback UI will look for when it is dis
 | sdk.rating.thank\_you\_popup\_body         | We hope to see you again soon.                      | Thank you card body                            |
 
 
-[CallViewControllerConfiguration]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html 
+[guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-rating-2.x
+[CallViewControllerConfiguration]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallViewControllerConfiguration.html
+[CallViewControllerConfigurationBuilder]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallViewControllerConfigurationBuilder.html
 [Theme]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Theme.html
