@@ -1,20 +1,27 @@
-The BandyerSDK allows you to selectively enable or disable some of the call tools it provides. At the moment only the whiteboard and the filesharing tools can be enabled or disabled. This guide is meant for clients of the 2.0 version, if you are using a 1.x version take a look at this [guide][tools-selection-guide-1.x] instead.
+The Kaleyra Video allows you to selectively enable or disable some of the call tools it provides. This guide is meant for clients of the 3.0 version, if you are using a 2.x version take a look at this [guide][tools-selection-guide-2.x] instead.
 
 ## Table of contents
+- [Overview](#overview)
 - [Screen sharing tools](#screen-sharing-tools)
-- [Whiteboard tool](#whiteboard-tool)
-- [Filesharing tool](#filesharing-tool)
+	- [in-app screen sharing](#in--app-screen-sharing)
+	- [broadcast screen sharing](#broadcast-screen-sharing)
+- [Whiteboard](#whiteboard)
+- [Filesharing](#filesharing)
+- [Chat](#chat)
+
+## Overview
+
+Starting from the 3.0 version the Kaleyra Video SDK collaborative tools are disabled by default. You are required to opt-in for any collaborative tool you want to use in your app.
+Collaborative tools can be enabled during SDK configuration using the builders provided. In the next chapter we are going to show you how to enable each tool and the configuration options they require.
 
 ## Screen sharing tools
 
-Coming soon...
+The Kaleyra Video SDK provides two different tools for sharing your screen contents during a VoIP call. The first one is the **in-app screen sharing tool**, it enables sharing the contents of your app's main window only, it does not share the contents of the user's device screen, nor it can share the contents of your app while the app is in background. The second one is the **broadcast screen sharing tool** it is capable of sharing the contents of the user's device screen, it is not limited to sharing the contents of your app and it is capable of sharing the user's device screen contents even if your app is in background. To get more information on this tools you can checkout this dedicated [guide][screensharing-guide].
 
-## Whiteboard tool
+### In-app screen sharing
 
-In order to opt-out the whiteboard tool, you must provide a [WhiteboardToolConfiguration][whiteboard-config-doc] configuration object to the [Config][config-whiteboard-doc] object provided during the BandyerSDK initialisation. The [WhiteboardToolConfiguration][whiteboard-config-doc] provides two factory methods, you can use to disable or enable the whiteboard tool. The [disabled][whiteboard-disabled-method] factory method, disables the whiteboard tool altogether, whereas the [enabledWithUploadEnabled:][whiteboard-enabled-method] method enables the whiteboard tool and uses the flag provided as argument to enable or disable the file upload tool provided by the Whiteboard.
-The whiteboard tool is enabled by the default if you don't provide any configuration object.
-
-The following code snippets will show you how you disable the whiteboard tool in your app:
+In order to opt-in for the **in-app screen sharing tool**, you must enable it while configuring the SDK. By default the tool is disabled.
+The following code snippets will show you how you enable this tool in your app:
 
 ```swift
 import Bandyer
@@ -25,10 +32,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config = Config()
-        config.environment = .sandbox
-        config.whiteboardConfiguration = WhiteboardToolConfiguration.disabled()
-        BandyerSDK.instance().initialize(withApplicationId: "YOUR APP ID", config: config)
+        let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+                                      .tools { tools in
+                                               tools.inAppScreenSharing()
+                                      }
+                                      .build()
+        BandyerSDK.instance.configure(config)
 
         return true
     }
@@ -47,10 +56,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BDKConfig *config = [BDKConfig new];
-    config.environment = BDKEnvironment.sandbox;
-    config.whiteboardConfiguration = [BDKWhiteboardToolConfiguration disabled];
-    [BandyerSDK.instance initializeWithApplicationId:@"YOUR APP ID" config:config];
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .tools(^(BDKToolsConfigurationBuilder *tools){
+                                              tools.inAppScreensharing()
+                                        })
+                                        .build()
+    [BandyerSDK.instance configure:config];
 
     return YES;
 }
@@ -58,7 +69,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ```
 
-The following code snippets will show you how you can enable the whiteboard tool but disable the whiteboard upload tool:
+### Broadcast screen sharing
+
+The **broadcast screen sharing** tool requires a **broadcast upload extension** embedded in your app. That extension and the Kaleyra Video SDK need to talk to each other in order to stream the contents of the user's device screen during a video call. While enabling the **broadcast screen sharing** you must provide the **app group identifier** used by both ends to exchange the information they need. If you haven't already, we strongly suggest you to take a look at our [screensharing guide][screensharing-guide] that will explain in much detail how to setup the **broadcast upload extension** and its purpose.
+In order to opt-in for the **broadcast screen sharing** tool, you must enable it while configuring the SDK. By default the tool is disabled.
+The following code snippets will show you how you enable this tool in your app:
 
 ```swift
 import Bandyer
@@ -69,10 +84,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config = Config()
-        config.environment = .sandbox
-        config.whiteboardConfiguration = WhiteboardToolConfiguration.enabled(withUploadEnabled: false)
-        BandyerSDK.instance().initialize(withApplicationId: "YOUR APP ID", config: config)
+        let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+                                      .tools { tools in
+                                               tools.broadcastScreenSharing(appGroupIdentifier: "group.com.acme.Acme",
+                                              broadcastExtensionBundleIdentifier: "com.acme.Acme.BroadcastExtension")
+                                      }
+                                      .build()
+        BandyerSDK.instance.configure(config)
 
         return true
     }
@@ -91,10 +109,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BDKConfig *config = [BDKConfig new];
-    config.environment = BDKEnvironment.sandbox;
-    config.whiteboardConfiguration = [BDKWhiteboardToolConfiguration enabledWithUploadEnabled:NO];
-    [BandyerSDK.instance initializeWithApplicationId:@"YOUR APP ID" config:config];
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .tools(^(BDKToolsConfigurationBuilder *tools){
+                                              tools.broadcastScreensharing(@"group.com.acme.Acme", @"com.acme.Acme.BroadcastExtension")
+                                        })
+                                        .build()
+    [BandyerSDK.instance configure:config];
 
     return YES;
 }
@@ -102,11 +122,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ```
 
-## Filesharing tool
+## Whiteboard
 
-In order to opt-out the filesharing tool, you must provide a [FileshareToolConfiguration][fileshare-config-doc] configuration object to the [Config][config-fileshare-doc] object provided during the BandyerSDK initialisation. The [FileshareToolConfiguration][fileshare-config-doc] provides two factory methods analogous to the [WhiteboardToolConfiguration][whiteboard-config-doc] object. The [disabled][fileshare-disabled-method] factory method, disables the fileshare tool altogether. The fileshare tool is enabled by the default if you don't provide any configuration object.
-
-The following snippets of code will show you how you can disable the fileshare tool in your app:
+In order to opt-in for the **whiteboard** tool, you must enable it while configuring the SDK. By default the tool is disabled.
+The following code snippets will show you how you enable this tool in your app:
 
 ```swift
 import Bandyer
@@ -117,10 +136,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config = Config()
-        config.environment = .sandbox
-        config.fileshareConfiguration = FileshareToolConfiguration.disabled()
-        BandyerSDK.instance().initialize(withApplicationId: "YOUR APP ID", config: config)
+        let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+                                      .tools { tools in
+                                               tools.whiteboard(uploadEnabled: true)
+                                      }
+                                      .build()
+        BandyerSDK.instance.configure(config)
 
         return true
     }
@@ -139,10 +160,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BDKConfig *config = [BDKConfig new];
-    config.environment = BDKEnvironment.sandbox;
-    config.fileshareConfiguration = [BDKFileshareToolConfiguration disabled];
-    [BandyerSDK.instance initializeWithApplicationId:@"YOUR APP ID" config:config];
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .tools(^(BDKToolsConfigurationBuilder *tools){
+                                              tools.whiteboard()
+                                        })
+                                        .build()
+    [BandyerSDK.instance configure:config];
 
     return YES;
 }
@@ -150,11 +173,105 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ```
 
-[config-whiteboard-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)whiteboardConfiguration
-[config-fileshare-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)fileshareConfiguration
-[whiteboard-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html
-[whiteboard-disabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)disabled
-[whiteboard-enabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)enabledWithUploadEnabled:
-[fileshare-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKFileshareToolConfiguration.html
-[fileshare-disabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKFileshareToolConfiguration.html#/c:objc(cs)BDKFileshareToolConfiguration(cm)disabled
-[tools-selection-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Tools-selection-guide
+The **whiteboard** tool can also be enabled disabling its **upload** tool. When the upload tool is disabled, the user cannot upload images or files in the whiteboard.
+The following code snippets will show you how you can enable the whiteboard tool but disable the upload tool:
+
+```swift
+import Bandyer
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+                                      .tools { tools in
+                                               tools.whiteboard(uploadEnabled: false)
+                                      }
+                                      .build()
+        BandyerSDK.instance.configure(config)
+
+        return true
+    }
+}
+```
+
+```objective-c
+#import "AppDelegate.h"
+
+#import <Bandyer/Bandyer.h>
+
+@interface AppDelegate ()
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .tools(^(BDKToolsConfigurationBuilder *tools){
+                                              tools.whiteboardWithUploadDisabled()
+                                        })
+                                        .build()
+    [BandyerSDK.instance configure:config];
+
+    return YES;
+}
+
+@end
+```
+
+## Filesharing
+
+In order to opt-in for the **filesharing** tool, you must enable it while configuring the SDK. By default the tool is disabled.
+The following snippets of code will show you how you can enable this tool in your app:
+
+```swift
+import Bandyer
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
+                                      .tools { tools in
+                                               tools.fileshare()
+                                      }
+                                      .build()
+        BandyerSDK.instance.configure(config)
+
+        return true
+    }
+}
+```
+
+```objective-c
+#import "AppDelegate.h"
+
+#import <Bandyer/Bandyer.h>
+
+@interface AppDelegate ()
+@end
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
+                                        .tools(^(BDKToolsConfigurationBuilder *tools){
+                                              tools.fileshare()
+                                        })
+                                        .build()
+    [BandyerSDK.instance configure:config];
+
+    return YES;
+}
+
+@end
+```
+
+[screensharing-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Screen-sharing
+[tools-selection-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Tools-selection-guide
