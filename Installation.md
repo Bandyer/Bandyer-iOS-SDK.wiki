@@ -24,7 +24,7 @@ platform :ios, '10.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', ~> '2.5'
+    pod 'Bandyer', ~> '2.10.0'
 end
 ```
 
@@ -56,14 +56,7 @@ $ pod install --repo-update
 ## Carthage
 
 The Kaleyra Video iOS SDK supports installation through Carthage dependency manager. If you are new to [Carthage][carthage] we strongly suggest you to take a look at its [documentation][carthage-doc] before continuing reading this chapter.
-
-### BandyerSDK 2.x
-
-Carthage does not support shipping beta versions out of the box. As soon as the BandyerSDK 2.0 version is stable we will add a chapter to this guide.
-
-### BandyerSDK 1.x
-
-In order to add the BandyerSDK to your app using [Carthage][carthage], you must update your Cartfile adding the following directive replacing "version" with the actual version you are interested in:
+In order to add the Kaleyra Video SDK to your app using [Carthage][carthage], you must update your Cartfile adding the following directive replacing "version" with the actual version you are interested in:
 
 ```
 github "bandyer/bandyer-ios-sdk" ~> version
@@ -90,19 +83,16 @@ bothering you with a step by step guide.
 3. Then drag and drop the following projects into your XCode project: 
 	* `Socket.IO-Client-Swift`
 	* `Starscream`
-	* `TwilioChatClient`
 
 4. In your project's build configuration (Go to your project's settings and find the "Build Phases" tab, then in the "Target Dependencies" section) add the following frameworks:
 	* `Socket.IO-Client-Swift`
 	* `Starscream` 
- 	* `TwilioChatClient`
 	  
 5. Then find the "General" tab and under the "Embedded Binaries" section add:
   	* `Bandyer.framework`
 	* `WebRTC.framework`
 	* `Socket.IO-Client-Swift`
 	* `Starscream`
- 	* `TwilioChatClient`
 
 6. In the "Linked Frameworks and libraries" section add:
 	* `Foundation.framework`
