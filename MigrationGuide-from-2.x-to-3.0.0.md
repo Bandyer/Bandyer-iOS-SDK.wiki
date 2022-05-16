@@ -8,6 +8,7 @@ This guide will introduce you to the changes made to the Kaleyra Video SDK 3.0.0
 	- [Tools](#tools)
 	- [User authentication](#user-authentication)
 	- [Region](#region)
+	- [Manual recording](#manual-recording)
 - [Migrating to 3.0.0](#migrating-to-3-0-0)
 	- [Setup](#setup)
 	- [Connect](#connect)
@@ -17,6 +18,7 @@ This guide will introduce you to the changes made to the Kaleyra Video SDK 3.0.0
 		- [Incoming calls](#incoming-calls)
 		- [Observers](#observers)
 	- [CallViewControllerConfiguration](#callviewcontrollerconfiguration)
+	- [Starting outgoing calls](#starting-outgoing-calls)
 
 ### What's new
 
@@ -37,6 +39,10 @@ Starting from 3.0.0 version the Kaleyra Video SDK introduced a strong user authe
 
 The Kaleyra Video SDK added regional support. This means you can choose in which region of the world your users' data is stored. At the moment, the only two supported regions are **Europe** and **India**.
 Beware, every Region has its own dedicated infrastructure. Regions don't talk to each other, so you cannot connect one device to the **Europe** region another one to the **India** region and expect that they will be able to talk to each other. 
+
+#### Manual recording
+
+The Kaleyra Video SDK added manual recording support to this revision. A call with "manual recording" type may be recorded from a certain point in time, the call admin can start and stop the recording whenever she / he requires it. You can also create calls with "manual recording" option using the updated CallOptions initialisers and factory methods.
 
 ### Migrating to 3.0.0
 
@@ -418,6 +424,60 @@ func prepareCallWindow() {
 }
 ```
 
+#### Starting outgoing calls
+
+When you create an outgoing call you are now required to specify the recording type option using one of the [CallOptions][call-options-doc-ref] object initialisers or factory methods. Every call created or received by the Kaleyra Video SDK has a set of [CallOptions][call-options-doc-ref], one of this options is the "recordingType" option which determines whether the call is going to be / might be recorded or it won't be recorded.
+
+Let's pretend you were creating an outgoing call with "recording" option enabled in the 2.x.x SDK version like this: 
+
+```swift
+func startOutgoingCall() {
+    guard let path = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
+        fatalError("The fake file for the file capturer could not be found")
+    }
+
+    let config = CallViewControllerConfiguration()
+    let url = URL(fileURLWithPath: path)
+    config.fakeCapturerFileURL = url
+    callWindow?.setConfiguration(config)
+
+    let intent = StartOutgoingCallIntent(callees: aliases,
+                                         options: CallOptions(callType: .audioVideo,
+                                                              recorded: true,
+                                                              duration: 0))
+    callWindow?.presentCallViewController(for: intent) { error in
+         guard let error = error else { return }
+
+         debugPrint("An error occurred while presenting the call window \(error)")
+    }
+}
+```
+
+The code snippet above created an outgoing videocall with recording enabled. That call would have been recorded from start to end automatically without the intervention of any user participanting in the call. 
+Now in the 3.0.0 version you can create the same call specifying the [CallRecordingType][call-recording-type-doc-ref] the call in the [CallOptions][call-options-doc-ref] object initialiser:
+
+```swift
+func startOutgoingCall() {
+    guard let path = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
+        fatalError("The fake file for the file capturer could not be found")
+    }
+
+    let builder = CallViewControllerConfigurationBuilder()
+                    .withFakeCapturerFileURL(URL(fileURLWithPath: path))
+    callWindow?.setConfiguration(builder.build())
+
+    let intent = StartOutgoingCallIntent(callees: userIDs,
+                                         options: CallOptions(callType: .audioVideo,
+                                                              recordingType: .automatic,
+                                                              duration: 0))
+    callWindow?.presentCallViewController(for: intent) { error in
+        guard let error = error else { return }
+            
+        debugPrint("An error occurred while presenting the call window \(error)")            
+    }
+}
+```
+
 [config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Config.html
 [config-builder-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ConfigBuilder.html
 [call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClient.html
@@ -430,3 +490,5 @@ func prepareCallWindow() {
 [call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClientObserver.html
 [chat-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/ChatClientObserver.html
 [access-token-rest]: https://docs.bandyer.com/Bandyer-RESTAPI/#generate-credentials
+[call-options-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallOptions.html
+[call-recording-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/CallRecordingType.html
