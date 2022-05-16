@@ -19,8 +19,6 @@
 
 [Receiving an incoming call][incoming_call]
 
-[Call banner (Deprecated)][call_banner]
-
 # Sending and receiving messages
 [Chat client life cycle][chat_client]
 
@@ -30,8 +28,6 @@
 [VoIP notifications][voip]
 
 [In-app notifications][in-app-notifications]
-
-[In‐app message notifications (Deprecated)][in-app-message-notifications]
 
 # Advanced topics
 [UI customization][ui_customization]
@@ -76,11 +72,9 @@
 [call_client]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
 [outgoing_call]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [incoming_call]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
-[call_banner]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-banner-(deprecated)
 [chat_client]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle
 [opening_chat]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat
 [in-app-notifications]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
-[in-app-message-notifications]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-message-notifications
 [ui_customization]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/UI-Customization
 [user_details]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [custom_formatters]:
