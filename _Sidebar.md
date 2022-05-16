@@ -60,6 +60,8 @@
 
 [Stable][doc-stable]
 
+[2.10.0][2.10.0-doc]
+
 [1.7.3][1.7.3-doc]
 
 
@@ -95,3 +97,4 @@ https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
 [doc-latest]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
 [doc-stable]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/stable/index.html 
 [1.7.3-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/index.html
+[2.10.0-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/index.html
