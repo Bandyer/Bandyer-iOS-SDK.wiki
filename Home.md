@@ -59,6 +59,11 @@ Kaleyra Video iOS SDK 3.1.0 version is out.
 
 * [Release notes][rel_3.1.0]
 
+**09/06/2022**
+Kaleyra Video iOS SDK 3.0.1 version is out.
+
+* [Release notes][rel_3.0.1]
+
 **13/05/2022**
 Kaleyra Video iOS SDK 3.0.0 version is out.
 
@@ -276,6 +281,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
 [rel_3.1.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/3.1.0
+[rel_3.0.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/3.0.1
 [rel_3.0.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/3.0.0
 [rel_2.10.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/2.10.0
 [rel_3.0.0_beta]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/3.0.0-beta
