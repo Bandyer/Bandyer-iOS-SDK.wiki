@@ -4,7 +4,8 @@ The following guide will help you installing the Kaleyra Video iOS SDK in your a
 
 - [Cocoapods](#cocoapods)
 - [Carthage](#carthage)
-- [Manual installation](#manual-installation)
+- [Manual Installation for XCFramework](#manual-installation-for-xcframework)
+- [Manual installation for FAT framework](#manual-installation-for-fat-framework)
 
 ## Cocoapods
 
@@ -15,7 +16,7 @@ $ gem install cocoapods
 ```
 If you're new to CocoaPods, the website contains lots of helpful [documentation](http://docs.cocoapods.org).
 
-### BandyerSDK 2.x
+### BandyerSDK 3.x
 
 To integrate the latest SDK version into your Xcode project using Cocoapods, specify it in your `Podfile`:
 
@@ -24,7 +25,7 @@ platform :ios, '10.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', ~> '2.10.0'
+    pod 'Bandyer', ~> '3.1.0'
 end
 ```
 
@@ -34,16 +35,16 @@ Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in t
 $ pod install --repo-update
 ```
 
-### BandyerSDK 1.x
+### BandyerSDK 2.x
 
 To integrate an older SDK version into your Xcode project using CocoaPods, specify it in your `Podfile`:
 
 ```ruby
-platform :ios, '9.0'
+platform :ios, '10.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', '1.7.3'
+    pod 'Bandyer', '2.10.0'
 end
 ```
 
@@ -66,14 +67,18 @@ Then, once the Cartfile has been updated, you must tell carthage to checkout the
 
 ```bash
 # Move to your project root directory, where the Cartfile is located, then run the following command:
-$ carthage update --platform iOS
+$ carthage update --use-xcframeworks --platform iOS
 ```
 > If you see the following message: "Dependency "bandyer-ios-sdk" has no shared framework schemes for any of the platforms: iOS" when carthage has finished updating don't worry, it's not an issue.
 
-As with all frameworks included with [Carthage][carthage], you must also update the "FRAMEWORK_SEARCH_PATHS" build variable of your target telling Xcode where to look for additional frameworks. You must also embed the previously downloaded **Bandyer.framework** and the **WebRTC.framework** in your application target, otherwise you will get a runtime error whenever you try to launch your app. These steps however are required for any dynamic framework and are explained in detail in [Carthage documentation][carthage-doc], so we are not going to 
+As with all frameworks included with [Carthage][carthage], you must manually update your project configuration. These steps however are required for any dynamic framework and are explained in detail in [Carthage documentation][carthage-doc], so we are not going to 
 bothering you with a step by step guide.
 
-## Manual Installation
+## Manual Installation for XCFramework
+
+Coming soon...
+
+## Manual Installation for FAT framework
 
 1. Clone or download the SDK
 2. Then drag and drop the following frameworks into you XCode project
