@@ -8,6 +8,7 @@
 - [ARC](#arc)
 - [Bitcode](#bitcode)
 - [Architectures](#architectures)
+- [FAT vs XCFramework](#fat_vs_xcframework)
 
 ## Versions
 
@@ -17,6 +18,8 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 3.1.0                  | 27/06/2022     | -                | -                   |
+| 3.0.1                  | 09/06/2022     | -                | -                   |
 | 3.0.0                  | 13/05/2022     | -                | -                   |
 | 3.0.0-beta             | 26/04/2022     | -                | -                   |
 | 2.10.0                 | 29/04/2022     | -                | -                   |
@@ -55,6 +58,7 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 1.2.0                  | 27/06/2022     | -                | -                   |
 | 1.1.0                  | 17/12/2021     | -                | -                   |
 | 1.0.1                  | 12/10/2021     | -                | -                   |
 
@@ -96,6 +100,8 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 3.1.0                  | 5.1           | 5.3                    | 12.0          |
+| 3.0.1                  | 5.1           | 5.3                    | 12.0          |
 | 3.0.0                  | 5.1           | 5.3                    | 12.0          |
 | 3.0.0-beta             | 5.1           | 5.3                    | 12.0          |
 | 2.10.0                 | 5.1           | 5.3                    | 12.0          |
@@ -214,9 +220,18 @@ The Kaleyra Video iOS SDK uses ARC.
 The Kaleyra Video iOS SDK starting from the 2.6.0 version of the SDK and the 1.1.0 version of the broadcast extension supports bitcode.
 Older version of the SDK and the broadcast extension do not support bitcode
 
-## Supported Architectures
+## Architectures
 
-### BandyerSDK
+### BandyerSDK >= 3.1.0
+
+1. **arm**
+1. **arm64**
+1. **arm64e**
+1. **armv7**
+1. **armv7s**
+1. **x64**
+
+### BandyerSDK < 3.1.0
 
 1. **arm**
 1. **arm64**
@@ -231,7 +246,9 @@ Older version of the SDK and the broadcast extension do not support bitcode
 1. **arm64**
 1. **x64**
 
-> WARNING, Both **Bandyer** and **BandyerBroadcastExtension** are Fat dynamic frameworks. They contain slices for simulators and devices architectures. If you are submitting your app to the Apple App Store, you must make sure to remove the x86 and x64 architectures slices from the **Bandyer** and the **BandyerBroadcastExtension** frameworks embedded in your binary, otherwise your binary will be rejected because it contains unsupported architectures.  
+## FAT vs XCFramework
+
+Starting from the 3.1.0 version of the KaleyraVideoSDK and from the 1.2.0 version of the BandyerBroadcastExtension the binaries are shipped as XCFrameworks. The XCFramework versions can run on ARM and x86_64 simulators and ARM devices. Previous versions of the KaleyraVideoSDK and the BandyerBroadcastExtension were shipped as FAT frameworks without support for ARM simulators.
 
 
 [socket-io]: https://github.com/socketio/socket.io-client-swift
