@@ -18,6 +18,7 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 3.3.0                  | 21/09/2022     | -                | -                   |
 | 3.2.0                  | 01/08/2022     | -                | -                   |
 | 3.1.2                  | 14/07/2022     | -                | -                   |
 | 3.1.1                  | 02/07/2022     | -                | -                   |
@@ -103,6 +104,7 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 3.3.0                  | 5.1           | 5.5                    | 13.0          |
 | 3.2.0                  | 5.1           | 5.3                    | 12.0          |
 | 3.1.2                  | 5.1           | 5.3                    | 12.0          |
 | 3.1.1                  | 5.1           | 5.3                    | 12.0          |
@@ -191,9 +193,8 @@ The following Cocoa frameworks must be linked into the application target for pr
 
 Several third-party libraries are used within Kaleyra Video iOS SDK, and must be linked and referenced in order to make your app compile and link without errors:
 
-1. [Socket.IO-Client-Swift][socket-io] version >= 15.2
-2. [Starscream][starscream] version >= 3.1
-3. [TwilioChatClient][twilio] version >= 2.6
+1. [Socket.IO-Client-Swift][socket-io] version >= 16.0
+2. [Starscream][starscream] version >= 4.0
 
 ### BandyerBroadcastExtension
 
@@ -208,8 +209,8 @@ The following Cocoa frameworks must be linked into the extension target for prop
 
 Several third-party libraries are used within Kaleyra Video iOS SDK, and must be linked and referenced in order to make your app compile and link without errors. Beware, these frameworks must be embedded only once in your application. You must NOT embed any framework in your extension:
 
-1. [Socket.IO-Client-Swift][socket-io] version >= 15.2
-2. [Starscream][starscream] version >= 3.1
+1. [Socket.IO-Client-Swift][socket-io] version >= 16.0
+2. [Starscream][starscream] version >= 4.0
 
 ## Permissions
 
@@ -259,5 +260,4 @@ Starting from the 3.1.0 version of the KaleyraVideoSDK and from the 1.2.0 versio
 
 [socket-io]: https://github.com/socketio/socket.io-client-swift
 [starscream]: https://github.com/daltoniam/starscream
-[twilio]: https://www.twilio.com/chat
 [permission-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions
