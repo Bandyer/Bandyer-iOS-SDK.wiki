@@ -18,6 +18,7 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 3.4.0                  | 19/10/2022     | -                | -                   |
 | 3.3.0                  | 21/09/2022     | -                | -                   |
 | 3.2.0                  | 01/08/2022     | -                | -                   |
 | 3.1.2                  | 14/07/2022     | -                | -                   |
@@ -104,6 +105,7 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 3.4.0                  | 5.1           | 5.5                    | 13.0          |
 | 3.3.0                  | 5.1           | 5.5                    | 13.0          |
 | 3.2.0                  | 5.1           | 5.3                    | 12.0          |
 | 3.1.2                  | 5.1           | 5.3                    | 12.0          |
