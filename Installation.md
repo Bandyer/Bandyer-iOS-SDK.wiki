@@ -86,18 +86,18 @@ Coming soon...
 	* `WebRTC.framework`
 
 3. Then drag and drop the following projects into your XCode project: 
-	* `Socket.IO-Client-Swift`
-	* `Starscream`
+	* `Socket.IO-Client-Swift`  (3.5.0 version and below)
+	* `Starscream`  (3.5.0 version and below)
 
 4. In your project's build configuration (Go to your project's settings and find the "Build Phases" tab, then in the "Target Dependencies" section) add the following frameworks:
-	* `Socket.IO-Client-Swift`
-	* `Starscream` 
+	* `Socket.IO-Client-Swift` (3.5.0 version and below)
+	* `Starscream` (3.5.0 version and below)
 	  
 5. Then find the "General" tab and under the "Embedded Binaries" section add:
   	* `Bandyer.framework`
 	* `WebRTC.framework`
-	* `Socket.IO-Client-Swift`
-	* `Starscream`
+	* `Socket.IO-Client-Swift`  (3.5.0 version and below)
+	* `Starscream`  (3.5.0 version and below)
 
 6. In the "Linked Frameworks and libraries" section add:
 	* `Foundation.framework`
