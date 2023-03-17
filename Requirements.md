@@ -18,6 +18,7 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 3.5.0                  | 14/02/2023     | -                | -                   |
 | 3.4.2                  | 29/11/2022     | -                | -                   |
 | 3.4.1                  | 27/10/2022     | -                | -                   |
 | 3.4.0                  | 19/10/2022     | -                | -                   |
@@ -107,6 +108,8 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 | Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 3.6.0                  | 5.1           | 5.5                    | 13.0          |
+| 3.5.0                  | 5.1           | 5.5                    | 13.0          |
 | 3.4.2                  | 5.1           | 5.5                    | 13.0          |
 | 3.4.1                  | 5.1           | 5.5                    | 13.0          |
 | 3.4.0                  | 5.1           | 5.5                    | 13.0          |
@@ -197,11 +200,6 @@ The following Cocoa frameworks must be linked into the application target for pr
 
 > Kaleyra Video iOS SDK is linked with weak references to **CoreServices.framework**.
 
-Several third-party libraries are used within Kaleyra Video iOS SDK, and must be linked and referenced in order to make your app compile and link without errors:
-
-1. [Socket.IO-Client-Swift][socket-io] version >= 16.0
-2. [Starscream][starscream] version >= 4.0
-
 ### BandyerBroadcastExtension
 
 The BandyerBroadcastExtension requires several system frameworks to be linked to your extension. If you are using CocoaPods you can skip this chapter altogether. 
@@ -213,7 +211,10 @@ The following Cocoa frameworks must be linked into the extension target for prop
 1. **CoreImage.framework**
 1. **CoreMedia.framework**
 
-Several third-party libraries are used within Kaleyra Video iOS SDK, and must be linked and referenced in order to make your app compile and link without errors. Beware, these frameworks must be embedded only once in your application. You must NOT embed any framework in your extension:
+### Third party frameworks
+
+Starting from 3.6.0 version the SDK embeds all the dependencies it needs, if you are integrating with the 3.6.0 version or above you can skip the following section. However, older versions do not embed those dependencies and they are required in order to compile and run the SDK.
+Several third-party libraries are used within Kaleyra Video iOS SDK, and must be linked and referenced in order to make your app compile and link without errors:
 
 1. [Socket.IO-Client-Swift][socket-io] version >= 16.0
 2. [Starscream][starscream] version >= 4.0
