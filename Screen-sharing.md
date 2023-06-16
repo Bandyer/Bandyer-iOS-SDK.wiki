@@ -106,7 +106,7 @@ The **BandyerBroadcastExtension.framework** requires **iOS 12.0** and **Swift 5.
 
 | BandyerSDK  | BroadcastExtensionFramework   |
 |-------------|-------------------------------|
-|  3.0.0-beta |  1.1.0                        |
+|  3.x.x      |  1.1.0                        |
 |  2.10.0     |  1.1.0                        |
 |  2.9.0      |  1.1.0                        |
 |  2.8.0      |  1.1.0                        |
