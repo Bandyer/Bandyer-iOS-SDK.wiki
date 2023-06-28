@@ -2,10 +2,15 @@ The following guide will help you installing the Kaleyra Video iOS SDK in your a
 
 ## Table of contents:
 
+- [Swift package manager](#swift-package-manager)
 - [Cocoapods](#cocoapods)
 - [Carthage](#carthage)
 - [Manual Installation for XCFramework](#manual-installation-for-xcframework)
 - [Manual installation for FAT framework](#manual-installation-for-fat-framework)
+
+## Swift package manager
+
+Starting from 3.7.0 version the SDK supports Swift package manager. In order to add the package to your app, select add package in Xcode and use this repository URL from the Xcode user interface
 
 ## Cocoapods
 
