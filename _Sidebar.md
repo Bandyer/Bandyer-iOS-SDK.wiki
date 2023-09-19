@@ -12,6 +12,8 @@
 
 [Basic integration][basics]
 
+[Access Link][access-link]
+
 # Making and receiving calls
 [Call client life cycle][call_client]
 
@@ -71,6 +73,7 @@
 [installation]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [permissions]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions
 [basics]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[access-link]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Access-Link
 [call_client]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
 [outgoing_call]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [incoming_call]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
