@@ -65,8 +65,8 @@ The broadcast screen sharing feature is an optional feature, if you don't plan t
 
 ### Sections
 
-- [Broadcast upload extension](broadcast-upload-extension)
-- [Bandyer Broadcast Extension Framework](bandyer-broadcast-extension-framework)
+- [Broadcast upload extension](#broadcast-upload-extension)
+- [Bandyer Broadcast Extension Framework](#bandyer-broadcast-extension-framework)
 
 ### Broadcast upload extension
 
