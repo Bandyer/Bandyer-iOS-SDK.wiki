@@ -2,8 +2,8 @@ This guide is meant for the 3.0 SDK version. If you are looking for the 2.x vers
 
 ## Table of contents
 
-- [In app screen sharing](in-app-screen-sharing)
-- [Broadcast screen sharing](broadcast-screen-sharing)
+- [In app screen sharing](#in-app-screen-sharing)
+- [Broadcast screen sharing](#broadcast-screen-sharing)
 
 ## In app screen sharing
 
