@@ -341,16 +341,20 @@ It looks like this:
     },
     "content-available": 1
   },
+  "event": "on_call_incoming",
+  "room_id": "room_58fee601fcef",
   "data": {
     "initiator": "usr_123456789",
+    "roomAlias": "room_58fee601fcef",
     "options": {
       "callType": "audio_video",
       "creationDate": "2020-06-26T10:59:04.315Z",
       "duration": 0,
-      "live": 1,
-      "record": 0
+      "recordingType":"automatic",
+      "recording":"automatic",
+      "live": true,
+      "record": false
     },
-    "roomAlias": "room_58fee601fcef",
     "users": [
       {
         "status": "invited",
@@ -365,9 +369,7 @@ It looks like this:
         }
       }
     ]
-  },
-  "event": "on_call_incoming",
-  "room_id": "room_58fee601fcef"
+  }
 }
 ```
 
@@ -379,14 +381,16 @@ The Kaleyra Video SDK cares about information in the following format:
 ```json
 {
   "initiator": "usr_123456789",
+  "roomAlias": "room_58fee601fcef",
   "options": {
     "callType": "audio_video",
     "creationDate": "2020-06-26T10:59:04.315Z",
     "duration": 0,
-    "live": 1,
-    "record": 0
+    "recordingType":"automatic",
+    "recording":"automatic",
+    "live": true,
+    "record": false
   },
-  "roomAlias": "room_58fee601fcef",
   "users": [
     {
       "status": "invited",
