@@ -54,7 +54,7 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
-**08/11/2023**
+**24/11/2023**
 Kaleyra Video iOS SDK 3.10.1 version is out.
 
 * [Release notes][rel_3.10.1]
