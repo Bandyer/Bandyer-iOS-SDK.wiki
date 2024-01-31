@@ -40,6 +40,29 @@ Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in t
 $ pod install --repo-update
 ```
 
+#### Standalone framework
+
+Starting from version 3.10.2 we are allowing the installation of the Kaleyra Video framework as a standalone framework without the WebRTC framework when using Cocoapods. You are supposed to use this framework only if your app happens to have another framework providing the WebRTC framework in order to avoid conflicts
+
+> [!CAUTION]
+> Beware, the WebRTC framework is still needed in order to compile and run the application. Moreover, you are responsible for using a compatible WebRTC module. WebRTC versions starting from M100 and above should be supported.
+
+To integrate the standalone SDK version into your Xcode project using Cocoapods, specify it in your `Podfile`:
+
+```ruby
+platform :ios, '10.0'
+use_frameworks!
+
+target '<YOUR_TARGET_NAME>' do
+    pod 'Bandyer/Core', ~> '3.10.2'
+end
+```
+Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in the Podfile directory, run the following command:
+
+```bash
+$ pod install --repo-update
+```
+
 ### BandyerSDK 2.x
 
 To integrate an older SDK version into your Xcode project using CocoaPods, specify it in your `Podfile`:
