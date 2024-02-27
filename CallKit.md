@@ -464,8 +464,8 @@ Now that you have configured your app to handle CallKit you should take a look a
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
 [instartvideocallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartvideocallintent
 [instartcallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartcallintent
-[config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Config.html
+[config-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Config.html
 [objective-c-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
 [customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
-[user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
+[user-details-provider-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
