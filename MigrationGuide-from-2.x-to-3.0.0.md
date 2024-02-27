@@ -478,17 +478,17 @@ func startOutgoingCall() {
 }
 ```
 
-[config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Config.html
-[config-builder-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ConfigBuilder.html
-[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClient.html
-[chat-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/ChatClient.html
-[singleton-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html
-[session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Session.html
-[access-token-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/AccessTokenProvider.html
-[session-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/SessionObserver.html
-[incoming-call-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
-[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClientObserver.html
-[chat-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/ChatClientObserver.html
-[access-token-rest]: https://docs.bandyer.com/Bandyer-RESTAPI/#generate-credentials
-[call-options-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallOptions.html
-[call-recording-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/CallRecordingType.html
+[config-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Config.html
+[config-builder-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ConfigBuilder.html
+[call-client-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClient.html
+[chat-client-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/ChatClient.html
+[singleton-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html
+[session-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/Session.html
+[access-token-provider-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/AccessTokenProvider.html
+[session-observer-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/SessionObserver.html
+[incoming-call-observer-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
+[call-client-observer-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClientObserver.html
+[chat-client-observer-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/ChatClientObserver.html
+[access-token-rest]: https://bandyer.github.io/Bandyer-RESTAPI/#generate-credentials
+[call-options-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallOptions.html
+[call-recording-type-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Enums/CallRecordingType.html
