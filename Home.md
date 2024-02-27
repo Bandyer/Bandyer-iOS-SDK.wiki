@@ -443,8 +443,9 @@ If you're looking for the Android platform head over to our [Android repository]
 [mig_1.2.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [samples-objc]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [samples-swift]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
-[latest-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
-[stable-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/stable/index.html
+[latest-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
+[stable-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/stable/index.html
 [android]: https://github.com/Bandyer/Bandyer-Android-SDK
-[cordova]: https://github.com/Bandyer/Bandyer-Cordova-Plugin
-[xamarin]: https://github.com/Bandyer/BandyerSDK-Xamarin-Bindings
+[cordova]: https://github.com/KaleyraVideo/VideoCordovaPlugin
+[reactnative]: https://github.com/KaleyraVideo/VideoReactNativeModule
+[flutter]: https://github.com/KaleyraVideo/VideoFlutterPlugin
