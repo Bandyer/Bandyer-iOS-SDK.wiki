@@ -5,4 +5,4 @@ In order to start a call with an access link you must:
 - Configure the SDK as described [here](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started#sdk-configuration)
 - Present the CallWindow or the CallViewController providing it a JoinURLIntent as described [here](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL#start-the-call)
 
-An access link is just a join call URL. When you create calls using our REST APIs a set of join URLs are created for you, one for each participant. For more information take a look at our [REST API documentation](https://docs.bandyer.com/Bandyer-RESTAPI/#create-user)
+An access link is just a join call URL. When you create calls using our REST APIs a set of join URLs are created for you, one for each participant. For more information take a look at our [REST API documentation](https://developers.kaleyra.io/reference/video-v2-room-post)
