@@ -244,8 +244,8 @@ Beware, the code listing above omits any configuration code for the Kaleyra Vide
 [uiscenedelegate-doc-ref]: https://developer.apple.com/documentation/uikit/uiscenedelegate
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
 [make-outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
-[joinurl-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKJoinURLIntent.html
-[callclient-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClient.html
-[callwindow-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
+[joinurl-intent-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKJoinURLIntent.html
+[callclient-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BCXCallClient.html
+[callwindow-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
 [customizing-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [call-from-url-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL-2.x
