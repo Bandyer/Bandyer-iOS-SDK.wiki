@@ -372,7 +372,7 @@ You can find the code documentation for the latest version of the SDK [here][lat
 
 ## Looking for other platforms?
 
-If you're looking for the Android platform head over to our [Android repository][android] to get the latest SDK version. We also ship a Cordova plugin for Hybrid applications, head over to our [Cordova repository][cordova] to get our latest plugin version. Even more, we ship a [Flutter][flutter] and [ReactNative][reactnative].
+If you're looking for the Android platform head over to our [Android repository][android] to get the latest SDK version. We also ship a Cordova plugin for Hybrid applications, head over to our [Cordova repository][cordova] to get our latest plugin version. Even more, we ship also an sdk for [Flutter][flutter] and [ReactNative][reactnative].
 
 [requirements]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
