@@ -372,7 +372,7 @@ You can find the code documentation for the latest version of the SDK [here][lat
 
 ## Looking for other platforms?
 
-If you're looking for the Android platform head over to our [Android repository][android] to get the latest SDK version. We also ship a Cordova plugin for Hybrid applications, head over to our [Cordova repository][cordova] to get our latest plugin version. Even more, we ship a Xamarin binding suitable for Xamarin Native or Xamarin Forms apps, you can find it using NuGet, head over to our [Xamarin binding repository][xamarin] for more information.
+If you're looking for the Android platform head over to our [Android repository][android] to get the latest SDK version. We also ship a Cordova plugin for Hybrid applications, head over to our [Cordova repository][cordova] to get our latest plugin version. Even more, we ship a [Flutter][flutter] and [ReactNative][reactnative].
 
 [requirements]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
@@ -445,7 +445,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [samples-swift]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
 [latest-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/index.html
 [stable-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/stable/index.html
-[android]: https://github.com/Bandyer/Bandyer-Android-SDK
+[android]: https://github.com/KaleyraVideo/VideoAndroidSDK
 [cordova]: https://github.com/KaleyraVideo/VideoCordovaPlugin
 [reactnative]: https://github.com/KaleyraVideo/VideoReactNativeModule
 [flutter]: https://github.com/KaleyraVideo/VideoFlutterPlugin
