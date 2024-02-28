@@ -1,5 +1,6 @@
 # Introduction
 [Home][home]
+[Features][features]
 
 # Getting started
 [Get your credentials][credentials]
@@ -68,6 +69,7 @@
 
 
 [home]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki
+[features]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Features
 [credentials]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Get-your-credentials
 [requirements]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Requirements
 [installation]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
