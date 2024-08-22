@@ -192,9 +192,9 @@ Eventually, the final result should look like this:
 - [CallKit][callkit-guide-ref]
 - [VoIP notifications][voip-notifications-guide-ref]
 
-[user-details-provider-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
-[user-details-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/UserDetails.html
-[bandyersdk-singleton-instance-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BandyerSDK.html
+[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
+[user-details-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/UserDetails.html
+[bandyersdk-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html
 [callkit-doc-ref]: https://developer.apple.com/documentation/callkit
 [cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
 [callkit-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit

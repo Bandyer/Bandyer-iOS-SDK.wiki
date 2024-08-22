@@ -124,14 +124,14 @@ BandyerSDK.instance.notificationsCoordinator.formatter = formatter;
 ```
 
 [nsformatter-doc-ref]: https://developer.apple.com/documentation/foundation/nsformatter
-[call-view-controller-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewController.html
-[channel-view-controller-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewController.html
+[call-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKCallViewController.html
+[channel-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ChannelViewController.html
 [stringForObjectValue-doc-ref]: https://developer.apple.com/documentation/foundation/nsformatter/1415993-stringforobjectvalue 
-[user-details-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/UserDetails.html
-[call-window-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallWindow.html
-[call-view-controller-configuration-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
-[channel-view-controller-configuration-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
+[user-details-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/UserDetails.html
+[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/CallWindow.html
+[call-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
+[channel-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
 [customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
 [customizing-user-information-guide-fetching-info-section]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information#fetching-user-information
-[user-details-provider-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
-[in-app-notifications-coordinator-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
+[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
+[in-app-notifications-coordinator-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html

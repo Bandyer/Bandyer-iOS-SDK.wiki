@@ -248,11 +248,11 @@ You should be now ready to move to more advanced topics, like enabling CallKit s
 
 [receiving-an-incoming-call-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call-2.x 
 [call-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
-[incoming-call-observer-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
-[call-client-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/CallClient.html
-[handle-incoming-call-intent-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/HandleIncomingCallIntent.html
-[start-outgoing-call-intent-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/StartOutgoingCallIntent.html
-[call-object-doc-ref]: https://bandyer.github.io/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/Call.html
+[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
+[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/CallClient.html
+[handle-incoming-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/HandleIncomingCallIntent.html
+[start-outgoing-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/StartOutgoingCallIntent.html
+[call-object-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/Call.html
 [making-an-outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
 [callkit-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
 [voip-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
