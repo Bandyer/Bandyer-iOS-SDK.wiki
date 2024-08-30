@@ -54,6 +54,11 @@ We created a collection of tutorials that will guide you to easily integrate our
 
 ## News
 
+**29/08/2024**
+Kaleyra Video iOS SDK 4.0.0-alpha.1 version is out.
+
+* [Release notes][rel_4.0.0-alpha.1]
+
 **12/04/2024**
 Kaleyra Video iOS SDK 3.12.1 version is out.
 
@@ -395,6 +400,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [carthage]: https://github.com/Carthage/Carthage
 [installation-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Installation
 [getting_started]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started
+[rel_4.0.0-alpha.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/4.0.0-alpha.1
 [rel_3.12.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/3.12.1
 [rel_3.12.0]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/3.12.0
 [rel_3.11.1]: https://github.com/Bandyer/Bandyer-iOS-SDK/releases/tag/3.11.1
