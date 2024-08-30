@@ -65,6 +65,6 @@ Remember also to call the `stop()` [method](chat-client-stop) on the client when
 [chat-client-resume-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)resume 
 [chat-client-start]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)start
 [chat-client-stop]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)stop
-[open-chat-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-Chat
-[in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
-[chat-client-lifecycle-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle-1.x
+[open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat
+[in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
+[chat-client-lifecycle-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle-1.x

@@ -85,5 +85,5 @@ Whenever you don't need anymore the chat services, you must stop the client, usi
 [chat-state-paused-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStatePaused)
 [chat-state-resuming-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateResuming
 [chat-state-failed-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BCHChatClientState.html#/c:@E@BCHChatClientState@BCHChatClientStateFailed
-[open-chat-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-Chat
-[in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
+[open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat
+[in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications

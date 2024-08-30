@@ -383,4 +383,4 @@ Objective-c code follows:
 [4]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Protocols/BDKInAppFileShareNotificationTouchListener.html
 [5]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Protocols/BDKInAppChatNotificationTouchListener.html
 [6]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Protocols/ChannelViewControllerDelegate.html
-[7]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions
+[7]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Device-Permissions

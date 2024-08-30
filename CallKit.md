@@ -455,11 +455,11 @@ Now that you have configured your app to handle CallKit you should take a look a
 
 ## What's next
 
-* [VoIP notifications](https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications)
+* [VoIP notifications](https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications)
 
-[callkit-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit-2.x
+[callkit-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit-2.x
 [callkit-doc-ref]: https://developer.apple.com/documentation/callkit
-[voip-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
+[voip-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
 [cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
 [instartvideocallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartvideocallintent
@@ -467,5 +467,5 @@ Now that you have configured your app to handle CallKit you should take a look a
 [config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/Config.html
 [objective-c-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
-[customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html

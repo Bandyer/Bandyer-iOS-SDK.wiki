@@ -198,7 +198,7 @@ Eventually, the final result should look like this:
 [bandyersdk-singleton-instance-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BandyerSDK.html
 [callkit-doc-ref]: https://developer.apple.com/documentation/callkit
 [cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
-[callkit-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
-[contact-handles-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit#contact-handles
-[voip-notifications-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
-[customizing-user-information-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information-1.x
+[callkit-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
+[contact-handles-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit#contact-handles
+[voip-notifications-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
+[customizing-user-information-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-1.x

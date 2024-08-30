@@ -270,7 +270,7 @@ The next guide [Receiving an incoming call][receiving-incoming-call-guide-1.x] w
 - [Receiving an incoming call][receiving-incoming-call-guide-1.x]
 - [Customizing user information][customizing-user-information-guide-1.x] 
 
-[call-client-lifecycle-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle-1.x
+[call-client-lifecycle-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle-1.x
 [call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXCallClient.html
 [make-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKMakeCallIntent.html
 [audio-video-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo
@@ -279,7 +279,7 @@ The next guide [Receiving an incoming call][receiving-incoming-call-guide-1.x] w
 [call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/CallWindow.html
 [call-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKCallViewController.html
 [call-window-delegate-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/CallWindowDelegate.html
-[receiving-incoming-call-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call-1.x
-[customizing-user-information-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information-1.x
+[receiving-incoming-call-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call-1.x
+[customizing-user-information-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-1.x
 [objc-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift

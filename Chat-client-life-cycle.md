@@ -52,6 +52,6 @@ The chat client has two method overloads for adding an object as an observer, th
 [chat-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Enums/ChatClientState.html
 [chat-client-state-property-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/ChatClient.html#/c:@M@Bandyer@objc(pl)BDKChatClient(py)state
 [chat-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/ChatClientObserver.html
-[open-chat-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-Chat
-[in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
-[chat-client-lifecycle-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle-2.x
+[open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat
+[in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
+[chat-client-lifecycle-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle-2.x

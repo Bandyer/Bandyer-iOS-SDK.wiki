@@ -63,7 +63,7 @@ func subscribeAsIncomingCallObserver() {
 [call-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Enums/CallClientState.html
 [call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/CallClientObserver.html
 [incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
-[voip-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
-[outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
-[incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
-[call-client-lifecycle-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle-2.x
+[voip-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
+[outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
+[call-client-lifecycle-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle-2.x

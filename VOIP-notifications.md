@@ -416,9 +416,9 @@ We created two apps, one in [objective-c][objective-c-sample-app] and one in [sw
 
 You should now have a better understanding of how to integrate VoIP push notifications in your app. If you haven't already you should take a look at our [Receiving an incoming call][incoming-call-guide] guide that will show you how to handle an incoming call in your app.
 
-[voip-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications-2.x 
+[voip-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications-2.x 
 [callkit-doc]: https://developer.apple.com/documentation/callkit
-[callkit-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
+[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
 [rest-api-webhooks-doc]: https://bandyer.github.io/Bandyer-RESTAPI/#webhooks
 [automatic-builder-method]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/VoIPPushConfigurationBuilder.html#/s:7Bandyer28VoIPPushConfigurationBuilderC9automatic20pushRegistryDelegate34listenForNotificationsInForeground14payloadKeyPathySo06PKPushhI0_p_SbSSSgtF
 [pkpushregistry-doc-ref]: https://developer.apple.com/documentation/pushkit/pkpushregistry
@@ -428,5 +428,5 @@ You should now have a better understanding of how to integrate VoIP push notific
 [config-automatically-handle-voip-property]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)automaticallyHandleVoIPNotifications
 [objective-c-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [swift-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
-[incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
 

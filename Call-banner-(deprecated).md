@@ -147,4 +147,4 @@ extension MyViewController: CallBannerControllerDelegate {
 **That's it!** the steps you've seen are the only steps required to properly show the banner view.
 
 [1]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Classes/CallBannerController.html
-[call-banner-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-banner-1.x
+[call-banner-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-banner-1.x

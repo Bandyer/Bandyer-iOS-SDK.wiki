@@ -243,9 +243,9 @@ Beware, the code listing above omits any configuration code for the Kaleyra Vide
 [uiapplicationdelegate-doc-ref]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate
 [uiscenedelegate-doc-ref]: https://developer.apple.com/documentation/uikit/uiscenedelegate
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
-[make-outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
+[make-outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
 [joinurl-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKJoinURLIntent.html
 [callclient-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/BCXCallClient.html
 [callwindow-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/CallWindow.html
-[customizing-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
-[call-from-url-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-from-URL-2.x
+[customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
+[call-from-url-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-from-URL-2.x

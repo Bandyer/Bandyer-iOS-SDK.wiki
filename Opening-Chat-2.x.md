@@ -171,10 +171,10 @@ The next guide [In-app notifications][in-app-notifications-guide] will teach you
 [channel-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/ChannelViewController.html
 [channel-viewcontroller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/ChannelViewControllerConfiguration.html
 [open-chat-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/OpenChatIntent.html
-[chat-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Chat-client-life-cycle
-[in-app-notifications-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/In-app-notifications
-[custom-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[chat-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle
+[in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
+[custom-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [objc-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [swift-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
-[open-chat-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Opening-chat-1.x
+[open-chat-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-chat-1.x
  

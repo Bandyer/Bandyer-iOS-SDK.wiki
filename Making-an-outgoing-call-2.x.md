@@ -261,8 +261,8 @@ The next guide [Receiving an incoming call][incoming-call-guide] will show you h
 - [Receiving an incoming call][incoming-call-guide]
 - [Customizing user information][customizing-user-information-guide]
 
-[making-an-outgoing-call-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call-1.x
-[call-client-lifecycle-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle
+[making-an-outgoing-call-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call-1.x
+[call-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle
 [call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/BDKCallClient.html
 [start-outgoing-call-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKStartOutgoingCallIntent.html
 [audio-video-call-type-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo  
@@ -272,7 +272,7 @@ The next guide [Receiving an incoming call][incoming-call-guide] will show you h
 [call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/CallWindow.html
 [call-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKCallViewController.html
 [call-window-delegate-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/CallWindowDelegate.html
-[incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
-[customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
+[customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [objc-sample-apps]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
 [swift-sample-apps]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift

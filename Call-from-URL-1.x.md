@@ -250,8 +250,8 @@ Beware, the code listing above omits any initialization code for the BandyerSDK 
 [associated-domains-apple-guide]: https://developer.apple.com/documentation/security/password_autofill/setting_up_an_app_s_associated_domains#3001206
 [uiapplicationdelegate-doc-ref]: https://developer.apple.com/documentation/uikit/uiapplicationdelegate
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
-[make-outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
+[make-outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
 [joinurl-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKJoinURLIntent.html
 [callclient-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXCallClient.html
 [callwindow-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/CallWindow.html
-[customizing-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information

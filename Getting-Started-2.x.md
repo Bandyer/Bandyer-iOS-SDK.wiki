@@ -181,10 +181,10 @@ Now that you have a basic implementation that can connect to the Bandyer platfor
 
 [config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BDKConfig.html
 [call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/BDKCallClientObserver.html
-[call-client-life-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle 
-[outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
-[incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
-[getting-started-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started-1.x 
+[call-client-life-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle 
+[outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
+[getting-started-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Getting-Started-1.x 
 [open-session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
 [bandyer-singleton-instance-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
 [close-session-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession

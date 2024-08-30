@@ -279,6 +279,6 @@ The following screenshots show you the different appearance of all Bandyer view 
 [dark_mode_apple_guide]: https://developer.apple.com/design/human-interface-guidelines/ios/visual-design/dark-mode
 [ui_color_init_apple_doc_ref]: https://developer.apple.com/documentation/uikit/uicolor/3238041-init
 [in_app_notification_coordinator_doc_red]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
-[customizing-user-info-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
+[customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [custom_formatters]:
-https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Custom-formatters
+https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters

@@ -398,7 +398,7 @@ We created two apps, one in [objective-c][objective-c-sample-app] and one in [sw
 You should now have a better understanding of how to integrate VoIP push notifications in your app. If you haven't already you should take a look at our [Receiving an incoming call][incoming-call-guide] guide that will show you how to handle an incoming call in your app.
 
 [callkit-doc]: https://developer.apple.com/documentation/callkit
-[callkit-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
+[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
 [rest-api-webhooks-doc]: https://docs.bandyer.com/Bandyer-RESTAPI/#webhooks
 [config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/Classes/BDKConfig.html
 [pushregistrydelegate-property-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)pushRegistryDelegate
@@ -409,5 +409,5 @@ You should now have a better understanding of how to integrate VoIP push notific
 [notification-keypath-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath
 [objective-c-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [swift-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
-[incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
 

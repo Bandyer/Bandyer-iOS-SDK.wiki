@@ -166,6 +166,6 @@ As you might have noticed, even if the BandyerSDK call interface is updated with
 [call-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKCallViewControllerConfiguration.html
 [channel-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/ChannelViewControllerConfiguration.html
 [handle-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXHandleProvider.html
-[callkit-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
-[contact-handles-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit#contact-handles
-[voip-notifications-guide-ref]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/VOIP-notifications
+[callkit-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
+[contact-handles-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit#contact-handles
+[voip-notifications-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications

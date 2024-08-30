@@ -324,5 +324,5 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ```
 
-[screensharing-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Screen-sharing
-[tools-selection-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Tools-selection-guide
+[screensharing-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Screen-sharing
+[tools-selection-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Tools-selection-guide

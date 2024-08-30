@@ -214,7 +214,7 @@ Now that you have a basic implementation that can connect to the Kaleyra Video p
 [config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/Config.html
 [config-builder-swift-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ConfigBuilder.html
 [config-builder-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ConfigBuilderObjcAdapter.html
-[callkit-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/CallKit
+[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
 [session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/Session.html
 [access-token-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/AccessTokenProvider.html
 [connect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)connect:completion:
@@ -224,10 +224,10 @@ Now that you have a basic implementation that can connect to the Kaleyra Video p
 [provide-access-token-method-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/AccessTokenProviderObjc.html#/c:@M@Bandyer@objc(pl)BDKAccessTokenProvider(im)provideAccessTokenWithUserId:success:error:
 [call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/BDKCallClientObserver.html
 [rest-api-doc]: https://bandyer.github.io/Bandyer-RESTAPI/#generate-credentials
-[call-client-life-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Call-client-life-cycle 
-[outgoing-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Making-an-outgoing-call
-[incoming-call-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Receiving-an-incoming-call
-[getting-started-guide-2.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Getting-Started-2.x 
+[call-client-life-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle 
+[outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
+[getting-started-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Getting-Started-2.x 
 [open-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
 [bandyer-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
 [close-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession

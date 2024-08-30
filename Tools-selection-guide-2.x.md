@@ -157,4 +157,4 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 [whiteboard-enabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)enabledWithUploadEnabled:
 [fileshare-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKFileshareToolConfiguration.html
 [fileshare-disabled-method]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKFileshareToolConfiguration.html#/c:objc(cs)BDKFileshareToolConfiguration(cm)disabled
-[tools-selection-guide-1.x]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Tools-selection-guide
+[tools-selection-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Tools-selection-guide

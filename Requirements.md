@@ -328,4 +328,4 @@ Starting from the 3.1.0 version of the KaleyraVideoSDK and from the 1.2.0 versio
 
 [socket-io]: https://github.com/socketio/socket.io-client-swift
 [starscream]: https://github.com/daltoniam/starscream
-[permission-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Device-Permissions
+[permission-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Device-Permissions

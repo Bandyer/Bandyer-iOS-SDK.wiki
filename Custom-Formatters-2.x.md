@@ -130,7 +130,7 @@ BandyerSDK.instance.notificationsCoordinator.formatter = formatter;
 [call-window-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/CallWindow.html
 [call-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKCallViewControllerConfiguration.html
 [channel-view-controller-configuration-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/ChannelViewControllerConfiguration.html
-[customizing-user-information-guide]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information
-[customizing-user-information-guide-fetching-info-section]: https://github.com/Bandyer/Bandyer-iOS-SDK/wiki/Customizing-user-information#fetching-user-information
+[customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
+[customizing-user-information-guide-fetching-info-section]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information#fetching-user-information
 [user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKUserDetailsProvider.html
 [in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKInAppNotificationsCoordinator.html
