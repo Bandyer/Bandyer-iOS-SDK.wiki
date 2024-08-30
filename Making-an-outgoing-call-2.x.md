@@ -274,5 +274,5 @@ The next guide [Receiving an incoming call][incoming-call-guide] will show you h
 [call-window-delegate-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.9.0/Protocols/CallWindowDelegate.html
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
 [customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
-[objc-sample-apps]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
+[objc-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples

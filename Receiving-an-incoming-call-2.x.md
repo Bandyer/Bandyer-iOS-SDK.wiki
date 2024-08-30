@@ -210,5 +210,5 @@ You should be now ready to move to more advanced topics, like enabling CallKit s
 [callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
 [voip-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
 [customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
-[objc-sample-apps]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
+[objc-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples

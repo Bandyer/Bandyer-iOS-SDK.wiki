@@ -327,5 +327,5 @@ We created two apps, one in [objective-c][objective-c-sample] and one in [swift]
 
 [guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Screen-sharing-2.x
 [apple-developer-site]: https://developer.apple.com
-[objective-c-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/Broadcast-Example
+[objective-c-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc/tree/master/Broadcast-Example
 [swift-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples/tree/master/BroadcastExample
