@@ -18,6 +18,7 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 4.0.0-alpha.1          | 29/08/2024     | -                | -                   |
 | 3.12.1                 | 16/04/2024     | -                | -                   |
 | 3.12.0                 | 12/04/2024     | -                | -                   |
 | 3.11.1                 | 10/04/2024     | -                | -                   |
@@ -87,29 +88,36 @@
 
 ## Platforms
 
-### BandyerSDK
+### KaleyraVideoSDK
 
 The Kaleyra Video iOS SDK supports iOS platform only. It requires **iOS 10.0** or above.
 Starting from version 2.0 and its beta versions the Kaleyra Video iOS SDK requires iOS 10.0 or above.
 The 1.x branch required **iOS 9.0** or above.
 
-| Bandyer version        | Platform | Minimum deployment target (compile time) | Runtime target |  
+| Version                | Platform | Minimum deployment target (compile time) | Runtime target |  
 |------------------------|----------|------------------------------------------|----------------|
+| 4.x.x                  | iOS      | 14.0                                     | 15.0           |
 | 3.x.x                  | iOS      | 10.0                                     | 12.0           |
 | 2.x.x                  | iOS      | 10.0                                     | 10.0           |
 | 1.x.x                  | iOS      | 9.0                                      | 10.0           |
 
-### BandyerBroadcastExtension
+### BroadcastExtension
 
-The BandyerBroadcastExtension framework supports iOS platform only. It requires **iOS 12.0** or above.
+The KaleyraVideoBroadcastExtension framework supports iOS platform only. It requires **iOS 12.0** or above.
 
 ## Swift
 
-Both the BandyerSDK and the BandyerBroadcastExtension frameworks use Swift 5.1
+Both the KaleyraVideoSDK and the KaleyraVideoBroadcastExtension frameworks use Swift 5.1
 
 ### Objective-c apps
 
-Both the BandyerSDK and the BandyerBroadcastExtension are a mix of Objective-c and Swift code, this means that even if your application or your Broadcast extension are written entirely in Objective-c you must embed Swift standard libraries, otherwise the dynamic linker will fail when launching your app or extension. 
+#### Version 4
+
+Starting from version 4.0.0 the KaleyraVideoSDK drops support to objective-c.
+
+### Version 3 and earlier
+
+Both the KaleyraVideoSDK and the KaleyraVideoBroadcastExtension are a mix of Objective-c and Swift code, this means that even if your application or your Broadcast extension are written entirely in Objective-c you must embed Swift standard libraries, otherwise the dynamic linker will fail when launching your app or extension. 
 
 ### Swift compatibility
 
@@ -117,12 +125,13 @@ As you might already know, Swift has reached ABI stability in version 5.0 (ABI s
 
 #### Forward compatible versions
 
-Below you will find a table specifying which version of the Bandyer module has been compiled with library evolution enabled along with the compiler version used to compile it.
+Below you will find a table specifying which version of the KaleyraVideoSDK module has been compiled with library evolution enabled along with the compiler version used to compile it.
 
-##### BandyerSDK
+##### KaleyraVideoSDK
 
-| Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
+| Module version         | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 4.0.0-alpha.1          | 5.1           | 5.10                   | 15.3          |
 | 3.12.1                 | 5.1           | 5.5                    | 13.0          |
 | 3.12.0                 | 5.1           | 5.5                    | 13.0          |
 | 3.11.1                 | 5.1           | 5.5                    | 13.0          |
@@ -176,9 +185,9 @@ Below you will find a table specifying which version of the Bandyer module has b
 | 1.4.0                  | 5.1           | 5.1.3                  | 11.3.1        |
 | 1.3.0                  | 5.1           | 5.1.2                  | 11.2.1        |
 
-##### BandyerBroadcastExtension
+##### BroadcastExtension
 
-| Bandyer Module version | Swift version | Swift compiler version | Xcode version | 
+| Module version         | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
 | 1.1.0                  | 5.1           | 5.3                    | 12.0          |
 | 1.0.1                  | 5.1           | 5.3                    | 12.0          |
@@ -188,9 +197,9 @@ Below you will find a table specifying which version of the Bandyer module has b
 
 #### Compiler specific versions
 
-Below you will find a table specifying which Bandyer versions have not been compiled with library evolution. This means each module version can be imported in modules compiled against the same compiler version
+Below you will find a table specifying which SDK versions have not been compiled with library evolution. This means each module version can be imported in modules compiled against the same compiler version
 
-| Bandyer Module version | Swift version |  Xcode version | 
+| Module version         | Swift version |  Xcode version | 
 |------------------------|---------------|----------------|
 | 1.2.2                  | 5.1           | 11.1           |
 | 1.2.1                  | 5.1           | 11.1           |
@@ -204,10 +213,33 @@ All versions starting from **1.0.0** to **1.1.1** do not contain any Swift code
 
 ## Frameworks
 
-### BandyerSDK
+### KaleyraVideoSDK
 
-The Kaleyra Video iOS SDK requires several system frameworks to be linked to your app. If you are using CocoaPods you can skip this chapter altogether. 
+The KaleyraVideoSDK requires several system frameworks to be linked to your app. If you are using CocoaPods or SPM you can skip this chapter altogether. 
 The following Cocoa frameworks must be linked into the application target for proper compilation:
+
+#### Version 4.x.x:
+1. **Foundation.framework**
+1. **UIKit.framework**
+1. **AVFoundation.framework**
+1. **SystemConfiguration.framework**
+1. **WebKit.framework**
+1. **MediaPlayer.framework** 
+1. **CoreGraphics.framework**
+1. **CoreMedia.framework**
+1. **CoreImage.framework**
+1. **CoreServices.framework**
+1. **Photos.framework**
+1. **Security.framework**
+1. **PushKit.framework**
+1. **CallKit.framework** 
+1. **Intents.framework** 
+1. **ReplayKit.framework** 
+1. **CoreServices.framework** 
+1. **Combine.framework**
+1. **UniformTypeIdentifier.framework**
+
+#### Version 3.x.x:
 
 1. **Foundation.framework**
 1. **UIKit.framework**
@@ -229,9 +261,9 @@ The following Cocoa frameworks must be linked into the application target for pr
 
 > Kaleyra Video iOS SDK is linked with weak references to **CoreServices.framework**.
 
-### BandyerBroadcastExtension
+### BroadcastExtension
 
-The BandyerBroadcastExtension requires several system frameworks to be linked to your extension. If you are using CocoaPods you can skip this chapter altogether. 
+The KaleyraVideoBroadcastExtension requires several system frameworks to be linked to your extension. If you are using CocoaPods or SPM you can skip this chapter altogether. 
 The following Cocoa frameworks must be linked into the extension target for proper compilation:
 
 1. **Foundation.framework**
@@ -260,12 +292,12 @@ The Kaleyra Video iOS SDK uses ARC.
 
 ## Bitcode
 
-The Kaleyra Video iOS SDK starting from the 2.6.0 version of the SDK and the 1.1.0 version of the broadcast extension supports bitcode.
+Starting from version 4.0.0 bitcode has been removed from the SDK. From the 2.6.0 version to the latest 3.x version of the SDK and from the 1.1.0 version to the latest 1.x version of the broadcast extension supports bitcode.
 Older version of the SDK and the broadcast extension do not support bitcode
 
 ## Architectures
 
-### BandyerSDK >= 3.1.0
+### KaleyraVideoSDK >= 3.1.0
 
 1. **arm**
 1. **arm64**
@@ -274,7 +306,7 @@ Older version of the SDK and the broadcast extension do not support bitcode
 1. **armv7s**
 1. **x64**
 
-### BandyerSDK < 3.1.0
+### KaleyraVideoSDK < 3.1.0
 
 1. **arm**
 1. **arm64**
@@ -284,14 +316,14 @@ Older version of the SDK and the broadcast extension do not support bitcode
 1. **x64**
 1. **x86** 
 
-### BandyerBroadcastExtension
+### KaleyraVideoBroadcastExtension
 
 1. **arm64**
 1. **x64**
 
 ## FAT vs XCFramework
 
-Starting from the 3.1.0 version of the KaleyraVideoSDK and from the 1.2.0 version of the BandyerBroadcastExtension the binaries are shipped as XCFrameworks. The XCFramework versions can run on ARM and x86_64 simulators and ARM devices. Previous versions of the KaleyraVideoSDK and the BandyerBroadcastExtension were shipped as FAT frameworks without support for ARM simulators.
+Starting from the 3.1.0 version of the KaleyraVideoSDK and from the 1.2.0 version of the KaleyraVideoBroadcastExtension the binaries are shipped as XCFrameworks. The XCFramework versions can run on ARM and x86_64 simulators and ARM devices. Previous versions of the KaleyraVideoSDK and the KaleyraVideoBroadcastExtension were shipped as FAT frameworks without support for ARM simulators.
 
 
 [socket-io]: https://github.com/socketio/socket.io-client-swift
