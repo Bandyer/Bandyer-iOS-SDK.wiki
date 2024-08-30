@@ -173,11 +173,11 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 - [Customizing the user information][customizing-user-info-guide]
 
 [in-app-message-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-message-notifications
-[in-app-notifications-coordinator-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKInAppNotificationsCoordinator.html
-[message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/MessageNotificationController.html
-[in-app-chat-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKInAppChatNotificationTouchListener.html 
-[in-app-fileshare-notification-touch-listener-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKInAppFileShareNotificationTouchListener.html 
-[channel-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/ChannelViewController.html
-[call-view-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKCallViewController.html
+[in-app-notifications-coordinator-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKInAppNotificationsCoordinator.html
+[message-notification-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/MessageNotificationController.html
+[in-app-chat-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKInAppChatNotificationTouchListener.html 
+[in-app-fileshare-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKInAppFileShareNotificationTouchListener.html 
+[channel-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/ChannelViewController.html
+[call-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BDKCallViewController.html
 [open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat
 [customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information

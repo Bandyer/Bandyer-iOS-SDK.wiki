@@ -154,8 +154,8 @@ Now that you have a basic implementation that can connect to the Bandyer platfor
 * [Making an outgoing call][outgoing-call-guide]
 * [Receiving an incoming call][incoming-call-guide]
 
-[config-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/BDKConfig.html
-[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXCallClientObserver.html
+[config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKConfig.html
+[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Protocols/BCXCallClientObserver.html
 [call-client-life-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle 
 [outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call

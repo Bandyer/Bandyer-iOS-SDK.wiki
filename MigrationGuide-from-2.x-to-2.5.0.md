@@ -125,6 +125,6 @@ extension MyObject: CallWindowDelegate {
 We improved the navigation flows between the Bandyer UI screens and the app screens.
 
 
-[1]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.5.0/Classes/CallWindow.html
-[2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.5.0/Classes/CallBannerController.html
-[3]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.5.0/Protocols/CallWindowDelegate.html
+[1]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.5.0/Classes/CallWindow.html
+[2]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.5.0/Classes/CallBannerController.html
+[3]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.5.0/Protocols/CallWindowDelegate.html

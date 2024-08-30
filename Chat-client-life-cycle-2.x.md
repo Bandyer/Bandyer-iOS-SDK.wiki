@@ -51,20 +51,20 @@ Remember also to call the `stop()` [method](chat-client-stop) on the client when
 - [Opening a chat][open-chat-guide]
 - [In-app notifications][in-app-notifications-guide]
 
-[chat-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html
-[chat-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html
-[chat-client-state-property-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(py)state
-[chat-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClientObserver.html
-[chat-state-stopped-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateStopped
-[chat-state-running-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateRunning
-[chat-state-starting-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateStarting
-[chat-state-paused-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStatePaused)
-[chat-state-resuming-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateResuming
-[chat-state-failed-doc-ref]: (https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateFailed
-[chat-client-pause-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)pause
-[chat-client-resume-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)resume 
-[chat-client-start]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)start
-[chat-client-stop]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)stop
+[chat-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html
+[chat-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html
+[chat-client-state-property-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(py)state
+[chat-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKChatClientObserver.html
+[chat-state-stopped-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateStopped
+[chat-state-running-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateRunning
+[chat-state-starting-doc-ref]: (https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateStarting
+[chat-state-paused-doc-ref]: (https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStatePaused)
+[chat-state-resuming-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateResuming
+[chat-state-failed-doc-ref]: (https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Enums/BDKChatClientState.html#/c:@E@BDKChatClientState@BDKChatClientStateFailed
+[chat-client-pause-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)pause
+[chat-client-resume-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)resume 
+[chat-client-start]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)start
+[chat-client-stop]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKChatClient.html#/c:objc(pl)BDKChatClient(im)stop
 [open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat
 [in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
 [chat-client-lifecycle-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle-1.x

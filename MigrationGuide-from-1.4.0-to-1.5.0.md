@@ -377,10 +377,10 @@ Objective-c code follows:
 
 ```
 
-[1]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Classes/CallWindow.html
-[2]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Classes/MessageNotificationController.html
-[3]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Protocols/BDKInAppNotificationsCoordinator.html
-[4]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Protocols/BDKInAppFileShareNotificationTouchListener.html
-[5]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Protocols/BDKInAppChatNotificationTouchListener.html
-[6]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.5.0/Protocols/ChannelViewControllerDelegate.html
+[1]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.5.0/Classes/CallWindow.html
+[2]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.5.0/Classes/MessageNotificationController.html
+[3]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.5.0/Protocols/BDKInAppNotificationsCoordinator.html
+[4]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.5.0/Protocols/BDKInAppFileShareNotificationTouchListener.html
+[5]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.5.0/Protocols/BDKInAppChatNotificationTouchListener.html
+[6]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.5.0/Protocols/ChannelViewControllerDelegate.html
 [7]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Device-Permissions

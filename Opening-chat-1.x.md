@@ -219,8 +219,8 @@ The next guide [In-app notifications][in-app-notifications-guide] will teach you
 - [In-app notifications][in-app-notifications-guide]
 - [Customizing user information][custom-user-info-guide]
 
-[channel-viewcontroller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/ChannelViewController.html
-[open-chat-intent-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Classes/OpenChatIntent.html
+[channel-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/ChannelViewController.html
+[open-chat-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/OpenChatIntent.html
 [chat-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle
 [in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
 [custom-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information

@@ -328,7 +328,7 @@ Make sure to replace the app group and the extension bundle identifiers with you
 We created two apps, one in [objective-c][objective-c-sample] and one in [swift][swift-sample] to show you how to integrate the BandyerBroadcastExtension in a real app
 
 [apple-developer-site]: https://developer.apple.com
-[broadcast-tool-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKBroadcastScreensharingToolConfiguration.html
-[config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKConfig.html
+[broadcast-tool-config-doc]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BDKBroadcastScreensharingToolConfiguration.html
+[config-doc]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BDKConfig.html
 [objective-c-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc/tree/master/Broadcast-Example
 [swift-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples/tree/master/BroadcastExample

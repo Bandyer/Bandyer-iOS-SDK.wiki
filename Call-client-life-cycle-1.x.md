@@ -48,9 +48,9 @@ Remember also to stop the client when you log out your user or your app is going
 - [Making an outgoing call][outgoing-call-guide]
 - [Receiving an incoming call][incoming-call-guide]
 
-[call-client-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXCallClient.html
-[call-client-state-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Enums/BCXCallClientState.html
-[call-client-observer-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.7.3/Protocols/BCXCallClientObserver.html
+[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Protocols/BCXCallClient.html
+[call-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Enums/BCXCallClientState.html
+[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Protocols/BCXCallClientObserver.html
 [voip-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
 [outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
