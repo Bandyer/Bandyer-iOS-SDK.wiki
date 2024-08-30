@@ -466,7 +466,7 @@ If you're looking for the Android platform head over to our [Android repository]
 [mig_1.3.0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
 [mig_1.2.0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [samples-objc]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
-[samples-swift]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
+[samples-swift]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
 [latest-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/index.html
 [stable-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/stable/index.html
 [android]: https://github.com/KaleyraVideo/VideoAndroidSDK

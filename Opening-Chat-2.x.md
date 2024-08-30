@@ -175,6 +175,6 @@ The next guide [In-app notifications][in-app-notifications-guide] will teach you
 [in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
 [custom-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [objc-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
-[swift-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
+[swift-samples]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
 [open-chat-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-chat-1.x
  

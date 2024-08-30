@@ -408,6 +408,6 @@ You should now have a better understanding of how to integrate VoIP push notific
 [config-automatically-handle-voip-property]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)automaticallyHandleVoIPNotifications
 [notification-keypath-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)notificationPayloadKeyPath
 [objective-c-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
-[swift-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
+[swift-sample-app]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
 

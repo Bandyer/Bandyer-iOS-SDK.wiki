@@ -331,4 +331,4 @@ We created two apps, one in [objective-c][objective-c-sample] and one in [swift]
 [broadcast-tool-config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKBroadcastScreensharingToolConfiguration.html
 [config-doc]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKConfig.html
 [objective-c-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/Broadcast-Example
-[swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/BroadcastExample
+[swift-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples/tree/master/BroadcastExample

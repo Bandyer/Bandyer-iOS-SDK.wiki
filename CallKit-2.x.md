@@ -565,6 +565,6 @@ Now that you have configured your app to handle CallKit you should take a look a
 [instartcallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartcallintent
 [bdkconfig-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Classes/BDKConfig.html
 [objective-c-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
-[swift-sample]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
+[swift-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [user-details-provider-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/2.10.0/Protocols/BDKUserDetailsProvider.html

@@ -427,6 +427,6 @@ You should now have a better understanding of how to integrate VoIP push notific
 [config-builder-disable-incoming-calls-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ConfigBuilder.html#/s:7Bandyer13ConfigBuilderC26disableDirectIncomingCallsACyF
 [config-automatically-handle-voip-property]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)automaticallyHandleVoIPNotifications
 [objective-c-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
-[swift-sample-app]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift/tree/master/CallKit-Voip-Example
+[swift-sample-app]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples/tree/master/CallKit-Voip-Example
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
 

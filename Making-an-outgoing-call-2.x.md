@@ -275,4 +275,4 @@ The next guide [Receiving an incoming call][incoming-call-guide] will show you h
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
 [customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [objc-sample-apps]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
-[swift-sample-apps]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
+[swift-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples

@@ -126,4 +126,4 @@ The next guide [Customizing user information][customizing-user-information-guide
 [message-notification-controller-doc-ref]: https://docs.bandyer.com/Bandyer-iOS-SDK/BandyerSDK/1.4.0/Classes/MessageNotificationController.html
 [customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [objective-c-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples
-[swift-samples]: https://github.com/Bandyer/Bandyer-iOS-SDK-Samples-Swift
+[swift-samples]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
