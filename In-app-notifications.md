@@ -180,10 +180,10 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 - [Customizing the user information][customizing-user-info-guide]
 
 [in-app-notifications-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications-2.x
-[in-app-notifications-coordinator-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/InAppNotificationsCoordinator.html
-[in-app-chat-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/InAppChatNotificationTouchListener.html
-[in-app-fileshare-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/InAppFileShareNotificationTouchListener.html
-[channel-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ChannelViewController.html
-[call-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKCallViewController.html
+[in-app-notifications-coordinator-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/InAppNotificationsCoordinator.html
+[in-app-chat-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/InAppChatNotificationTouchListener.html
+[in-app-fileshare-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/InAppFileShareNotificationTouchListener.html
+[channel-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ChannelViewController.html
+[call-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKCallViewController.html
 [open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat
 [customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information

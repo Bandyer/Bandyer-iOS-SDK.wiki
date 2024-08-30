@@ -165,6 +165,6 @@ Below you'll find all the keys the call feedback UI will look for when it is dis
 
 
 [guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-rating-2.x
-[CallViewControllerConfiguration]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/CallViewControllerConfiguration.html
-[CallViewControllerConfigurationBuilder]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/CallViewControllerConfigurationBuilder.html
-[Theme]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/Theme.html
+[CallViewControllerConfiguration]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/CallViewControllerConfiguration.html
+[CallViewControllerConfigurationBuilder]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/CallViewControllerConfigurationBuilder.html
+[Theme]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/Theme.html

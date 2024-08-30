@@ -123,14 +123,14 @@ BandyerSDK.instance.notificationsCoordinator.formatter = formatter;
 ```
 
 [nsformatter-doc-ref]: https://developer.apple.com/documentation/foundation/nsformatter
-[call-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BDKCallViewController.html
-[channel-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/ChannelViewController.html
+[call-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/BDKCallViewController.html
+[channel-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/ChannelViewController.html
 [stringForObjectValue-doc-ref]: https://developer.apple.com/documentation/foundation/nsformatter/1415993-stringforobjectvalue 
-[user-details-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BDKUserDetails.html
-[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/CallWindow.html
-[call-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BDKCallViewControllerConfiguration.html
-[channel-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/ChannelViewControllerConfiguration.html
+[user-details-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/BDKUserDetails.html
+[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/CallWindow.html
+[call-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/BDKCallViewControllerConfiguration.html
+[channel-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/ChannelViewControllerConfiguration.html
 [customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [customizing-user-information-guide-fetching-info-section]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information#fetching-user-information
-[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKUserDetailsProvider.html
-[in-app-notifications-coordinator-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKInAppNotificationsCoordinator.html
+[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Protocols/BDKUserDetailsProvider.html
+[in-app-notifications-coordinator-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Protocols/BDKInAppNotificationsCoordinator.html

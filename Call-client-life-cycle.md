@@ -59,10 +59,10 @@ func subscribeAsIncomingCallObserver() {
 - [Making an outgoing call][outgoing-call-guide]
 - [Receiving an incoming call][incoming-call-guide]
 
-[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/CallClient.html
-[call-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Enums/CallClientState.html
-[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/CallClientObserver.html
-[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
+[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallClient.html
+[call-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/CallClientState.html
+[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallClientObserver.html
+[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/IncomingCallObserver.html
 [voip-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
 [outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call

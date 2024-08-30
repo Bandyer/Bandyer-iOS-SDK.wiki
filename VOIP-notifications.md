@@ -420,12 +420,12 @@ You should now have a better understanding of how to integrate VoIP push notific
 [callkit-doc]: https://developer.apple.com/documentation/callkit
 [callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
 [rest-api-webhooks-doc]: https://bandyer.github.io/Bandyer-RESTAPI/#webhooks
-[automatic-builder-method]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/VoIPPushConfigurationBuilder.html#/s:7Bandyer28VoIPPushConfigurationBuilderC9automatic20pushRegistryDelegate34listenForNotificationsInForeground14payloadKeyPathySo06PKPushhI0_p_SbSSSgtF
+[automatic-builder-method]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/VoIPPushConfigurationBuilder.html#/s:7Bandyer28VoIPPushConfigurationBuilderC9automatic20pushRegistryDelegate34listenForNotificationsInForeground14payloadKeyPathySo06PKPushhI0_p_SbSSSgtF
 [pkpushregistry-doc-ref]: https://developer.apple.com/documentation/pushkit/pkpushregistry
 [pkpushregistry-delegate-doc-ref]: https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate
-[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/IncomingCallObserver.html
-[config-builder-disable-incoming-calls-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ConfigBuilder.html#/s:7Bandyer13ConfigBuilderC26disableDirectIncomingCallsACyF
-[config-automatically-handle-voip-property]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)automaticallyHandleVoIPNotifications
+[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/IncomingCallObserver.html
+[config-builder-disable-incoming-calls-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ConfigBuilder.html#/s:7Bandyer13ConfigBuilderC26disableDirectIncomingCallsACyF
+[config-automatically-handle-voip-property]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)automaticallyHandleVoIPNotifications
 [objective-c-sample-app]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-sample-app]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call

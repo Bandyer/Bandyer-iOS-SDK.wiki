@@ -254,15 +254,15 @@ The next guide [Receiving an incoming call][incoming-call-guide] will show you h
 
 [making-an-outgoing-call-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call-2.x
 [call-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle
-[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/CallClient.html
-[start-outgoing-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/StartOutgoingCallIntent.html
-[audio-video-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioVideo
-[audio-upgradable-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioUpgradable
-[audio-only-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioOnly
-[call-options-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/CallOptions.html
-[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/CallWindow.html
-[call-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKCallViewController.html
-[call-window-delegate-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/CallWindowDelegate.html
+[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallClient.html
+[start-outgoing-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/StartOutgoingCallIntent.html
+[audio-video-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioVideo
+[audio-upgradable-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioUpgradable
+[audio-only-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioOnly
+[call-options-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/CallOptions.html
+[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/CallWindow.html
+[call-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKCallViewController.html
+[call-window-delegate-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallWindowDelegate.html
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
 [customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [objc-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc

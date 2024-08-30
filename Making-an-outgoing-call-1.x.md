@@ -271,14 +271,14 @@ The next guide [Receiving an incoming call][receiving-incoming-call-guide-1.x] w
 - [Customizing user information][customizing-user-information-guide-1.x] 
 
 [call-client-lifecycle-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle-1.x
-[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Protocols/BCXCallClient.html
-[make-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKMakeCallIntent.html
-[audio-video-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo
-[audio-only-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioOnly
-[audio-upgradable-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioUpgradable
-[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/CallWindow.html
-[call-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKCallViewController.html
-[call-window-delegate-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Protocols/CallWindowDelegate.html
+[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Protocols/BCXCallClient.html
+[make-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKMakeCallIntent.html
+[audio-video-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioVideo
+[audio-only-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioOnly
+[audio-upgradable-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Enums/BDKCallType.html#/c:@E@BDKCallType@BDKCallTypeAudioUpgradable
+[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/CallWindow.html
+[call-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKCallViewController.html
+[call-window-delegate-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Protocols/CallWindowDelegate.html
 [receiving-incoming-call-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call-1.x
 [customizing-user-information-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-1.x
 [objc-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc

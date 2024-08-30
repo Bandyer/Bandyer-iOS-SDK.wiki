@@ -100,7 +100,7 @@ https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters
 [migration_1_2_2_to_1_3_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
 [migration_1_1_x_to_1_2_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [dsyms]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/dSYMs
-[doc-latest]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/index.html
-[doc-stable]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/stable/index.html 
-[1.7.3-doc]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/index.html
-[2.10.0-doc]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/index.html
+[doc-latest]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/index.html
+[doc-stable]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/stable/index.html 
+[1.7.3-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/index.html
+[2.10.0-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/index.html

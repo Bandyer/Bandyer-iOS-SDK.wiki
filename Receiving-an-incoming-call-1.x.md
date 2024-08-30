@@ -204,8 +204,8 @@ You should be now ready to move to more advanced topics, like enabling CallKit s
 - [VoIP notifications][voip-notifications-guide]
 
 [lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle
-[handle-incomingcall-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKIncomingCallHandlingIntent.html
-[make-outgoingcall-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKMakeCallIntent.html
+[handle-incomingcall-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKIncomingCallHandlingIntent.html
+[make-outgoingcall-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKMakeCallIntent.html
 [making-an-outgoing-call-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call-1.x
 [callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
 [customizing-user-information-guide-1.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-1.x

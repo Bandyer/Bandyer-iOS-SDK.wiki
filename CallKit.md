@@ -464,8 +464,8 @@ Now that you have configured your app to handle CallKit you should take a look a
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
 [instartvideocallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartvideocallintent
 [instartcallintent-doc-ref]: https://developer.apple.com/documentation/sirikit/instartcallintent
-[config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/Config.html
+[config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/Config.html
 [objective-c-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
 [customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
-[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/UserDetailsProvider.html
+[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/UserDetailsProvider.html

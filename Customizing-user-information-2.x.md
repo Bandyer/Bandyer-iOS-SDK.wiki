@@ -192,10 +192,10 @@ Eventually, the final result should look like this:
 - [CallKit][callkit-guide-ref]
 - [VoIP notifications][voip-notifications-guide-ref]
 
-[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Protocols/BDKUserDetailsProvider.html
-[user-details-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BDKUserDetails.html
-[user-details-provider-property-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(py)userDetailsProvider
-[bandyersdk-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BandyerSDK.html
+[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Protocols/BDKUserDetailsProvider.html
+[user-details-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/BDKUserDetails.html
+[user-details-provider-property-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(py)userDetailsProvider
+[bandyersdk-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/BandyerSDK.html
 [callkit-doc-ref]: https://developer.apple.com/documentation/callkit
 [cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
 [callkit-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit

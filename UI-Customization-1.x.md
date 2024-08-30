@@ -270,15 +270,15 @@ The following screenshots show you the different appearance of all Bandyer view 
 - [Customizing user information][customizing-user-info-guide] 
 - [Custom formatters][custom_formatters] 
 
-[theme_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKTheme.html
-[call_view_controller_configuration_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKCallViewControllerConfiguration.html
-[channel_view_controller_configuration_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ChannelViewControllerConfiguration.html
-[call_view_controller_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BDKCallViewController.html
-[call_window_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/CallWindow.html
-[channel_view_controller_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ChannelViewController.html
+[theme_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKTheme.html
+[call_view_controller_configuration_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKCallViewControllerConfiguration.html
+[channel_view_controller_configuration_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ChannelViewControllerConfiguration.html
+[call_view_controller_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKCallViewController.html
+[call_window_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/CallWindow.html
+[channel_view_controller_doc_ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ChannelViewController.html
 [dark_mode_apple_guide]: https://developer.apple.com/design/human-interface-guidelines/ios/visual-design/dark-mode
 [ui_color_init_apple_doc_ref]: https://developer.apple.com/documentation/uikit/uicolor/3238041-init
-[in_app_notification_coordinator_doc_red]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
+[in_app_notification_coordinator_doc_red]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/BDKInAppNotificationsCoordinator.html
 [customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [custom_formatters]:
 https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters

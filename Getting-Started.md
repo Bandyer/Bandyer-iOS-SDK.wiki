@@ -211,23 +211,23 @@ Now that you have a basic implementation that can connect to the Kaleyra Video p
 * [Making an outgoing call][outgoing-call-guide]
 * [Receiving an incoming call][incoming-call-guide]
 
-[config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/Config.html
-[config-builder-swift-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ConfigBuilder.html
-[config-builder-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/ConfigBuilderObjcAdapter.html
+[config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/Config.html
+[config-builder-swift-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ConfigBuilder.html
+[config-builder-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ConfigBuilderObjcAdapter.html
 [callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
-[session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/Session.html
-[access-token-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/AccessTokenProvider.html
-[connect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)connect:completion:
-[disconnect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)disconnect
+[session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/Session.html
+[access-token-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/AccessTokenProvider.html
+[connect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)connect:completion:
+[disconnect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)disconnect
 [JWT-site]: https://jwt.io/
-[provide-access-token-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/AccessTokenProvider.html#/s:7Bandyer19AccessTokenProviderP07providebC06userId10completionySS_ys6ResultOySSs5Error_pGctF
-[provide-access-token-method-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/AccessTokenProviderObjc.html#/c:@M@Bandyer@objc(pl)BDKAccessTokenProvider(im)provideAccessTokenWithUserId:success:error:
-[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Protocols/BDKCallClientObserver.html
+[provide-access-token-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/AccessTokenProvider.html#/s:7Bandyer19AccessTokenProviderP07providebC06userId10completionySS_ys6ResultOySSs5Error_pGctF
+[provide-access-token-method-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/AccessTokenProviderObjc.html#/c:@M@Bandyer@objc(pl)BDKAccessTokenProvider(im)provideAccessTokenWithUserId:success:error:
+[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/BDKCallClientObserver.html
 [rest-api-doc]: https://bandyer.github.io/Bandyer-RESTAPI/#generate-credentials
 [call-client-life-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle 
 [outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
 [incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
 [getting-started-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Getting-Started-2.x 
-[open-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
-[bandyer-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
-[close-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession
+[open-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
+[bandyer-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
+[close-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession

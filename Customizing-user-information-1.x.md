@@ -160,12 +160,12 @@ As you might have noticed, even if the BandyerSDK call interface is updated with
 - [CallKit][callkit-guide-ref]
 - [VoIP notifications][voip-notifications-guide-ref]
 
-[user-info-fetcher-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Protocols/BDKUserInfoFetcher.html
-[user-info-display-item-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKUserInfoDisplayItem.html
-[config-doc-ref]: (https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKConfig.html)
-[call-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKCallViewControllerConfiguration.html
-[channel-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/ChannelViewControllerConfiguration.html
-[handle-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Protocols/BCXHandleProvider.html
+[user-info-fetcher-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Protocols/BDKUserInfoFetcher.html
+[user-info-display-item-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKUserInfoDisplayItem.html
+[config-doc-ref]: (https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKConfig.html)
+[call-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKCallViewControllerConfiguration.html
+[channel-view-controller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/ChannelViewControllerConfiguration.html
+[handle-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Protocols/BCXHandleProvider.html
 [callkit-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
 [contact-handles-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit#contact-handles
 [voip-notifications-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications

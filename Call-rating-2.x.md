@@ -120,5 +120,5 @@ Below you'll find all the keys the call feedback UI will look for when it is dis
 | sdk.rating.thank\_you\_popup\_body         | We hope to see you again soon.                      | Thank you card body                            |
 
 
-[CallViewControllerConfiguration]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/BDKCallViewControllerConfiguration.html 
-[Theme]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/2.10.0/Classes/Theme.html
+[CallViewControllerConfiguration]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/BDKCallViewControllerConfiguration.html 
+[Theme]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/Classes/Theme.html

@@ -145,10 +145,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ```
 
-[config-whiteboard-doc]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)whiteboardConfiguration
-[config-fileshare-doc]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)fileshareConfiguration
-[whiteboard-config-doc]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html
-[whiteboard-disabled-method]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)disabled
-[whiteboard-enabled-method]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)enabledWithUploadEnabled:
-[fileshare-config-doc]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKFileshareToolConfiguration.html
-[fileshare-disabled-method]: https://kaleyravideo.github.io/VideoiOSSDK/BandyerSDK/1.7.3/Classes/BDKFileshareToolConfiguration.html#/c:objc(cs)BDKFileshareToolConfiguration(cm)disabled
+[config-whiteboard-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)whiteboardConfiguration
+[config-fileshare-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)fileshareConfiguration
+[whiteboard-config-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html
+[whiteboard-disabled-method]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)disabled
+[whiteboard-enabled-method]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKWhiteboardToolConfiguration.html#/c:objc(cs)BDKWhiteboardToolConfiguration(cm)enabledWithUploadEnabled:
+[fileshare-config-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKFileshareToolConfiguration.html
+[fileshare-disabled-method]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/Classes/BDKFileshareToolConfiguration.html#/c:objc(cs)BDKFileshareToolConfiguration(cm)disabled
