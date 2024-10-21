@@ -63,6 +63,155 @@ The 4.0 version drops support to objective-c. The framework is completely writte
 
 ### Migrating to 4.0
 
+#### SDK configuration
+
+The [Config][Config] value has been simplified changing its semantic from a reference type to a value type. It can now be created and modified as needed before providing it to the SDK.
+
+Let's pretend you were setting up the SDK like this in the 3.x version: 
+
+```swift
+import UIKit
+import PushKit
+import CallKit
+import Bandyer
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+		let config = try ConfigBuilder(appID: "My app id", environment: .sandbox, region: .europe)
+                                .callKit { callkit in
+                                    callkit.enabled { provider in
+                                        provider
+                                            .supportedHandles([.generic])
+                                            .ringtoneSound("MyRingtoneSound")
+                                            .icon(UIImage(named: "callkit-icon")!)
+                                    }
+                                }
+                                .voip { voip in
+                                    voip.automatic(pushRegistryDelegate: self)
+                                }
+                                .tools { tools in
+                                    tools.chat()
+                                         .whiteboard(uploadEnabled: true)
+                                         .fileshare()
+                                }
+                                .build()
+                        
+        BandyerSDK.instance.configure(config)
+
+        return true
+    }
+}
+
+extension AppDelegate: PKPushRegistryDelegate {
+
+    func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {        
+        debugPrint("Push credentials updated \(pushCredentials.tokenAsString), you should send them to your backend system")
+    }
+}
+```
+Now in the 4.0 version:
+
+```swift
+import UIKit
+import CallKit
+import KaleyraVideoSDK
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+		var config = Config(appID: "APP ID", region: region, environment: environment)
+		config.callKit = .enabled(.init(icon: UIImage(named: "callkit-icon")))
+		config.voip = .automatic(listenForNotificationsInForeground: false)
+
+		do {
+			try KaleyraVideo.instance.configure(config)
+		} catch {
+			print("Could not configure the SDK because of \(error)")
+		}
+
+       return true
+    }
+}
+```
+
+#### VoIP notifications
+
+The SDK now handles VoIP notifications immediately once configured, even before the connect method has been called. We also changed how the push token is provided to the host app.
+If you let the SDK handle VoIP notifications automatically for you, you can get the device VoIP push token at any time subscribing to the [Conference][Conference] `voipCredentialsPublisher` property.
+
+```swift
+var config = Config(appID: "APP ID", region: region, environment: environment)
+config.voip = .automatic(listenForNotificationsInForeground: false)
+
+do {
+	try KaleyraVideo.instance.configure(config)
+	KaleyraVideo.instance.conference?.voipCredentialsPublisher.sink { credentials in
+		print("Token: \(credentials?.tokenAsString)")
+	}.store(in: &subscriptions)
+} catch {}
+```
+
+#### Connect / disconnect
+
+The connect and disconnect methods have changed in the 4.0 version removing the Session object. The SDK provides an async and a sync variants for both connect and disconnect methods. 
+
+Let's pretend you were calling the methods like this in the 3.x version:
+
+```swift
+func connect() {
+    BandyerSDK.instance.callClient.add(observer: self, queue: .main)
+    BandyerSDK.instance.chatClient.add(observer: self, queue: .main)
+
+    let provider = MyAccessTokenProvider()
+    let session = Session(userId: "alice", tokenProvider: provider)
+    BandyerSDK.instance.connect(session)
+}
+
+func disconnect() {
+    BandyerSDK.instance.disconnect()
+}
+```
+
+Now in the 4.0 version:
+
+```swift
+func connect() {
+	KaleyraVideo.instance.conference?.statePublisher.receive(on: DispatchQueue.main).sink { newState in
+		debugPrint("Conference state changed to \(newState)")
+	}.store(in: &subscriptions)
+	KaleyraVideo.instance.conversation?.statePublisher.receive(on: DispatchQueue.main).sink { newState in
+		debugPrint("Conversation state changed to \(newState)")
+	}.store(in: &subscriptions)
+	
+	do {
+		try KaleyraVideo.instance.connect(userId: "alice", provider: MyAccessTokenProvider()) 
+	} catch {
+		debugPrint("Could not connect the video sdk because of \(error)
+	}
+}
+
+func disconnect() {
+    try? KaleyraVideo.instance.disconnect()
+}
+```
+
+#### Tools
+
+#### Voice prompts
+
+Voice prompts can now be inhibited at any time (they are enabled by default) changing the `voicePrompts` property on the SDK singleton.
+
+```swift
+KaleyraVideo.instance.voicePrompts = .disabled
+```
+
 #### User Details
 
 [UserDetails][UserDetails] now have three properties representing user's display information:
@@ -103,5 +252,7 @@ func provideDetails(_ userIds: [String], completion: @escaping (Result<[KaleyraV
 }
 ```
 
+[Config]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/config
+[Conference]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conference
 [UserDetails]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetails
 [UserDetailsProvider]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetailsprovider
