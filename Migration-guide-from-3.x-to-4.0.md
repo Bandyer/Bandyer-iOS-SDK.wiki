@@ -1,23 +1,23 @@
 This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 version. 
 
-## Table of contents
+# Table of contents
 - [What's new](what-s-new)
   - [Framework name](#framework-name)
   - [Minimum deployment target](#minimum-deployment-target)
   - [Objective-c support](#objective--c-support)
 - [Migrating to 4.0](#migrating-to-4-0)
 
-### What's new
+## What's new
 
-#### Framework name
+### Framework name
 
 The framework has been renamed from "Bandyer" to "KaleyraVideoSDK". This means you may need to change how the framework is retrieved from the most used package managers. 
 
-##### SPM
+#### SPM
 
 The github repository has moved from https://github.com/Bandyer/Bandyer-iOS-SDK to https://github.com/KaleyraVideo/VideoiOSSDK, you shouldn't change the package url, but in case this should be needed you can change the package URL from the Xcode interface.
 
-##### Cocoapods
+#### Cocoapods
 
 In your application Podfile you required to change the pod name from **Bandyer** to **KaleyraVideoSDK++ and you should also update the platform version to 15.0. 
 Let's pretend the following Podfile is your application's Podfile:
@@ -44,7 +44,7 @@ target 'MyApp' do
 end
 ```
 
-##### Import
+#### Import
 
 You must also change how the framework is imported in your swift files like so:
 
@@ -52,18 +52,18 @@ You must also change how the framework is imported in your swift files like so:
 import KaleyraVideoSDK
 ```
 
-#### Minimum deployment target
+### Minimum deployment target
 
 The **Kaleyra Video SDK** changed its deployment target from iOS 12.0 to iOS 15.0.
 
-#### Objective-c support
+### Objective-c support
 
 The 4.0 version drops support to objective-c. The framework is completely written in swift
 
 
-### Migrating to 4.0
+## Migrating to 4.0
 
-#### SDK configuration
+### SDK configuration
 
 The [Config][Config] value has been simplified changing its semantic from a reference type to a value type. It can now be created and modified as needed before providing it to the SDK.
 
@@ -141,7 +141,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-#### VoIP notifications
+### VoIP notifications
 
 The SDK now handles VoIP notifications immediately once configured, even before the connect method has been called. We also changed how the push token is provided to the host app.
 If you let the SDK handle VoIP notifications automatically for you, you can get the device VoIP push token at any time subscribing to the [Conference][Conference] `voipCredentialsPublisher` property.
@@ -158,7 +158,7 @@ do {
 } catch {}
 ```
 
-#### Connect / disconnect
+### Connect / disconnect
 
 The connect and disconnect methods have changed in the 4.0 version removing the Session object. The SDK provides an async and a sync variants for both connect and disconnect methods. 
 
@@ -202,9 +202,9 @@ func disconnect() {
 }
 ```
 
-#### Tools
+### Tools
 
-#### Voice prompts
+### Voice prompts
 
 Voice prompts can now be inhibited at any time (they are enabled by default) changing the `voicePrompts` property on the SDK singleton.
 
@@ -212,7 +212,7 @@ Voice prompts can now be inhibited at any time (they are enabled by default) cha
 KaleyraVideo.instance.voicePrompts = .disabled
 ```
 
-#### User Details
+### User Details
 
 [UserDetails][UserDetails] now have three properties representing user's display information:
 
