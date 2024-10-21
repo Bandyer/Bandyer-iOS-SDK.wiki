@@ -42,8 +42,9 @@ target 'MyApp' do
 
   pod 'KaleyraVideoSDK', '~> 4.0'
 end
-
 ```
+
+##### Import
 
 You must also change how the framework is imported in your swift files like so:
 
@@ -53,7 +54,12 @@ import KaleyraVideoSDK
 
 #### Minimum deployment target
 
-The **Kaleyra Video SDK** raised its deployment target from iOS 12.0 to iOS 15.0.
+The **Kaleyra Video SDK** changed its deployment target from iOS 12.0 to iOS 15.0.
+
+#### Objective-c support
+
+The 4.0 version drops support to objective-c. The framework is completely written in swift
+
 
 ### Migrating to 4.0
 
