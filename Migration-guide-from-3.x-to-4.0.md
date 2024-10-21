@@ -19,7 +19,8 @@ The github repository has moved from https://github.com/Bandyer/Bandyer-iOS-SDK 
 
 #### Cocoapods
 
-In your application Podfile you required to change the pod name from **Bandyer** to **KaleyraVideoSDK++ and you should also update the platform version to 15.0. 
+In your application's Podfile, change the pod name from **Bandyer** to **KaleyraVideoSDK** and update the platform version to 15.0. 
+
 Let's pretend the following Podfile is your application's Podfile:
 
 ```ruby
@@ -222,6 +223,7 @@ KaleyraVideo.instance.voicePrompts = .disabled
 
 The [UserDetailsProvider][UserDetailsProvider] protocol has changed as well requiring only one method to be implemented
 
+Let's pretend this was the 3.x UserDetailsProvider implementation:
 
 ```swift
 func provideDetails(_ userIds: [String], completion: @escaping ([UserDetails]) -> Void) {
@@ -243,8 +245,10 @@ func provideHandle(_ userIds: [String], completion: @escaping (CXHandle) -> Void
 }
 ```
 
+Now in the 4.0 version:
+
 ```swift
-func provideDetails(_ userIds: [String], completion: @escaping (Result<[KaleyraVideoSDK.UserDetails], Error>) -> Void) {
+func provideDetails(_ userIds: [String], completion: @escaping (Result<[UserDetails], Error>) -> Void) {
     completion(.success(userIds.map {
         let contact = findContact(userID: $0)
         return .init(userID: $0, displayName: contact?.fullName, imageURL: contact?.profileImageURL, handle: contact?.fullName.map { .init(type: .generic, value: $0) })
