@@ -63,6 +63,45 @@ The 4.0 version drops support to objective-c. The framework is completely writte
 
 ### Migrating to 4.0
 
-#### Setup
+#### User Details
 
-First and foremost, the 3.0.0 version changed how you setup the Kaleyra Video and its features completely. You cannot create a [Config][config-doc-ref] objects directly anymore, now you use a set of **builder** objects that will guide you in the process of creating the configuration object.
+[UserDetails][UserDetails] now have three properties representing user's display information:
+
+- **displayName**: the name displayed by the SDK when referring to the user
+- **imageURL**: the URL of the user's profile image
+- **handle**: The CallKit handle representing the user in the system call UI.
+
+The [UserDetailsProvider][UserDetailsProvider] protocol has changed as well requiring only one method to be implemented
+
+
+```swift
+func provideDetails(_ userIds: [String], completion: @escaping ([UserDetails]) -> Void) {
+    completion(userIds.map {
+        let contact = findContact(userID: $0)
+
+        return UserDetails(userID: $0,
+                           firstname: contact?.firstName,
+                           lastname: contact?.lastName,
+                           email: contact?.email,
+                           imageURL: contact?.profileImageURL)
+    })
+}
+    
+func provideHandle(_ userIds: [String], completion: @escaping (CXHandle) -> Void) {
+    let names = userIds.map({ findContact(userID: $0)?.fullName ?? $0 })
+    let handle = CXHandle(type: .generic, value: names.joined(separator: ", "))
+    completion(handle)
+}
+```
+
+```swift
+func provideDetails(_ userIds: [String], completion: @escaping (Result<[KaleyraVideoSDK.UserDetails], Error>) -> Void) {
+    completion(.success(userIds.map {
+        let contact = findContact(userID: $0)
+        return .init(userID: $0, displayName: contact?.fullName, imageURL: contact?.profileImageURL, handle: contact?.fullName.map { .init(type: .generic, value: $0) })
+    }))
+}
+```
+
+[UserDetails]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetails
+[UserDetailsProvider]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetailsprovider
