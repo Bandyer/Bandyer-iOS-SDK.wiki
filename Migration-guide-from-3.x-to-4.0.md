@@ -1,23 +1,34 @@
 This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 version. 
 
 # Table of contents
-- [What's new](what-s-new)
-  - [Framework name](#framework-name)
+- [Requirements](requirements)
   - [Minimum deployment target](#minimum-deployment-target)
   - [Objective-c support](#objective--c-support)
+- [Upgrading the package](upgrading-the-package)
+
 - [Migrating to 4.0](#migrating-to-4-0)
+  - [Framework name](#framework-name)
+## Requirements
 
-## What's new
+### Minimum deployment target
 
-### Framework name
+The **Kaleyra Video SDK** changed its deployment target from iOS 12.0 to iOS 15.0.
 
-The framework has been renamed from "Bandyer" to "KaleyraVideoSDK". This means you may need to change how the framework is retrieved from the most used package managers. 
+### Objective-c support
 
-#### SPM
+The 4.0 version drops support to objective-c. The framework is completely written in swift, it provides public APIs for swift only. If your application is written in objective-c you'd need to write swift code in order to interface with the KaleyraVideo SDK.
+
+## Upgrading the package
+
+This section will guide you through upgrading the package version. We provide guides for both [SPM](spm) and [Cocoapods](cocoapods), please follow the guide for the package manager of your choice.
+
+### SPM
 
 The github repository has moved from https://github.com/Bandyer/Bandyer-iOS-SDK to https://github.com/KaleyraVideo/VideoiOSSDK, you shouldn't change the package url, but in case this should be needed you can change the package URL from the Xcode interface.
+Open your application project in Xcode, select the project file and in the editor panel select the project name (above the application targets). Then, once the project settings have been selected, click on the "Package Dependencies" tab, remove the "Bandyer" dependency then add a new dependency clicking on the "+" icon. In the panel that opened add the https://github.com/KaleyraVideo/VideoiOSSDK URL in the search field, then select the dependency rule of your preference and click "Add Package"
 
-#### Cocoapods
+
+### Cocoapods
 
 In your application's Podfile, change the pod name from **Bandyer** to **KaleyraVideoSDK** and update the platform version to 15.0. 
 
@@ -45,24 +56,29 @@ target 'MyApp' do
 end
 ```
 
-#### Import
-
-You must also change how the framework is imported in your swift files like so:
-
-```swift
-import KaleyraVideoSDK
-```
-
-### Minimum deployment target
-
-The **Kaleyra Video SDK** changed its deployment target from iOS 12.0 to iOS 15.0.
-
-### Objective-c support
-
-The 4.0 version drops support to objective-c. The framework is completely written in swift
-
-
 ## Migrating to 4.0
+
+The KaleyraVideo framework has been renamed from "Bandyer" to "KaleyraVideoSDK". This means you must change all files importing the KaleyraVideoSDK framework replacing all the occurrences of "import Bandyer" like so:
+
+<table>
+	<tr><th>Version 3</th><th>Version 4</th></tr>
+	<tr>
+		<td>
+
+		```swift
+		import Bandyer
+		 ```
+		 
+		</td>
+		<td>
+
+		 ```swift
+		import KaleyraVideoSDK
+		```
+		
+		</td>
+	</tr>
+</table>
 
 ### SDK configuration
 
@@ -199,7 +215,7 @@ func connect() {
 }
 
 func disconnect() {
-    try? KaleyraVideo.instance.disconnect()
+    KaleyraVideo.instance.disconnect()
 }
 ```
 
