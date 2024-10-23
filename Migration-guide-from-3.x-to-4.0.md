@@ -5,8 +5,17 @@ This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 ve
   - [Minimum deployment target](#minimum-deployment-target)
   - [Objective-c support](#objective--c-support)
 - [Upgrading the package](upgrading-the-package)
+  - [SPM](#spm)
+  - [Cocoapods](#cocoapods)
 - [Migrating to 4.0](#migrating-to-4-0)
-  - [Framework name](#framework-name)
+  - [Configuration](#configuration)
+  - [VoIP notifications](#voip-notifications)
+  - [Connect / disconnect](#connect-disconnect)
+  - [Tools](#tools)
+  - [Camera position](#camera-position)
+  - [Voice prompts](#voice-prompts)
+  - [User Details](#user-details)
+  - [In-app notifications](#in-app-notifications)
 
 ## Requirements
 
@@ -100,7 +109,7 @@ import KaleyraVideoSDK
 </table>
 
 
-### SDK configuration
+### Configuration
 
 The [Config][Config] value has been simplified changing its semantic from a reference type to a value type. It can now be created and modified as needed before providing it to the SDK. 
 Call tools configuration has been moved, it is now possible to change the tools settings without reconfiguring the SDK (more on this [later](#tools)...).
