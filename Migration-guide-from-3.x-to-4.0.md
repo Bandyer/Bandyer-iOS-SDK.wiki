@@ -374,7 +374,7 @@ extension MyViewController: CallWindowDelegate {
 <td>
 
 ```swift
-class MyViewController: UIViewController, CallViewControllerDelegate {
+class MyViewController: UIViewController {
 
     private lazy var callWindow: CallWindow = .init(windowScene: view.window!.windowScene!)
 
