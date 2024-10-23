@@ -12,6 +12,9 @@ This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 ve
   - [VoIP notifications](#voip-notifications)
   - [Connect / disconnect](#connect--disconnect)
   - [Calls](#calls)
+    - [Creating calls](#creating-calls)
+    - [Presenting the Call UI](#presenting-the-call-ui)
+    - [Incoming calls](#incoming-calls)
     - [Tools](#tools)
     - [Camera position](#camera-position)
   - [Voice prompts](#voice-prompts)
@@ -263,7 +266,10 @@ func disconnect() {
 ### Calls
 
 Calls can now be created programmatically using one of the methods provided by the [Conference][Conference] object. The [Conference][Conference] object is immediately available after the SDK has been configured and its state can be observed subscribing to its **statePublisher** property. Starting from version 4 the creation of a call and its presentation have been decoupled.
-Let's pretend you want to start an outgoing call: in the SDK version 3 you had to create the call user interface and then ask it to handle an intent, now in the version 4 you must call the "call" method on the [Conference][Conference] object, the same is true for URL based calls.
+
+#### Creating calls
+
+Let's pretend you want to create an outgoing call: in the SDK version 3 you had to create the call user interface and then ask it to handle an intent, now in the version 4 you must invoke the "call" method on the [Conference][Conference] object, the same is true for URL based calls.
 
 <table>
 <tr>
@@ -306,6 +312,223 @@ func joinCall(from url: URL) {
 </td>
 </tr>
 </table>
+
+#### Presenting the Call UI
+
+The [CallViewController][CallViewController] and the [CallWindow][CallWindow] public interfaces have changed and they have been simplified a lot. Let's pretend you want to start a video call with "Alice", and you want to present the user interface of the call. Below you'll find the comparison between how you would have do it with the version 3 and how you would do it with the version 4.
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
+
+```swift
+class MyViewController: UIViewController {
+
+    private lazy var callWindow: CallWindow = {
+        var window: CallWindow
+        if CallWindow.instance != nil {
+            window = CallWindow.instance!
+        } else {
+            window = CallWindow()
+        }
+
+        window.callDelegate = self
+        return window
+    }()
+    
+    func startOutgoingCall(callees: [String]) {
+        let config = CallViewControllerConfigurationBuilder()
+            .withCallInfoTitleFormatter(ContactInfoFormatter())
+            .withFeedbackEnabled()
+            .build()
+        
+        callWindow.setConfiguration(config)
+            
+        let intent = StartOutgoingCallIntent(callees: ["alice"], options: .init(callType: .audioVideo))
+
+        callWindow.presentCallViewController(for: intent) { error in
+            guard let error = error else { return }
+                
+            debugPrint("An error occurred while presenting the call interface \(error))
+        }
+    }
+}
+
+extension MyViewController: CallWindowDelegate {
+
+    func callWindowDidFinish(_ window: CallWindow) {
+        window.isHidden = true
+    }
+
+    func callWindow(_ window: CallWindow, openChatWith intent: OpenChatIntent) {
+        print("Open chat with intent \(intent)")
+    }
+}
+```
+
+</td>
+<td>
+
+```swift
+class MyViewController: UIViewController, CallViewControllerDelegate {
+
+    private lazy var callWindow: CallWindow = .init(windowScene: view.window!.windowScene!)
+    
+    func startOutgoingCall(callees: [String]) {
+        KaleyraVideo.instance.conference?.registry.callAddedPublisher.receive(on: DispatchQueue.main).sink { [weak self] call in
+            self?.presentCall(call)
+        }.store(in: &subscriptions)
+        KaleyraVideo.instance.conference?.call(callees: ["alice"], options: .init()) { result in 
+            debugPrint("Call dial result \(result)")
+        }
+    }
+
+    func presentCall(_ call: Call) {
+        let controller = CallViewController(call: call, configuration: .init(feedback: .init()))
+        controller.delegate = self
+        callWindow.makeKeyAndVisible()
+        callWindow.set(rootViewController: controller, animated: true)
+    }
+}
+
+extension MyViewController: CallViewControllerDelegate {
+
+    func callViewControllerDidFinish(_ controller: CallViewController) {
+        callWindow.set(rootViewController: nil, animated: true) { _ in
+            self.callWindow.isHidden = true
+        }
+    }
+}
+
+```
+
+</td>
+</tr>
+</table>
+
+#### Incoming calls
+
+In version 3, incoming calls where handled differently from outgoing calls. In version 4, we uniformed how incoming calls should be handled by the host app. 
+Let's pretend you want your app to handle both incoming calls (regardless from where they are originated) and outgoing calls.
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
+
+```swift
+class MyViewController: UIViewController, IncomingCallObserver {
+
+    private lazy var callWindow: CallWindow = {
+        var window: CallWindow
+        if CallWindow.instance != nil {
+            window = CallWindow.instance!
+        } else {
+            window = CallWindow()
+        }
+
+        window.callDelegate = self
+        return window
+    }()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+    
+        BandyerSDK.instance.callClient.addIncomingCall(observer: self, queue: .main)
+    }
+    
+    func startOutgoingCall(callees: [String]) {
+        presentCall(StartOutgoingCallIntent(callees: callees, options: .init(callType: .audioVideo)))
+    }
+
+    fileprivate func presentCall(_ intent: Intent) {
+        let config = CallViewControllerConfigurationBuilder()
+            .withCallInfoTitleFormatter(ContactInfoFormatter())
+            .withFeedbackEnabled()
+            .build()
+        
+        callWindow.setConfiguration(config)
+        callWindow.presentCallViewController(for: intent) { error in
+            guard let error = error else { return }
+        
+            debugPrint("An error occurred while presenting the call interface \(error)")    
+        }
+    }
+}
+
+extension MyViewController: IncomingCallObserver {
+    
+    func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
+        presentCall(HandleIncomingCallIntent(call: call))
+    }
+}
+
+extension MyViewController: CallWindowDelegate {
+
+    func callWindowDidFinish(_ window: CallWindow) {
+        window.isHidden = true
+    }
+
+    func callWindow(_ window: CallWindow, openChatWith intent: OpenChatIntent) {
+        print("Open chat with intent \(intent)")
+    }
+}
+
+```
+
+</td>
+<td>
+
+```swift
+class MyViewController: UIViewController, CallViewControllerDelegate {
+
+    private lazy var callWindow: CallWindow = .init(windowScene: view.window!.windowScene!)
+
+    override viewDidLoad() {
+        super.viewDidLoad()
+
+        KaleyraVideo.instance.conference?.registry.callAddedPublisher.receive(on: DispatchQueue.main).sink { [weak self] call in
+            self?.presentCall(call)
+        }.store(in: &subscriptions)
+    } 
+    
+    func startOutgoingCall(callees: [String]) {
+        KaleyraVideo.instance.conference?.call(callees: callees, options: .init()) { result in 
+            debugPrint("Call dial result \(result)")
+        }
+    }
+
+    private func presentCall(_ call: Call) {
+        let controller = CallViewController(call: call, configuration: .init(feedback: .init()))
+        controller.delegate = self
+        callWindow.makeKeyAndVisible()
+        callWindow.set(rootViewController: controller, animated: true)
+    }
+}
+
+extension MyViewController: CallViewControllerDelegate {
+
+    func callViewControllerDidFinish(_ controller: CallViewController) {
+        callWindow.set(rootViewController: nil, animated: true) { _ in
+            self.callWindow.isHidden = true
+        }
+    }
+}
+```
+
+</td>
+</tr>
+</table>
+
+> [!NOTE]
+> Notice how the version 4 is almost identical to the one in the [Presenting the call UI](#presenting-the-call-ui) section. 
 
 #### Tools
 
@@ -513,6 +736,8 @@ extension MyClass: InAppNotificationsDelegate {
 [Conference]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conference
 [ConferenceSettings]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conferencesettings
 [Conversation]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conversation
+[CallViewController]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/callviewcontroller
+[CallWindow]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/callwindow
 [UserDetails]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetails
 [UserDetailsProvider]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetailsprovider
 [InAppNotifications]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/inappnotifications
