@@ -265,10 +265,11 @@ func disconnect() {
 
 ### Calls
 
-Calls can now be created programmatically using one of the methods provided by the [Conference][Conference] object. The [Conference][Conference] object is immediately available after the SDK has been configured and its state can be observed subscribing to its **statePublisher** property. Starting from version 4 the creation of a call and its presentation have been decoupled.
+Calls can now be created programmatically using one of the methods provided by the [Conference][Conference] object. The [Conference][Conference] object is immediately available after the SDK has been configured and its state can be observed subscribing to its **statePublisher** property. 
 
 #### Creating calls
 
+Starting from version 4 the creation of a call and its presentation have been decoupled.
 Let's pretend you want to create an outgoing call: in the SDK version 3 you had to create the call user interface and then ask it to handle an intent, now in the version 4 you must invoke the "call" method on the [Conference][Conference] object, the same is true for URL based calls.
 
 <table>
