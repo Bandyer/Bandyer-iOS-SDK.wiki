@@ -1,7 +1,7 @@
 This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 version. 
 
 # Table of contents
-- [Requirements](requirements)
+- [Requirements](#requirements)
   - [Minimum deployment target](#minimum-deployment-target)
   - [Objective-c support](#objective--c-support)
 - [Upgrading the package](upgrading-the-package)
@@ -103,7 +103,7 @@ import KaleyraVideoSDK
 ### SDK configuration
 
 The [Config][Config] value has been simplified changing its semantic from a reference type to a value type. It can now be created and modified as needed before providing it to the SDK. 
-Call tools configuration has been moved, it is now possible to change the tools settings without reconfiguring the SDK (more on this later...).
+Call tools configuration has been moved, it is now possible to change the tools settings without reconfiguring the SDK (more on this [later](#tools)...).
 
 <table>
 <tr>
@@ -251,6 +251,73 @@ func disconnect() {
 
 ### Tools
 
+Tools configuration has been moved from the [Config][Config] object to the [ConferenceSettings][ConferenceSettings] object. Now you can change the tools the SDK will use in a call by changing the "settings" property on the [Conference][Conference] object. These settings can be changed at runtime in order to change the toolset available during any call.
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
+
+```swift
+let builder = ConfigBuilder(appID: "app id", environment: .sandbox, region: .europe)
+builder.inAppScreenSharing()
+builder.fileshare()
+builder.broadcastScreenSharing(appGroupIdentifier: "group.com.acme.myapp", broadcastExtensionBundleIdentifier: "com.acme.myapp")
+
+BandyerSDK.instance.configure(try! builder.build())
+```
+
+</td>
+<td>
+
+```swift
+// After the SDK has been configured
+KaleyraVideo.instance.conference?.settings.tools.inAppScreenSharing = .enabled
+KaleyraVideo.instance.conference?.settings.tools.fileshare = .enabled
+KaleyraVideo.instance.conference?.settings.tools.broadcastScreenSharing = .enabled(appGroupIdentifier: try! .init("group.com.acme.myapp"), extensionBundleIdentifier: "com.acme.myapp")
+```
+
+</td>
+</tr>
+</table>
+
+### Camera position
+
+Like the tools, the camera position setting has been moved to the [ConferenceSettings][ConferenceSettings] object as well. Now you can change the starting camera position in a video call by changing the "camera" property on the "settings" property of the Conference object.
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
+
+```swift
+let builder = ConfigBuilder(appID: "app id", environment: .sandbox, region: .europe)
+builder.camera { camera in
+    camera.withCameraPosition(.back)
+}
+
+BandyerSDK.instance.configure(try! builder.build())
+```
+
+</td>
+<td>
+
+```swift
+// After the SDK has been configured
+
+KaleyraVideo.instance.conference?.settings.camera = .back
+```
+
+</td>
+</tr>
+</table>
+
 ### Voice prompts
 
 Voice prompts can now be inhibited at any time (they are enabled by default) changing the `voicePrompts` property on the SDK singleton.
@@ -384,6 +451,7 @@ extension MyClass: InAppNotificationsDelegate {
 
 [Config]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/config
 [Conference]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conference
+[ConferenceSettings]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conferencesettings
 [Conversation]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conversation
 [UserDetails]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetails
 [UserDetailsProvider]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetailsprovider
