@@ -5,9 +5,9 @@ This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 ve
   - [Minimum deployment target](#minimum-deployment-target)
   - [Objective-c support](#objective--c-support)
 - [Upgrading the package](upgrading-the-package)
-
 - [Migrating to 4.0](#migrating-to-4-0)
   - [Framework name](#framework-name)
+
 ## Requirements
 
 ### Minimum deployment target
@@ -25,14 +25,20 @@ This section will guide you through upgrading the package version. We provide gu
 ### SPM
 
 The github repository has moved from https://github.com/Bandyer/Bandyer-iOS-SDK to https://github.com/KaleyraVideo/VideoiOSSDK, you shouldn't change the package url, but in case this should be needed you can change the package URL from the Xcode interface.
-Open your application project in Xcode, select the project file and in the editor panel select the project name (above the application targets). Then, once the project settings have been selected, click on the "Package Dependencies" tab, remove the "Bandyer" dependency then add a new dependency clicking on the "+" icon. In the panel that opened add the https://github.com/KaleyraVideo/VideoiOSSDK URL in the search field, then select the dependency rule of your preference and click "Add Package"
-
+Open your application project in Xcode, select the project file and in the editor panel select the project name (above the application targets). Then, once the project settings have been selected, click on the "Package Dependencies" tab, remove the "Bandyer" dependency then add a new dependency clicking on the "+" icon. In the panel that opened add the https://github.com/KaleyraVideo/VideoiOSSDK URL in the search field, then select the dependency rule of your preference and click "Add Package".
 
 ### Cocoapods
 
 In your application's Podfile, change the pod name from **Bandyer** to **KaleyraVideoSDK** and update the platform version to 15.0. 
 
-Let's pretend the following Podfile is your application's Podfile:
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
 
 ```ruby
 use_frameworks!
@@ -44,7 +50,9 @@ target 'MyApp' do
 end
 
 ```
-It should become:
+
+</td>
+<td>
 
 ```ruby
 use_frameworks!
@@ -56,107 +64,96 @@ target 'MyApp' do
 end
 ```
 
+</td>
+</tr>
+</table>
+
 ## Migrating to 4.0
 
 The KaleyraVideo framework has been renamed from "Bandyer" to "KaleyraVideoSDK". This means you must change all files importing the KaleyraVideoSDK framework replacing all the occurrences of "import Bandyer" like so:
 
 <table>
-	<tr><th>Version 3</th><th>Version 4</th></tr>
-	<tr>
-		<td>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
 
-		```swift
-		import Bandyer
-		 ```
-		 
-		</td>
-		<td>
+```swift
+import Foundation
+import UIKit
+import Bandyer
+```
 
-		 ```swift
-		import KaleyraVideoSDK
-		```
-		
-		</td>
-	</tr>
+</td>
+<td>
+
+```swift
+import Foundation
+import UIKit
+import KaleyraVideoSDK
+```
+
+</td>
+</tr>
 </table>
+
 
 ### SDK configuration
 
-The [Config][Config] value has been simplified changing its semantic from a reference type to a value type. It can now be created and modified as needed before providing it to the SDK.
+The [Config][Config] value has been simplified changing its semantic from a reference type to a value type. It can now be created and modified as needed before providing it to the SDK. 
+Call tools configuration has been moved, it is now possible to change the tools settings without reconfiguring the SDK (more on this later...).
 
-Let's pretend you were setting up the SDK like this in the 3.x version: 
-
-```swift
-import UIKit
-import PushKit
-import CallKit
-import Bandyer
-
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
-
-    var window: UIWindow?
-
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-		let config = try ConfigBuilder(appID: "My app id", environment: .sandbox, region: .europe)
-                                .callKit { callkit in
-                                    callkit.enabled { provider in
-                                        provider
-                                            .supportedHandles([.generic])
-                                            .ringtoneSound("MyRingtoneSound")
-                                            .icon(UIImage(named: "callkit-icon")!)
-                                    }
-                                }
-                                .voip { voip in
-                                    voip.automatic(pushRegistryDelegate: self)
-                                }
-                                .tools { tools in
-                                    tools.chat()
-                                         .whiteboard(uploadEnabled: true)
-                                         .fileshare()
-                                }
-                                .build()
-                        
-        BandyerSDK.instance.configure(config)
-
-        return true
-    }
-}
-
-extension AppDelegate: PKPushRegistryDelegate {
-
-    func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {        
-        debugPrint("Push credentials updated \(pushCredentials.tokenAsString), you should send them to your backend system")
-    }
-}
-```
-Now in the 4.0 version:
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
 
 ```swift
-import UIKit
-import CallKit
-import KaleyraVideoSDK
+let config = try ConfigBuilder(appID: "My app id", environment: .sandbox, region: .europe)
+                        .callKit { callkit in
+                            callkit.enabled { provider in
+                                provider
+                                    .supportedHandles([.generic])
+                                    .ringtoneSound("MyRingtoneSound")
+                                    .icon(UIImage(named: "callkit-icon")!)
+                            }
+                        }
+                        .voip { voip in
+                            voip.automatic(pushRegistryDelegate: self)
+                        }
+                        .tools { tools in
+                            tools.chat()
+                                 .whiteboard(uploadEnabled: true)
+                                 .fileshare()
+                        }
+                        .build()
+                
+BandyerSDK.instance.configure(config)
+```
 
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
+</td>
+<td>
 
-    var window: UIWindow?
+```swift
+var config = Config(appID: "My app id", region: .europe, environment: .sandbox)
+config.callKit = .enabled(.init(icon: UIImage(named: "callkit-icon")))
+config.voip = .automatic(listenForNotificationsInForeground: false)
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-		var config = Config(appID: "APP ID", region: region, environment: environment)
-		config.callKit = .enabled(.init(icon: UIImage(named: "callkit-icon")))
-		config.voip = .automatic(listenForNotificationsInForeground: false)
-
-		do {
-			try KaleyraVideo.instance.configure(config)
-		} catch {
-			print("Could not configure the SDK because of \(error)")
-		}
-
-       return true
-    }
+do {
+    try KaleyraVideo.instance.configure(config)
+} catch {
+    print("Could not configure the SDK because of \(error)")
 }
 ```
+
+</td>
+</tr>
+</table>
 
 ### VoIP notifications
 
@@ -164,14 +161,14 @@ The SDK now handles VoIP notifications immediately once configured, even before 
 If you let the SDK handle VoIP notifications automatically for you, you can get the device VoIP push token at any time subscribing to the [Conference][Conference] `voipCredentialsPublisher` property.
 
 ```swift
-var config = Config(appID: "APP ID", region: region, environment: environment)
+var config = Config(appID: "APP ID", region: .europe, environment: .sandbox)
 config.voip = .automatic(listenForNotificationsInForeground: false)
 
 do {
-	try KaleyraVideo.instance.configure(config)
-	KaleyraVideo.instance.conference?.voipCredentialsPublisher.sink { credentials in
-		print("Token: \(credentials?.tokenAsString)")
-	}.store(in: &subscriptions)
+    try KaleyraVideo.instance.configure(config)
+    KaleyraVideo.instance.conference?.voipCredentialsPublisher.sink { credentials in
+        print("Token: \(credentials?.tokenAsString)")
+    }.store(in: &subscriptions)
 } catch {}
 ```
 
@@ -179,7 +176,13 @@ do {
 
 The connect and disconnect methods have changed in the 4.0 version removing the Session object. The SDK provides an async and a sync variants for both connect and disconnect methods. 
 
-Let's pretend you were calling the methods like this in the 3.x version:
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
 
 ```swift
 func connect() {
@@ -194,24 +197,47 @@ func connect() {
 func disconnect() {
     BandyerSDK.instance.disconnect()
 }
+
+extension MyClass: CallClientObserver {
+
+    func callClientDidChangeState(_ client: CallClient, oldState: CallClientState, newState: CallClientState) {
+        debugPrint("Client did change state")
+    }
+
+    func callClientWillChangeState(_ client: CallClient, oldState: CallClientState, newState: CallClientState) {
+        debugPrint("Client will change state")
+    }
+}
+
+extension MyClass: ChatClientObserver {
+
+    func chatClientDidChangeState(_ client: ChatClient, oldState: ChatClientState, newState: ChatClientState) {
+        debugPrint("Client did change state")
+    }
+
+    func chatClientWillChangeState(_ client: ChatClient, oldState: ChatClientState, newState: ChatClientState) {
+        debugPrint("Client will change state")
+    }
+}
 ```
 
-Now in the 4.0 version:
+</td>
+<td>
 
 ```swift
 func connect() {
-	KaleyraVideo.instance.conference?.statePublisher.receive(on: DispatchQueue.main).sink { newState in
-		debugPrint("Conference state changed to \(newState)")
-	}.store(in: &subscriptions)
-	KaleyraVideo.instance.conversation?.statePublisher.receive(on: DispatchQueue.main).sink { newState in
-		debugPrint("Conversation state changed to \(newState)")
-	}.store(in: &subscriptions)
-	
-	do {
-		try KaleyraVideo.instance.connect(userId: "alice", provider: MyAccessTokenProvider()) 
-	} catch {
-		debugPrint("Could not connect the video sdk because of \(error)
-	}
+    KaleyraVideo.instance.conference?.statePublisher.receive(on: DispatchQueue.main).sink { newState in
+        debugPrint("Conference state changed to \(newState)")
+    }.store(in: &subscriptions)
+    KaleyraVideo.instance.conversation?.statePublisher.receive(on: DispatchQueue.main).sink { newState in
+        debugPrint("Conversation state changed to \(newState)")
+    }.store(in: &subscriptions)
+    
+    do {
+        try KaleyraVideo.instance.connect(userId: "alice", provider: MyAccessTokenProvider()) 
+    } catch {
+        debugPrint("Could not connect the video sdk because of \(error)")
+    }
 }
 
 func disconnect() {
@@ -219,9 +245,13 @@ func disconnect() {
 }
 ```
 
+</td>
+</tr>
+</table>
+
 ### Tools
 
-### Voice prompts
+### Voice prompts
 
 Voice prompts can now be inhibited at any time (they are enabled by default) changing the `voicePrompts` property on the SDK singleton.
 
@@ -237,9 +267,15 @@ KaleyraVideo.instance.voicePrompts = .disabled
 - **imageURL**: the URL of the user's profile image
 - **handle**: The CallKit handle representing the user in the system call UI.
 
-The [UserDetailsProvider][UserDetailsProvider] protocol has changed as well requiring only one method to be implemented
+The [UserDetailsProvider][UserDetailsProvider] protocol has changed as well, it now requires only one method to be implemented.
 
-Let's pretend this was the 3.x UserDetailsProvider implementation:
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
 
 ```swift
 func provideDetails(_ userIds: [String], completion: @escaping ([UserDetails]) -> Void) {
@@ -261,7 +297,8 @@ func provideHandle(_ userIds: [String], completion: @escaping (CXHandle) -> Void
 }
 ```
 
-Now in the 4.0 version:
+</td>
+<td>
 
 ```swift
 func provideDetails(_ userIds: [String], completion: @escaping (Result<[UserDetails], Error>) -> Void) {
@@ -272,7 +309,82 @@ func provideDetails(_ userIds: [String], completion: @escaping (Result<[UserDeta
 }
 ```
 
+</td>
+</tr>
+</table>
+
+### In-app Notifications
+
+[InAppNotificationsCoordinator][InAppNotificationsCoordinator] has slightly changed removing the "fileShareListener". The coordinator has been moved from the singleton instance to the [Conversation][Conversation] object. In-app notifications will be presented for chat messages only if this service is started
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
+
+```swift
+class MyClass: InAppChatNotificationTouchListener, InAppFileShareNotificationTouchListener {
+    func startInAppNotifications() {
+        BandyerSDK.instance.notificationsCoordinator?.chatListener = self
+        BandyerSDK.instance.notificationsCoordinator?.fileShareListener = self
+        BandyerSDK.instance.notificationsCoordinator?.start()
+    }
+
+    func stopInAppNotifications() {
+        BandyerSDK.instance.notificationsCoordinator?.stop()
+    }
+}
+
+extension MyClass: InAppChatNotificationTouchListener {
+    
+    func onTouch(_ notification: ChatNotification) {
+        debugPrint("Do something")
+    }
+}
+
+extension MyClass: InAppFileShareNotificationTouchListener {
+
+    func onTouch(_ notification: FileShareNotification) {
+        debugPrint("Do something")
+    }
+}
+```
+
+</td>
+<td>
+
+```swift
+class MyClass: InAppChatNotificationTouchListener {
+    func startInAppNotifications() {
+        KaleyraVideo.instance.conversation?.notificationsCoordinator.chatListener = self
+        KaleyraVideo.instance.conversation?.notificationsCoordinator.start()
+    }
+
+    func stopInAppNotifications() {
+        KaleyraVideo.instance.conversation?.notificationsCoordinator.stop()
+    }
+}
+
+extension MyClass: InAppChatNotificationTouchListener {
+    
+    func onTouch(_ notification: ChatNotification) {
+        
+    }
+}
+
+```
+
+</td>
+</tr>
+</table>
+
 [Config]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/config
 [Conference]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conference
+[Conversation]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conversation
 [UserDetails]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetails
 [UserDetailsProvider]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetailsprovider
+[InAppNotificationsCoordinator]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/inappnotificationscoordinator
+
