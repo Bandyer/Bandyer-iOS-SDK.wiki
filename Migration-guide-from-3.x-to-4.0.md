@@ -11,9 +11,11 @@ This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 ve
   - [Configuration](#configuration)
   - [VoIP notifications](#voip-notifications)
   - [Connect / disconnect](#connect--disconnect)
-  - [Tools](#tools)
-  - [Camera position](#camera-position)
+  - [Calls](#calls)
+    - [Tools](#tools)
+    - [Camera position](#camera-position)
   - [Voice prompts](#voice-prompts)
+  - [Conversation](#conversation)
   - [User Details](#user-details)
   - [In-app notifications](#in-app-notifications)
 
@@ -258,9 +260,56 @@ func disconnect() {
 </tr>
 </table>
 
-### Tools
+### Calls
 
-Tools configuration has been moved from the [Config][Config] object to the [ConferenceSettings][ConferenceSettings] object. Now you can change the tools the SDK will use in a call by changing the "settings" property on the [Conference][Conference] object. These settings can be changed at runtime in order to change the toolset available during any call.
+Calls can now be created programmatically using one of the methods provided by the [Conference][Conference] object. The [Conference][Conference] object is immediately available after the SDK has been configured and its state can be observed subscribing to its **statePublisher** property. Starting from version 4 the creation of a call and its presentation have been decoupled.
+Let's pretend you want to start an outgoing call: in the SDK version 3 you had to create the call user interface and then ask it to handle an intent, now in the version 4 you must call the "call" method on the [Conference][Conference] object, the same is true for URL based calls.
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
+
+```swift
+let window = CallWindow()
+window.delegate = self
+
+func startOutgoingCall() {
+    let intent = StartOutgoingCallIntent(callees: ["alice", "bob"], options: .init(callType: .audioOnly, recordingType: .none, duration: 0))
+    window.presentCallViewController(for: intent) { error in }    
+}
+
+func joinCall(from url: URL) {
+    let intent = JoinURLIntent(url: url)
+    window.presentCallViewController(for: intent) { error in }    
+}
+
+```
+
+</td>
+<td>
+
+```swift
+func startOutgoingCall() {
+    KaleyraVideo.instance.conference?.call(callees: ["alice", "bob"], options: .init(type: .audioOnly)) { result in }
+}
+
+func joinCall(from url: URL) {
+    KaleyraVideo.instance.conference?.join(url: url) { result in }
+}
+
+```
+
+</td>
+</tr>
+</table>
+
+#### Tools
+
+Tools configuration has been moved from the [Config][Config] object to the [ConferenceSettings][ConferenceSettings] object. Now you can change the tools the SDK will use in a call by changing the **settings** property on the [Conference][Conference] object. These settings can be changed at runtime in order to change the toolset available during any call.
 
 <table>
 <tr>
@@ -295,7 +344,7 @@ KaleyraVideo.instance.conference?.settings.tools.broadcastScreenSharing = .enabl
 </tr>
 </table>
 
-### Camera position
+#### Camera position
 
 Like the tools, the camera position setting has been moved to the [ConferenceSettings][ConferenceSettings] object as well. Now you can change the starting camera position in a video call by changing the "camera" property on the "settings" property of the Conference object.
 
