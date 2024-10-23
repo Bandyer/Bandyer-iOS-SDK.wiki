@@ -315,7 +315,8 @@ func provideDetails(_ userIds: [String], completion: @escaping (Result<[UserDeta
 
 ### In-app Notifications
 
-[InAppNotificationsCoordinator][InAppNotificationsCoordinator] has slightly changed removing the "fileShareListener". The coordinator has been moved from the singleton instance to the [Conversation][Conversation] object. In-app notifications will be presented for chat messages only if this service is started
+The old **InAppNotificationsCoordinator** has been renamed to [InAppNotifications][InAppNotifications]. We also changed its interface removing the "fileShareListener" and renaming the "chatListener" property to "delegate". The **InAppChatNotificationTouchListener** has been renamed to [InAppNotificationsDelegate][InAppNotificationsDelegate], however its interface didn't change.
+The [InAppNotifications][InAppNotifications] object has been moved from the singleton instance to the [Conversation][Conversation] object. In-app notifications will be presented for chat messages only if this service is started
 
 <table>
 <tr>
@@ -326,7 +327,7 @@ func provideDetails(_ userIds: [String], completion: @escaping (Result<[UserDeta
 <td>
 
 ```swift
-class MyClass: InAppChatNotificationTouchListener, InAppFileShareNotificationTouchListener {
+class MyClass {
     func startInAppNotifications() {
         BandyerSDK.instance.notificationsCoordinator?.chatListener = self
         BandyerSDK.instance.notificationsCoordinator?.fileShareListener = self
@@ -357,21 +358,21 @@ extension MyClass: InAppFileShareNotificationTouchListener {
 <td>
 
 ```swift
-class MyClass: InAppChatNotificationTouchListener {
+class MyClass {
     func startInAppNotifications() {
-        KaleyraVideo.instance.conversation?.notificationsCoordinator.chatListener = self
-        KaleyraVideo.instance.conversation?.notificationsCoordinator.start()
+        KaleyraVideo.instance.conversation?.notifications.delegate = self
+        KaleyraVideo.instance.conversation?.notifications.start()
     }
 
     func stopInAppNotifications() {
-        KaleyraVideo.instance.conversation?.notificationsCoordinator.stop()
+        KaleyraVideo.instance.conversation?.notifications.stop()
     }
 }
 
-extension MyClass: InAppChatNotificationTouchListener {
+extension MyClass: InAppNotificationsDelegate {
     
     func onTouch(_ notification: ChatNotification) {
-        
+        debugPrint("Do something")
     }
 }
 
@@ -386,5 +387,6 @@ extension MyClass: InAppChatNotificationTouchListener {
 [Conversation]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conversation
 [UserDetails]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetails
 [UserDetailsProvider]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetailsprovider
-[InAppNotificationsCoordinator]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/inappnotificationscoordinator
+[InAppNotifications]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/inappnotifications
+[InAppNotificationsDelegate]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/inappnotificationsdelegate
 
