@@ -17,8 +17,8 @@ This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 ve
     - [Incoming calls](#incoming-calls)
     - [Tools](#tools)
     - [Camera position](#camera-position)
+  - [Conversation](#conversation)    
   - [Voice prompts](#voice-prompts)
-  - [Conversation](#conversation)
   - [User Details](#user-details)
   - [In-app notifications](#in-app-notifications)
 
@@ -606,6 +606,85 @@ KaleyraVideo.instance.conference?.settings.camera = .back
 </tr>
 </table>
 
+#### Conversation
+
+The ChatClient is now represented by the [Conversation][Conversation] object. At the moment of this writing, the SDK does not expose APIs for creating Chats programmatically. However, you can still open a chat with another user using the [ChannelViewController][ChannelViewController]
+Let's pretend you want to present the UI for a chat between the current user and "Alice".
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
+
+```swift
+class MyViewController: UIViewController {
+
+    func openChat(with user: String) {
+        let intent = OpenChatIntent.openChat(with: user)
+        let configuration = ChannelViewControllerConfiguration(audioButton: true, videoButton: true)
+
+        let channelViewController = ChannelViewController()
+        channelViewController.configuration = configuration
+        channelViewController.intent = intent
+        channelViewController.delegate = self
+    
+        present(channelViewController, animated: true)
+    }
+}
+
+extension MyViewController: ChannelViewControllerDelegate {
+
+    func channelViewControllerDidFinish(_ controller: ChannelViewController) {
+        controller.dismiss(animated: true)
+    }
+
+    func channelViewController(_ controller: ChannelViewController, didTapAudioCallWith users: [String]) {
+        print("Start a voice call with \(users)")
+    }
+
+    func channelViewController(_ controller: ChannelViewController, didTapVideoCallWith users: [String]) {
+        print("Start a video call with \(users)")
+    }
+}
+```
+
+</td>
+<td>
+
+```swift
+class MyViewController: UIViewController {
+
+    func openChat(with user: String) {
+        let channelViewController = ChannelViewController(intent: .participant(id: user), configuration: .init(audioButton: true, videoButton: true))
+        channelViewController.delegate = self
+    
+        present(channelViewController, animated: true)
+    }
+}
+
+extension MyViewController: ChannelViewControllerDelegate {
+
+    func channelViewControllerDidFinish(_ controller: ChannelViewController) {
+        controller.dismiss(animated: true)
+    }
+
+    func channelViewControllerDidTapAudioCallButton(_ controller: ChannelViewController) {
+        print("Start a voice call with \(controller.participants)")
+    }
+
+    func channelViewControllerDidTapVideoCallButton(_ controller: ChannelViewController) {
+        print("Start a video call with \(controller.participants)")
+    }
+}
+```
+
+</td>
+</tr>
+</table>
+
 ### Voice prompts
 
 Voice prompts can now be inhibited at any time (they are enabled by default) changing the `voicePrompts` property on the SDK singleton.
@@ -743,6 +822,7 @@ extension MyClass: InAppNotificationsDelegate {
 [Conversation]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conversation
 [CallViewController]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/callviewcontroller
 [CallWindow]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/callwindow
+[ChannelViewController]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/channelviewcontroller
 [UserDetails]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetails
 [UserDetailsProvider]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetailsprovider
 [InAppNotifications]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/inappnotifications
