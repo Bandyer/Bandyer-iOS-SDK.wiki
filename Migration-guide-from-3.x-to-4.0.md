@@ -4,6 +4,7 @@ This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 ve
 - [Requirements](#requirements)
   - [Minimum deployment target](#minimum-deployment-target)
   - [Objective-c support](#objective-c-support)
+- [What's new](#what-s-new)
 - [Upgrading the package](#upgrading-the-package)
   - [SPM](#spm)
   - [Cocoapods](#cocoapods)
@@ -21,6 +22,7 @@ This guide will introduce you to the changes made to the KaleyraVideo SDK 4.0 ve
   - [Voice prompts](#voice-prompts)
   - [User Details](#user-details)
   - [In-app notifications](#in-app-notifications)
+  - [UI customization](#ui-customization)
 
 ## Requirements
 
@@ -31,6 +33,15 @@ The **Kaleyra Video SDK** changed its deployment target from iOS 12.0 to iOS 15.
 ### Objective-c support
 
 The 4.0 version drops support to objective-c. The framework is completely written in swift, it provides public APIs for swift only. If your application is written in objective-c you'd need to write swift code in order to interface with the KaleyraVideo SDK.
+
+## What's new
+
+- UI/UX: The user interface has been completely re-designed creating a consistent interface for all the three major supported platforms
+- Accessibility: The user interface has now support for Accessibility
+- Programmatic calls: Calls can now be started and ended at runtime using code using the SDK APIs
+- Uniform APIs between mobile clients
+- Custom UI appearance, server or client driven.
+- VoIP notifications management has been simplified 
 
 ## Upgrading the package
 
@@ -816,6 +827,69 @@ extension MyClass: InAppNotificationsDelegate {
 </td>
 </tr>
 </table>
+
+### UI customization
+
+Starting from the 4 version, UI appearance can be customized from your **Dashboard** page. It is also possible to update the UI appearance client side using our updated APIs.
+The new UI design implemented in our SDKs follows the Material 3 Design System guidelines.
+Formatters have been removed from all UI components, now if you want to change how the name of an user is displayed you just need to change the **displayName** property of the [UserDetails][UserDetails] associated with an user. 
+The [Theme][Theme] can now be changed in a single point, changes will be applied immediately to all UI components.
+
+<table>
+<tr>
+<th> Version 3 </th>
+<th> Version 4 </th>
+</tr>
+<tr>
+<td>
+
+```swift
+class AppDelegate: UIApplicationDelegate {
+
+    func application(_ application: UIApplication, 
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        Theme.default().accentColor = accentColor
+        Theme.default().primaryBackgroundColor = UIColor.customBackground
+        Theme.default().secondaryBackgroundColor = UIColor.customSecondary
+        Theme.default().tertiaryBackgroundColor = UIColor.customTertiary
+
+        //Bars
+        Theme.default().barTranslucent = false
+        Theme.default().barStyle = .black
+        Theme.default().keyboardAppearance = .dark
+        Theme.default().barTintColor = UIColor.customBarTintColor
+
+        //Fonts
+        Theme.default().navBarTitleFont = UIFont(name: "Roboto-Medium", size: 20)
+        Theme.default().secondaryFont = UIFont(name: "Roboto-Light", size: 11)
+        Theme.default().bodyFont = UIFont(name: "Roboto-Thin", size: 17)
+        Theme.default().font = UIFont(name: "Roboto-Regular", size: 17)
+        Theme.default().emphasisFont = UIFont(name: "Roboto-Bold", size: 17)
+        Theme.default().mediumFontPointSize = 15
+    }
+}
+```
+
+</td>
+<td>
+
+```swift
+class AppDelegate: UIApplicationDelegate {
+
+    func application(_ application: UIApplication, 
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        var theme = Theme()
+        theme.palette = .init(seed: UIColor.systemBlue) // This will create a material color scheme from the provided seed
+        theme.typography = .init(regular: UIFont(name: "Roboto-Regular", size: UIFont.systemFontSize), medium: UIFont(name: "Roboto-Medium", size: UIFont.systemFontSize))
+        KaleyraVideo.instance.theme = theme
+    }
+}
+```
+
+</td>
+</tr>
+</table>
+
 
 [Config]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/config
 [Conference]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conference
