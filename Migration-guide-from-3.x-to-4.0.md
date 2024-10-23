@@ -353,7 +353,7 @@ class MyViewController: UIViewController {
         callWindow.presentCallViewController(for: intent) { error in
             guard let error = error else { return }
                 
-            debugPrint("An error occurred while presenting the call interface \(error))
+            debugPrint("An error occurred while presenting the call interface \(error)")
         }
     }
 }
@@ -377,11 +377,16 @@ extension MyViewController: CallWindowDelegate {
 class MyViewController: UIViewController, CallViewControllerDelegate {
 
     private lazy var callWindow: CallWindow = .init(windowScene: view.window!.windowScene!)
-    
-    func startOutgoingCall(callees: [String]) {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
         KaleyraVideo.instance.conference?.registry.callAddedPublisher.receive(on: DispatchQueue.main).sink { [weak self] call in
             self?.presentCall(call)
         }.store(in: &subscriptions)
+    }
+    
+    func startOutgoingCall(callees: [String]) {
         KaleyraVideo.instance.conference?.call(callees: ["alice"], options: .init()) { result in 
             debugPrint("Call dial result \(result)")
         }
@@ -424,7 +429,7 @@ Let's pretend you want your app to handle both incoming calls (regardless from w
 <td>
 
 ```swift
-class MyViewController: UIViewController, IncomingCallObserver {
+class MyViewController: UIViewController {
 
     private lazy var callWindow: CallWindow = {
         var window: CallWindow
@@ -487,11 +492,11 @@ extension MyViewController: CallWindowDelegate {
 <td>
 
 ```swift
-class MyViewController: UIViewController, CallViewControllerDelegate {
+class MyViewController: UIViewController {
 
     private lazy var callWindow: CallWindow = .init(windowScene: view.window!.windowScene!)
 
-    override viewDidLoad() {
+    override func viewDidLoad() {
         super.viewDidLoad()
 
         KaleyraVideo.instance.conference?.registry.callAddedPublisher.receive(on: DispatchQueue.main).sink { [weak self] call in
@@ -528,7 +533,7 @@ extension MyViewController: CallViewControllerDelegate {
 </table>
 
 > [!NOTE]
-> Notice how the version 4 is almost identical to the one in the [Presenting the call UI](#presenting-the-call-ui) section. 
+> Notice how the version 4 is identical to the one in the [Presenting the call UI](#presenting-the-call-ui) section. 
 
 #### Tools
 
