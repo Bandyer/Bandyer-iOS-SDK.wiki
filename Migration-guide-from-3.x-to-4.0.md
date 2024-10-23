@@ -272,9 +272,11 @@ Tools configuration has been moved from the [Config][Config] object to the [Conf
 
 ```swift
 let builder = ConfigBuilder(appID: "app id", environment: .sandbox, region: .europe)
-builder.inAppScreenSharing()
-builder.fileshare()
-builder.broadcastScreenSharing(appGroupIdentifier: "group.com.acme.myapp", broadcastExtensionBundleIdentifier: "com.acme.myapp")
+builder.tools = { tools in
+    tools.inAppScreenSharing()
+    tools.fileshare()
+    tools.broadcastScreenSharing(appGroupIdentifier: "group.com.acme.myapp", broadcastExtensionBundleIdentifier: "com.acme.myapp")
+}
 
 BandyerSDK.instance.configure(try! builder.build())
 ```
