@@ -620,7 +620,7 @@ KaleyraVideo.instance.conference?.settings.camera = .back
 
 #### Conversation
 
-The ChatClient is now represented by the [Conversation][Conversation] object. At the moment of this writing, the SDK does not expose APIs for creating Chats programmatically. However, you can still open a chat with another user using the [ChannelViewController][ChannelViewController]
+The ChatClient is now represented by the [Conversation][Conversation] object. At the moment of this writing, the SDK does not expose APIs for creating Chats programmatically. However, you can still open a chat with another user using the [ChatViewController][ChatViewController]
 Let's pretend you want to present the UI for a chat between the current user and "Alice".
 
 <table>
@@ -638,12 +638,12 @@ class MyViewController: UIViewController {
         let intent = OpenChatIntent.openChat(with: user)
         let configuration = ChannelViewControllerConfiguration(audioButton: true, videoButton: true)
 
-        let channelViewController = ChannelViewController()
-        channelViewController.configuration = configuration
-        channelViewController.intent = intent
-        channelViewController.delegate = self
+        let controller = ChannelViewController()
+        controller.configuration = configuration
+        controller.intent = intent
+        controller.delegate = self
     
-        present(channelViewController, animated: true)
+        present(controller, animated: true)
     }
 }
 
@@ -670,24 +670,23 @@ extension MyViewController: ChannelViewControllerDelegate {
 class MyViewController: UIViewController {
 
     func openChat(with user: String) {
-        let channelViewController = ChannelViewController(intent: .participant(id: user), configuration: .init(audioButton: true, videoButton: true))
-        channelViewController.delegate = self
-    
-        present(channelViewController, animated: true)
+        let controller = ChatViewController(intent: .participant(id: user), configuration: .init(audioButton: true, videoButton: true))
+        controller.delegate = self
+        present(controller, animated: true)
     }
 }
 
-extension MyViewController: ChannelViewControllerDelegate {
+extension MyViewController: ChatViewControllerDelegate {
 
-    func channelViewControllerDidFinish(_ controller: ChannelViewController) {
+    func chatViewControllerDidFinish(_ controller: ChatViewController) {
         controller.dismiss(animated: true)
     }
 
-    func channelViewControllerDidTapAudioCallButton(_ controller: ChannelViewController) {
+    func chatViewControllerDidTapAudioCallButton(_ controller: ChatViewController) {
         print("Start a voice call with \(controller.participants)")
     }
 
-    func channelViewControllerDidTapVideoCallButton(_ controller: ChannelViewController) {
+    func chatViewControllerDidTapVideoCallButton(_ controller: ChatViewController) {
         print("Start a video call with \(controller.participants)")
     }
 }
@@ -897,7 +896,7 @@ class AppDelegate: UIApplicationDelegate {
 [Conversation]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/conversation
 [CallViewController]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/callviewcontroller
 [CallWindow]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/callwindow
-[ChannelViewController]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/channelviewcontroller
+[ChatViewController]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/chatviewcontroller
 [UserDetails]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetails
 [UserDetailsProvider]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/userdetailsprovider
 [InAppNotifications]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/inappnotifications
