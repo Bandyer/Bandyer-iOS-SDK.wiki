@@ -708,8 +708,8 @@ KaleyraVideo.instance.voicePrompts = .disabled
 
 [UserDetails][UserDetails] now have three properties representing user's display information:
 
-- **displayName**: the name displayed by the SDK when referring to the user
-- **imageURL**: the URL of the user's profile image
+- **name**: the name displayed by the SDK when referring to the user
+- **image**: the URL of the user's profile image
 - **handle**: The CallKit handle representing the user in the system call UI.
 
 The [UserDetailsProvider][UserDetailsProvider] protocol has changed as well, it now requires only one method to be implemented.
@@ -749,7 +749,7 @@ func provideHandle(_ userIds: [String], completion: @escaping (CXHandle) -> Void
 func provideDetails(_ userIds: [String], completion: @escaping (Result<[UserDetails], Error>) -> Void) {
     completion(.success(userIds.map {
         let contact = findContact(userID: $0)
-        return .init(userID: $0, displayName: contact?.fullName, imageURL: contact?.profileImageURL, handle: contact?.fullName.map { .init(type: .generic, value: $0) })
+        return .init(userId: $0, name: contact?.fullName, image: contact?.profileImageURL, handle: contact?.fullName.map { .init(type: .generic, value: $0) })
     }))
 }
 ```
@@ -831,7 +831,7 @@ extension MyClass: InAppNotificationsDelegate {
 
 Starting from the 4 version, UI appearance can be customized from your **Dashboard** page. It is also possible to update the UI appearance client side using our updated APIs.
 The new UI design implemented in our SDKs follows the Material 3 Design System guidelines.
-Formatters have been removed from all UI components, now if you want to change how the name of an user is displayed you just need to change the **displayName** property of the [UserDetails][UserDetails] associated with an user. 
+Formatters have been removed from all UI components, now if you want to change how the name of an user is displayed you just need to change the **name** property of the [UserDetails][UserDetails] associated with an user. 
 The [Theme][Theme] can now be changed in a single point, changes will be applied immediately to all UI components.
 
 <table>
