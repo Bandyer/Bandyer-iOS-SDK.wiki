@@ -393,7 +393,7 @@ class MyViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        KaleyraVideo.instance.conference?.registry.callAddedPublisher.receive(on: DispatchQueue.main).sink { [weak self] call in
+        KaleyraVideo.instance.conference?.callPublisher.compactMap({ $0 }).receive(on: DispatchQueue.main).sink { [weak self] call in
             self?.presentCall(call)
         }.store(in: &subscriptions)
     }
@@ -511,7 +511,7 @@ class MyViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        KaleyraVideo.instance.conference?.registry.callAddedPublisher.receive(on: DispatchQueue.main).sink { [weak self] call in
+        KaleyraVideo.instance.conference?.callPublisher.compactMap({ $0 }).receive(on: DispatchQueue.main).sink { [weak self] call in
             self?.presentCall(call)
         }.store(in: &subscriptions)
     } 
