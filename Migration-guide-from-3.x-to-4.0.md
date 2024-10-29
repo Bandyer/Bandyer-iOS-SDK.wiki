@@ -878,6 +878,7 @@ class AppDelegate: UIApplicationDelegate {
     func application(_ application: UIApplication, 
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         var theme = Theme()
+        theme.logo = .init(image: .init(light: URL(string: "https://www.myapp.com/logo-light.png")!, dark: URL(string: "https://www.myapp.com/logo-dark.png")!))
         theme.palette = .init(seed: UIColor.systemBlue) // This will create a material color scheme from the provided seed
         theme.typography = .init(regular: UIFont(name: "Roboto-Regular", size: UIFont.systemFontSize), medium: UIFont(name: "Roboto-Medium", size: UIFont.systemFontSize))
         KaleyraVideo.instance.theme = theme
