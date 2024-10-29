@@ -90,13 +90,11 @@
 
 ### KaleyraVideoSDK
 
-The Kaleyra Video iOS SDK supports iOS platform only. It requires **iOS 10.0** or above.
-Starting from version 2.0 and its beta versions the Kaleyra Video iOS SDK requires iOS 10.0 or above.
-The 1.x branch required **iOS 9.0** or above.
+The Kaleyra Video iOS SDK supports iOS platform only. It requires **iOS 15.0** or above.
 
 | Version                | Platform | Minimum deployment target (compile time) | Runtime target |  
 |------------------------|----------|------------------------------------------|----------------|
-| 4.x.x                  | iOS      | 14.0                                     | 15.0           |
+| 4.x.x                  | iOS      | 15.0                                     | 15.0           |
 | 3.x.x                  | iOS      | 10.0                                     | 12.0           |
 | 2.x.x                  | iOS      | 10.0                                     | 10.0           |
 | 1.x.x                  | iOS      | 9.0                                      | 10.0           |
@@ -218,7 +216,7 @@ All versions starting from **1.0.0** to **1.1.1** do not contain any Swift code
 The KaleyraVideoSDK requires several system frameworks to be linked to your app. If you are using CocoaPods or SPM you can skip this chapter altogether. 
 The following Cocoa frameworks must be linked into the application target for proper compilation:
 
-#### Version 4.x.x:
+#### Version 4.x.x:
 1. **Foundation.framework**
 1. **UIKit.framework**
 1. **AVFoundation.framework**
@@ -239,7 +237,7 @@ The following Cocoa frameworks must be linked into the application target for pr
 1. **Combine.framework**
 1. **UniformTypeIdentifier.framework**
 
-#### Version 3.x.x:
+#### Version 3.x.x:
 
 1. **Foundation.framework**
 1. **UIKit.framework**
