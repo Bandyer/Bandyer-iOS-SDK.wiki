@@ -18,6 +18,7 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 4.0.0-beta.1           | 04/11/2024     | -                | -                   |
 | 4.0.0-alpha.1          | 29/08/2024     | -                | -                   |
 | 3.12.1                 | 16/04/2024     | -                | -                   |
 | 3.12.0                 | 12/04/2024     | -                | -                   |
@@ -129,6 +130,7 @@ Below you will find a table specifying which version of the KaleyraVideoSDK modu
 
 | Module version         | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 4.0.0-beta.1           | 5.1           | 5.10                   | 15.3          |
 | 4.0.0-alpha.1          | 5.1           | 5.10                   | 15.3          |
 | 3.12.1                 | 5.1           | 5.5                    | 13.0          |
 | 3.12.0                 | 5.1           | 5.5                    | 13.0          |
@@ -322,7 +324,6 @@ Older version of the SDK and the broadcast extension do not support bitcode
 ## FAT vs XCFramework
 
 Starting from the 3.1.0 version of the KaleyraVideoSDK and from the 1.2.0 version of the KaleyraVideoBroadcastExtension the binaries are shipped as XCFrameworks. The XCFramework versions can run on ARM and x86_64 simulators and ARM devices. Previous versions of the KaleyraVideoSDK and the KaleyraVideoBroadcastExtension were shipped as FAT frameworks without support for ARM simulators.
-
 
 [socket-io]: https://github.com/socketio/socket.io-client-swift
 [starscream]: https://github.com/daltoniam/starscream
