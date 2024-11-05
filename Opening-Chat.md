@@ -1,181 +1,103 @@
-This guide will show you how to interact with the Channel view controller. If you are integrating a 2.x version of the SDK you should take a look at this [guide][open-chat-guide-2.x] instead.
+This guide will show you how to interact with the ChatViewController. If you are integrating a 3.x version of the SDK you should take a look at this [guide][open-chat-guide-3.x] instead.
 
-## Table of contents:
+# Table of contents:
 
 - [Overview](#overview)
-- [The OpenChat Intent](#the-openchat-intent)
-- [The configuration](#the-configuration)
-- [The ChannelViewController](#the-channelviewcontroller)
 - [Where to go from here](#where-to-go-from-here)
 - [What's next](#whats-next)
 
-## Overview
+# Overview
 
-The [ChannelViewController][channel-viewcontroller-doc-ref] is the UI designed for you surrounding the chat services. Using this controller is real easy to send/receive messages. All the job is made for you, you have just to init the view controller and configure it, following these steps:
+The [ChatViewController][chat-controller-doc] is the UI component responsible for presenting the user interface of a chat. These are the steps you need to take in order to present it:
 
-1. **Connect the SDK with the chat tool enabled.**
-2. **Create an intent containing the information needed to open a chat** (Required)**.**
-3. **Configure the navigation bar appearance** (Optional)**.**
-4. **Provide the intent and the configuration to the view controller.**
+1. **Connect the SDK**
+2. **Create an instance.**
+4. **Present the user interface**
 
-From now on we are assuming you read the previous guides regarding the [chat client life cycle][chat-client-lifecycle-guide].
+From now on we are assuming you read the previous guides regarding the [conference object][chat-client-lifecycle-guide].
 
-## The OpenChat Intent
+## Connect the SDK
 
-In order to tell the SDK who you want to chat with you must create an [OpenChatIntent][open-chat-intent-doc-ref]. You must provide this object the user id for the user you want to chat with, or a chat notification object received when an in-app notification is tapped by the user.
-
-```swift
-// This is the notification instance received by the SDK
-let notification: ChatNotification 
-
-//here we are creating a OpenChatIntent instance
-let intent = OpenChatIntent.openChat(from: notification)
-```
+Assuming the SDK is properly configured, you are required to connect it in order to present the chat user interface.
 
 ```swift
-let userAlias = "" // This is the id of the user we want to chat with
+import UIKit
+import KaleyraVideoSDK
 
-// Here we are creating a OpenChatIntent instance
-let intent = OpenChatIntent.openChat(with: userAlias)
-```
+@UIApplicationMain
+final class AppDelegate: UIResponder, UIApplicationDelegate {
 
-```objective-c
-// This is the notification instance received by the SDK
-BDKChatNotification *notification; 
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        var config = Config(appID: "My app id", region: .europe, environment: .sandbox)
+        config.callKit = .enabled(.init(icon: UIImage(named: "callkit-icon")))
+        config.voip = .automatic(listenForNotificationsInForeground: false)
 
-// Here we are creating a BDKOpenChatIntent instance
-BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatFrom:notification];
-```
-
-```objective-c
-NSString *userAlias; // This is the id of the user we want to chat with
-
-// Here we are creating a BDKOpenChatIntent instance
-BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatWith:userAlias];
-```
-
-The intent will carry all the necessary information for opening the chat UI. Once initialized, you have to pass it to a [ChannelViewController][channel-viewcontroller-doc-ref] instance through the `intent` property.
-
-## The configuration
-
-The [ChannelViewControllerConfiguration][channel-viewcontroller-configuration-doc-ref] class is the object responsible for holding the configuration options of the [ChannelViewController][channel-viewcontroller-doc-ref]. 
-
-> By default, if the default initializer is used or no configuration object is provided to the [ChannelViewController][channel-viewcontroller-doc-ref], the video and audio call buttons are showed on the view controller's navigation bar.
-
-```swift
-// Here we are configuring the channel view controller:
-// if audioButton is true, the channel view controller will show audio button on nav bar;
-// if videoButton is true, the channel view controller will show video button on nav bar;
+        do {
+            try KaleyraVideo.instance.configure(config)
+            try KaleyraVideo.instance.connect(userId: "USER ALIAS", provider: RestAccessTokenProvider())
+        } catch {
+            print("Could not configure the SDK because of \(error)")
+        }
         
-let configuration = ChannelViewControllerConfiguration(audioButton: true, videoButton: true)
+        return true
+    }
+}
 ```
 
-```objective-c
-// Here we are configuring the channel view controller:
-// if audioButton is true, the channel view controller will show audio button on nav bar;
-// if videoButton is true, the channel view controller will show video button on nav bar;
+## Creating a ChatViewController instance
 
-BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES];
-```
-
-## The ChannelViewController
-
-Once you have created an [OpenChatIntent][open-chat-intent-doc-ref] intent and a [ChannelViewControllerConfiguration][channel-viewcontroller-configuration-doc-ref] object, you can initialize a [ChannelViewController][channel-viewcontroller-doc-ref] instance and present it.
+In order to tell the SDK who you want to chat with, you must create a [ChatViewController][chat-controller-doc] instance. You must provide this object the user id for the user you want to chat with, or the id of a chat. You should also provide a [configuration][configuration-doc-ref] object if you want to customize which buttons should be presented in its navigation bar. 
 
 ```swift
-class MyViewController: UIViewController {
+let controller = ChatViewController(intent: .chat(participant: "alice"), configuration: .init(audioButton: true, videoButton: true))
+```
+
+## Presenting a ChatViewController
+
+Once you have created a [ChannelViewController][channel-viewcontroller-doc-ref] instance you can present it modally and respond to its events subscribing as its delegate.
+
+```swift
+final class MyViewController: UIViewController {
 
     func openChat(with user: String) {
-        let intent = OpenChatIntent.openChat(with: user)
-        let configuration = ChannelViewControllerConfiguration(audioButton: true, videoButton: true)
-
-        let channelViewController = ChannelViewController()
-        channelViewController.configuration = configuration
-        channelViewController.intent = intent
-        channelViewController.delegate = self
-    
-        present(channelViewController, animated: true)
+        let controller = ChatViewController(intent: .chat(participant: user), configuration: .init(audioButton: true, videoButton: true))
+        controller.delegate = self
+        self.controller.present(controller, animated: true)
     }
 }
 
-// MARK: - Channel view controller delegate
+extension MyViewController: ChatViewControllerDelegate {
 
-extension MyViewController: ChannelViewControllerDelegate {
-
-    func channelViewControllerDidFinish(_ controller: ChannelViewController) {
-        // This delegate method is invoked when the Channel View Controller has finish his job.
-        // Here you must dismiss BCHChannelViewController.
+    func chatViewControllerDidFinish(_ controller: ChatViewController) {
+        controller.dismiss(animated: true)
     }
 
-    func channelViewController(_ controller: ChannelViewController, didTapAudioCallWith users: [String]) {
-        // This delegate method is invoked when the user press on the audio call button on the NavigationBar.
-        // Here you must present Call View controller.
+    func chatViewControllerDidTapAudioCallButton(_ controller: ChatViewController) {
+        print("Start a voice call with \(controller.participants)")
     }
 
-    func channelViewController(_ controller: ChannelViewController, didTapVideoCallWith users: [String]) {
-        // This delegate method is invoked when the user press on the video call button on the NavigationBar.
-        // Here you must present Call View controller.
+    func chatViewControllerDidTapVideoCallButton(_ controller: ChatViewController) {
+        print("Start a video call with \(controller.participants)")
     }
 }
-```
-
-```objective-c
-@implementation MyViewController
-
-- (void)openChatWithUser:(NSString *)user
-{
-    BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatWith:user]
-    BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES];
-
-    BDKChannelViewController *channelViewController = [[BDKChannelViewController alloc] init];
-    channelViewController.configuration = configuration;
-    channelViewController.intent = intent;
-    channelViewController.delegate = self;
-    
-    [self presentViewController:channelViewController animated:YES, completion:NULL];
-}
-
-#pragma mark - Channel view controller delegate
-
-- (void)channelViewControllerDidFinish:(BDKChannelViewController *)controller
-{
-    // This delegate method is invoked when the Channel View Controller has finish his job.
-    // Here you must dismiss BCHChannelViewController.
-}
-
-- (void)channelViewController:(BDKChannelViewController *)controller didTapAudioCallWith:(NSArray *)users
-{
-    // This delegate method is invoked when the user press on the audio call button on the NavigationBar.
-    // Here you must present Call View controller.
-}
-
-- (void)channelViewController:(BDKChannelViewController *)controller didTapVideoCallWith:(NSArray *)users
-{
-    // This delegate method is invoked when the user press on the video call button on the NavigationBar.
-    // Here you must present Call View controller.
-}
-
-@end
 ```
 
 **That's it!** the steps you've seen are the only steps required to start sending/receiving messages.
 
 ## Where to go from here
 
-The next guide [In-app notifications][in-app-notifications-guide] will teach you how to show an in-app notification every time a message is received. Also, if you haven't already, we suggest you to take a look at our sample apps ([objective-c][objc-samples], [swift][swift-samples]) to see how to start sending/receiving messages in a real app.
+The next guide [In-app notifications][in-app-notifications-guide] will teach you how to show an in-app notification every time a message is received. Also, if you haven't already, we suggest you to take a look at our [sample app][swift-samples] to see how to start sending/receiving messages in a real app.
 
 ## What's next 
 
 - [In-app notifications][in-app-notifications-guide]
 - [Customizing user information][custom-user-info-guide]
 
-[channel-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ChannelViewController.html
-[channel-viewcontroller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ChannelViewControllerConfiguration.html
-[open-chat-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/OpenChatIntent.html
+[chat-controller-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/chatviewcontroller
+[configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.0.0/documentation/kaleyravideosdk/chatviewcontroller/configuration-swift.struct
 [chat-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle
 [in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
 [custom-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
-[objc-samples]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-samples]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
 [open-chat-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-chat-2.x
  

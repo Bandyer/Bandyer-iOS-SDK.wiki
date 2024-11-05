@@ -24,6 +24,10 @@ From now on we are assuming you read the previous guides regarding the [chat cli
 
 In order to tell the SDK who you want to chat with you must create an [OpenChatIntent][open-chat-intent-doc-ref]. You must provide this object the user id for the user you want to chat with, or a chat notification object received when an in-app notification is tapped by the user.
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 // This is the notification instance received by the SDK
 let notification: ChatNotification 
@@ -38,6 +42,12 @@ let userAlias = "" // This is the id of the user we want to chat with
 // Here we are creating a OpenChatIntent instance
 let intent = OpenChatIntent.openChat(with: userAlias)
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 // This is the notification instance received by the SDK
@@ -54,6 +64,8 @@ NSString *userAlias; // This is the id of the user we want to chat with
 BDKOpenChatIntent *intent = [BDKOpenChatIntent openChatWith:userAlias];
 ```
 
+</details>
+
 The intent will carry all the necessary information for opening the chat UI. Once initialized, you have to pass it to a [ChannelViewController][channel-viewcontroller-doc-ref] instance through the `intent` property.
 
 ## The configuration
@@ -61,6 +73,10 @@ The intent will carry all the necessary information for opening the chat UI. Onc
 The [ChannelViewControllerConfiguration][channel-viewcontroller-configuration-doc-ref] class is the object responsible for holding the configuration options of the [ChannelViewController][channel-viewcontroller-doc-ref]. 
 
 > By default, if the default initializer is used or no configuration object is provided to the [ChannelViewController][channel-viewcontroller-doc-ref], the video and audio call buttons are showed on the view controller's navigation bar.
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 // Here we are configuring the channel view controller:
@@ -70,6 +86,12 @@ The [ChannelViewControllerConfiguration][channel-viewcontroller-configuration-do
 let configuration = ChannelViewControllerConfiguration(audioButton: true, videoButton: true)
 ```
 
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
+
 ```objective-c
 // Here we are configuring the channel view controller:
 // if audioButton is true, the channel view controller will show audio button on nav bar;
@@ -78,9 +100,15 @@ let configuration = ChannelViewControllerConfiguration(audioButton: true, videoB
 BDKChannelViewControllerConfiguration* configuration = [[BDKChannelViewControllerConfiguration alloc] initWithAudioButton:YES videoButton:YES];
 ```
 
+</details>
+
 ## The ChannelViewController
 
 Once you have created an [OpenChatIntent][open-chat-intent-doc-ref] intent and a [ChannelViewControllerConfiguration][channel-viewcontroller-configuration-doc-ref] object, you can initialize a [ChannelViewController][channel-viewcontroller-doc-ref] instance and present it.
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 class MyViewController: UIViewController {
@@ -118,6 +146,12 @@ extension MyViewController: ChannelViewControllerDelegate {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @implementation MyViewController
@@ -158,6 +192,8 @@ extension MyViewController: ChannelViewControllerDelegate {
 @end
 ```
 
+</details>
+
 **That's it!** the steps you've seen are the only steps required to start sending/receiving messages.
 
 ## Where to go from here
@@ -169,12 +205,12 @@ The next guide [In-app notifications][in-app-notifications-guide] will teach you
 - [In-app notifications][in-app-notifications-guide]
 - [Customizing user information][custom-user-info-guide]
 
-[channel-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ChannelViewController.html
-[channel-viewcontroller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ChannelViewControllerConfiguration.html
-[open-chat-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/OpenChatIntent.html
-[chat-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle
-[in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
-[custom-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
+[channel-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/ChannelViewController.html
+[channel-viewcontroller-configuration-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/ChannelViewControllerConfiguration.html
+[open-chat-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/OpenChatIntent.html
+[chat-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle-3.x
+[in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications-3.x
+[custom-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-3.x
 [objc-samples]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-samples]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
 [open-chat-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-chat-2.x
