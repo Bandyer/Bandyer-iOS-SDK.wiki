@@ -12,7 +12,7 @@
 
 ## Versions
 
-### BandyerSDK
+### KaleyraVideoSDK
 
 > Dates are in the dd/MM/yyyy format
 
@@ -79,7 +79,7 @@
 | 1.0.1                  | 20/02/2019     | 07/07/2020       | 07/07/2020          |
 | 1.0.0                  | 17/01/2019     | 07/07/2020       | 07/07/2020          |
 
-### BandyerBroadcastExtension
+### KaleyraVideoBroadcastExtension
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
@@ -114,9 +114,13 @@ Both the KaleyraVideoSDK and the KaleyraVideoBroadcastExtension frameworks use S
 
 Starting from version 4.0.0 the KaleyraVideoSDK drops support to objective-c.
 
-### Version 3 and earlier
+<details>
+
+<summary> Version 3 and earlier </summary>
 
 Both the KaleyraVideoSDK and the KaleyraVideoBroadcastExtension are a mix of Objective-c and Swift code, this means that even if your application or your Broadcast extension are written entirely in Objective-c you must embed Swift standard libraries, otherwise the dynamic linker will fail when launching your app or extension. 
+
+</details>
 
 ### Swift compatibility
 
@@ -210,7 +214,6 @@ Below you will find a table specifying which SDK versions have not been compiled
 
 All versions starting from **1.0.0** to **1.1.1** do not contain any Swift code
 
-
 ## Frameworks
 
 ### KaleyraVideoSDK
@@ -218,7 +221,10 @@ All versions starting from **1.0.0** to **1.1.1** do not contain any Swift code
 The KaleyraVideoSDK requires several system frameworks to be linked to your app. If you are using CocoaPods or SPM you can skip this chapter altogether. 
 The following Cocoa frameworks must be linked into the application target for proper compilation:
 
-#### Version 4.x.x:
+<details>
+
+<summary> Version 4.x.x </summary>
+
 1. **Foundation.framework**
 1. **UIKit.framework**
 1. **AVFoundation.framework**
@@ -239,7 +245,11 @@ The following Cocoa frameworks must be linked into the application target for pr
 1. **Combine.framework**
 1. **UniformTypeIdentifier.framework**
 
-#### Version 3.x.x:
+</details>
+
+<details>
+
+<summary> Version 3.x.x </summary>
 
 1. **Foundation.framework**
 1. **UIKit.framework**
@@ -260,6 +270,8 @@ The following Cocoa frameworks must be linked into the application target for pr
 1. **ReplayKit.framework** 
 
 > Kaleyra Video iOS SDK is linked with weak references to **CoreServices.framework**.
+
+</details>
 
 ### BroadcastExtension
 
@@ -297,7 +309,9 @@ Older version of the SDK and the broadcast extension do not support bitcode
 
 ## Architectures
 
-### KaleyraVideoSDK >= 3.1.0
+<details>
+
+<summary> KaleyraVideoSDK >= 3.1.0 </summary>
 
 1. **arm**
 1. **arm64**
@@ -306,7 +320,11 @@ Older version of the SDK and the broadcast extension do not support bitcode
 1. **armv7s**
 1. **x64**
 
-### KaleyraVideoSDK < 3.1.0
+</details>
+
+<details>
+
+<summary> KaleyraVideoSDK < 3.1.0 </summary>
 
 1. **arm**
 1. **arm64**
@@ -315,6 +333,8 @@ Older version of the SDK and the broadcast extension do not support bitcode
 1. **armv7s**
 1. **x64**
 1. **x86** 
+
+</details>
 
 ### KaleyraVideoBroadcastExtension
 
