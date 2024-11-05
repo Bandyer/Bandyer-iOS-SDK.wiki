@@ -17,14 +17,14 @@
 [Access Link][access-link]
 
 # Making and receiving calls
-[Call client life cycle][call_client]
+[Conference][call_client]
 
 [Making an outgoing call][outgoing_call]
 
 [Receiving an incoming call][incoming_call]
 
 # Sending and receiving messages
-[Chat client life cycle][chat_client]
+[Conversation][chat_client]
 
 [Opening a chat][opening_chat]
 
@@ -51,6 +51,8 @@
 [Call feedback][call-feedback-guide]
 
 # Migration guides
+[Migrating from 3.x to 4.0.0][mig_3_to_4]
+
 [Migrating from 2.x to 3.0.0][mig_2_to_3]
 
 [Migrating from 2.x to 2.5.0][migration_2_x_to_2_5_0]
@@ -93,6 +95,7 @@ https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters
 [call-tools-selection-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Tools-selection-guide
 [screen-sharing-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Screen-sharing
 [call-feedback-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-rating
+[mig_3_to_4]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Migration-guide-from-3.x-to-4.0
 [mig_2_to_3]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-2.x-to-3.0.0
 [migration_2_x_to_2_5_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-2.x-to-2.5.0
 [migration_1_7_x_to_2_0_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.7.x-to-2.0.0
