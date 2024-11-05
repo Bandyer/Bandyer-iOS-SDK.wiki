@@ -23,26 +23,36 @@ The steps required to handle an incoming call are the following:
 
 ## Incoming call observer
 
-The first thing you must do in order to be notified when an incoming call is received, whether it is received from VoIP notification or from the WebSocket connection, is to register as an [IncomingCallObserver][incoming-call-observer-doc-ref] on the [CallClient][call-client-doc-ref] object. 
+The first thing you must do in order to be notified when an incoming call is received, whether it is received from VoIP notification or from the WebSocket connection, is to register as an [IncomingCallObserver][incoming-call-observer-doc-ref] on the [CallClient][call-client-doc-ref] object.
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 class MyViewController: UIViewController, IncomingCallObserver {
-	
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-	
+    
         //When the view loads we register as an incoming call observer, in order to receive notifications about incoming calls received and client state changes.
         BandyerSDK.instance.callClient.addIncomingCall(observer: self, queue: .main)
     }
     
     // MARK: - IncomingCallObserver
-	
+    
     func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
         //When the call client notify an incoming call is received we handle it showing the user interface for it, more on this later...
         handleIncoming(call)
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @interface MyViewController <BDKIncomingCallObserver>
@@ -69,6 +79,7 @@ class MyViewController: UIViewController, IncomingCallObserver {
 @end
 ```
 
+</details>
 
 ## The HandleIncomingCallIntent
 
@@ -79,6 +90,10 @@ When making an outgoing call you are required to create an intent that will cont
 Once you created the intent for the call, it's time to create the window where the call user interface will be presented. Starting from version 1.2.0 we introduced a subclass of UIWindow that will present the call UI in front of any content your app is displaying. This window will take care of creating and present a call view controller for you. In your code you need to do three things: create the call window (or retrieve it if you have created one already), provide the call window a configuration object, tell it to handle the previously created intent. 
 As you might recall from the [Making an outgoing call][making-an-outgoing-call-guide] guide, the steps you need to make are the same that are needed to present the call user interface for an outgoing call. 
 The code listing below are the same presented in the [Making an outgoing call][making-an-outgoing-call-guide] guide, with some small changes made for handling the incoming call received.
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 class MyViewController: UIViewController, IncomingCallObserver {
@@ -95,19 +110,19 @@ class MyViewController: UIViewController, IncomingCallObserver {
         window.callDelegate = self
         return window
     }()
-	
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-	
+    
         //When the view loads we register as an incoming call observer, in order to receive notifications about incoming calls received and client state changes.
         BandyerSDK.instance.callClient.addIncomingCall(observer: self, queue: .main)
     }
-	
+    
     func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
-	//When the call client notify an incoming call is received we handle it showing the user interface for it
+    //When the call client notify an incoming call is received we handle it showing the user interface for it
         handleIncoming(call)
     }
-	
+    
     func handleIncoming(_ call: Call) {
         guard let filePath = Bundle.main.path(forResource: "SAMPLE VIDEO URL", ofType: "mp4") else {
             fatalError("The fake file for the file capturer could not be found")
@@ -120,16 +135,16 @@ class MyViewController: UIViewController, IncomingCallObserver {
             .build()
         
         callWindow.setConfiguration(config)
-		
+        
         //We create the incoming call handling intent
         let intent = HandleIncomingCallIntent(call: call)
-		
+        
         //Finally, we present the call view controller on the window
         callWindow.presentCallViewController(for: intent) { error in
             guard let error = error else { return }
         
             debugPrint("An error occurred while presenting the call interface \(error)")    
-    	} 
+        } 
     }
 }
 
@@ -140,10 +155,17 @@ extension MyViewController: CallWindowDelegate {
     }
 
     func callWindow(_ window: CallWindow, openChatWith intent: OpenChatIntent) {
-    	print("Open chat with intent \(intent)")
+        print("Open chat with intent \(intent)")
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
+
 ```objective-c
 @interface MyViewController <BDKIncomingCallObserver>
 @end
@@ -160,13 +182,13 @@ extension MyViewController: CallWindowDelegate {
             _callWindow = BDKCallWindow.instance;
         } else
         {
-	         //This will automatically save the new instance inside BDKCallWindow.instance.
+             //This will automatically save the new instance inside BDKCallWindow.instance.
             _callWindow = [[BDKCallWindow alloc] init];
         }
         _callWindow.callDelegate = self;
     }
 
-    return _callWindow;	
+    return _callWindow; 
 }
 
 - (void)viewDidLoad
@@ -204,9 +226,9 @@ extension MyViewController: CallWindowDelegate {
     //Finally, we present the call view controller on the window
     [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
         if (error != nil) 
-    	{
-    	    NSLog(@"An error occurred while presenting the call interface %@", error);
-    	}
+        {
+            NSLog(@"An error occurred while presenting the call interface %@", error);
+        }
     }];
 }
 
@@ -225,6 +247,9 @@ extension MyViewController: CallWindowDelegate {
 @end
 
 ```
+
+</details>
+
 **That's it!** You don't have to do anything fancy, just present the call UI and you're good to go.
 
 ## CallKit
@@ -247,15 +272,15 @@ You should be now ready to move to more advanced topics, like enabling CallKit s
 - [VoIP notifications][voip-guide]
 
 [receiving-an-incoming-call-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call-2.x 
-[call-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle
-[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/IncomingCallObserver.html
-[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallClient.html
-[handle-incoming-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/HandleIncomingCallIntent.html
-[start-outgoing-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/StartOutgoingCallIntent.html
-[call-object-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/Call.html
-[making-an-outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
-[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
-[voip-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
-[customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
+[call-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle-3.x
+[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/IncomingCallObserver.html
+[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/CallClient.html
+[handle-incoming-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/HandleIncomingCallIntent.html
+[start-outgoing-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/StartOutgoingCallIntent.html
+[call-object-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/Call.html
+[making-an-outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call-3.x
+[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit-3.x
+[voip-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications-3.x
+[customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-3.x
 [objc-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
