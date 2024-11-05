@@ -26,7 +26,7 @@ In `Swift` you'd do like this:
 
 ```swift
 import UIKit
-import Bandyer
+import KaleyraVideoSDK
 
 @UIApplicationMain
 final class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -58,7 +58,7 @@ Let's pretend we are writing an app that has some kind of authentication mechani
 
 ```swift
 import UIKit
-import Bandyer
+import KaleyraVideoSDK
 
 @UIApplicationMain
 final class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -90,7 +90,7 @@ In the code snippets below you'll find an example of an [AccessTokenProvider][ac
 
 ```swift
 import Foundation
-import Bandyer
+import KaleyraVideoSDK
 
 final class RestAccessTokenProvider: AccessTokenProvider {
 

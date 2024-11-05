@@ -2,7 +2,7 @@ Starting from 3.8.0 version the Kaleyra Video SDK allows performing calls using 
 
 In order to start a call with an access link you must:
 
-- Configure the SDK as described [here](https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Getting-Started#sdk-configuration)
-- Present the CallWindow or the CallViewController providing it a JoinURLIntent as described [here](https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-from-URL#start-the-call)
+- Configure the SDK as described [here](https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Getting-Started-3.x#sdk-configuration)
+- Present the CallWindow or the CallViewController providing it a JoinURLIntent as described [here](https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-from-URL-3.x#start-the-call)
 
 An access link is just a join call URL. When you create calls using our REST APIs a set of join URLs are created for you, one for each participant. For more information take a look at our [REST API documentation](https://developers.kaleyra.io/reference/video-v2-room-post)
