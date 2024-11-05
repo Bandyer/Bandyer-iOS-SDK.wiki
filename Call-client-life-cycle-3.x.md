@@ -22,17 +22,30 @@ The call client has some other [intermediate states][call-client-state-doc-ref] 
 In order to be notified about call client state changes, you can and you should subscribe as a call client observer conforming to the [CallClientObserver][call-client-observer-doc-ref] protocol. This protocol contains a list of optional method you can implement to be notified about call client state changes.
 The following code listing will show you how to subscribe as an observer to the [call client][call-client-doc-ref]:
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 func subscribeAsCallClientObserver() {
     BandyerSDK.instance.callClient.add(observer: self, queue: .main)
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
+
 ```objective-c
 - (void)subscribeAsCallClientObserver
 {
     [BandyerSDK.instance.callClient addObserver:self queue:dispatch_get_main_queue()];
 }
 ```
+
+</details>
 
 There are two things to notice here. First, the call client will keep a weak reference to its observers, so if you keep a strong reference the call client you can safely add the client owning object as an observer and you won't get a retain cycle. Second, the call client has two method overloads for adding an object as an observer, the first method is `addObserver:` (`add(observer:))` in swift) the second one is `addObserver:queue:` (`add(observer:queue:))` in swift) (the former is just a convenience method that will call the latter providing a `nil` queue reference), as stated in our code documentation if you provide a `nil` queue as the second argument of the `addObserver:queue:`, your observer will be called **synchronously** on a background private queue, whereas if you provide a queue as the second argument in the method call, the observer will be called **asynchronously** on the queue you provided. You must take that into account if you manipulate your UI from one of the observer protocol method.
 
@@ -41,11 +54,21 @@ There are two things to notice here. First, the call client will keep a weak ref
 You can subscribe as an [IncomingCallObserver][incoming-call-observer-doc-ref] to get notified when an incoming call is received via WebSocket or VoIP notifications.
 The [IncomingCallObserver][incoming-call-observer-doc-ref] protocol lists one method  `callClient:didReceiveIncomingCall:` (`callClient(_, didReceiveIncomingCall:)` in swift). This method will be called whenever an incoming call is received. You must implement that method if you want to be notified about incoming calls.
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 func subscribeAsIncomingCallObserver() {
     BandyerSDK.instance.callClient.addIncomingCall(observer: self, queue: .main)
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Swift example</summary>
 
 ```objective-c
 - (void)subscribeAsIncomingCallObserver
@@ -54,16 +77,18 @@ func subscribeAsIncomingCallObserver() {
 }
 ```
 
+</details>
+
 ## What's next
 
 - [Making an outgoing call][outgoing-call-guide]
 - [Receiving an incoming call][incoming-call-guide]
 
-[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallClient.html
-[call-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/CallClientState.html
-[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallClientObserver.html
-[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/IncomingCallObserver.html
-[voip-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
-[outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
-[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
+[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/CallClient.html
+[call-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Enums/CallClientState.html
+[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/CallClientObserver.html
+[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/IncomingCallObserver.html
+[voip-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications-3.x
+[outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call-3.x
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call-3.x
 [call-client-lifecycle-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle-2.x
