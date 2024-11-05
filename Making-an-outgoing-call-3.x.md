@@ -33,6 +33,10 @@ The [audioVideo][audio-video-call-type-doc-ref] call type, as the name suggests,
  
 In the following code we are going to show you how to create a [StartOutgoingCallIntent][start-outgoing-call-intent-doc-ref]:
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 class MyViewController: UIViewController {
 
@@ -42,6 +46,12 @@ class MyViewController: UIViewController {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @implementation MyViewController
@@ -54,6 +64,8 @@ class MyViewController: UIViewController {
 
 @end
 ```
+
+</details>
 
 The [StartOutgoingCallIntent][start-outgoing-call-intent-doc-ref] takes a [CallOptions][call-options-doc-ref] object specifying the call options you want to enable for your call. At the moment the options available, apart from the call type, are:
 
@@ -68,12 +80,16 @@ Once you created the intent for the call, it's time to create the window where t
 
 The following code will show you these three steps:
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 class MyViewController: UIViewController {
 
     //The call window instance must be created only once and kept alive keeping a reference to it
     lazy var callWindow: CallWindow = {
-    	var window: CallWindow
+        var window: CallWindow
         if CallWindow.instance != nil {
             window = CallWindow.instance!
         } else {
@@ -83,9 +99,9 @@ class MyViewController: UIViewController {
         window.callDelegate = self
         return window
     }()
-	
+    
     func startOutgoingCall(callees: [String]) {
-	guard let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
+    guard let filePath = Bundle.main.path(forResource: "SampleVideo_640x360_10mb", ofType: "mp4") else {
             fatalError("The fake file for the file capturer could not be found")
         }
 
@@ -96,20 +112,27 @@ class MyViewController: UIViewController {
             .build()
         
         callWindow.setConfiguration(config)
-		
-	//We create the call intent
-	let intent = StartOutgoingCallIntent(callees: callees,
-	                                     options: .init(callType: .audioVideo))
+        
+    //We create the call intent
+    let intent = StartOutgoingCallIntent(callees: callees,
+                                         options: .init(callType: .audioVideo))
 
-	//Finally, we present the call view controller on the window
-	callWindow.presentCallViewController(for: intent) { error in
-	    guard let error = error else { return }
-	        
-	    debugPrint("An error occurred while presenting the call interface \(error))
-	}
+    //Finally, we present the call view controller on the window
+    callWindow.presentCallViewController(for: intent) { error in
+        guard let error = error else { return }
+            
+        debugPrint("An error occurred while presenting the call interface \(error))
+    }
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
+
 ```objective-c
 @implementation MyViewController
 
@@ -118,19 +141,19 @@ class MyViewController: UIViewController {
 {
     if (!_callWindow)
     {
-	if (BDKCallWindow.instance)
-	{
-	    _callWindow = BDKCallWindow.instance;
-	} else
+    if (BDKCallWindow.instance)
+    {
+        _callWindow = BDKCallWindow.instance;
+    } else
         {
-	    //This will automatically save the new instance inside BDKCallWindow.instance.
-	    _callWindow = [[BDKCallWindow alloc] init];
-	}
-		
-	_callWindow.callDelegate = self;
+        //This will automatically save the new instance inside BDKCallWindow.instance.
+        _callWindow = [[BDKCallWindow alloc] init];
+    }
+        
+    _callWindow.callDelegate = self;
     }
 
-    return _callWindow;	
+    return _callWindow; 
 }
 
 - (void)startOutgoingCall:(NSArray<NSString *>*)callees
@@ -152,38 +175,44 @@ class MyViewController: UIViewController {
 
     //Finally, we present the call view controller on the window
     [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
-    	if (error != nil) 
-    	{
-    	    NSLog(@"An error occurred while presenting the call interface %@", error);
-    	}
+        if (error != nil) 
+        {
+            NSLog(@"An error occurred while presenting the call interface %@", error);
+        }
     }];
 }
 
 @end
 ```
 
+</details>
+
 The code listing above shows you how to present and start an outgoing call along with the call user interface. It doesn't show you how to dismiss the call user interface once the call has ended. To do that you must register as the [call window delegate][call-window-delegate-doc-ref] and implement the required methods of the protocol.
 As you might have noticed, in the code listing above we registered as the [call window delegate][call-window-delegate-doc-ref], when we lazily created the call window. The call window will call its delegate to inform it when important events have occurred, like when the call interface must be dismissed or if the user has requested to open a chat with the user is performing the call.
 In the following code listing we implement the [CallWindowDelegate][call-window-delegate-doc-ref], and we dismiss the window when it informs us it has finished handling the call.
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 class MyViewController: UIViewController {
 
     //The call window instance must be created only once and kept alive keeping a reference to it
     lazy var callWindow: CallWindow = {
-	var window: CallWindow
-	if CallWindow.instance != nil {
-	    window = CallWindow.instance!
-	} else {
-	    window = CallWindow()
+    var window: CallWindow
+    if CallWindow.instance != nil {
+        window = CallWindow.instance!
+    } else {
+        window = CallWindow()
         }
-	
-	window.callDelegate = self
-	return window
+    
+    window.callDelegate = self
+    return window
     }()
-	
+    
     func startOutgoingCall(callees: [String]) {
-	// .....
+    // .....
     }
 }
 
@@ -193,10 +222,17 @@ extension MyViewController: CallWindowDelegate {
     }
 
     func callWindow(_ window: CallWindow, openChatWith intent: OpenChatIntent) {
-    	print("Open chat with intent \(intent)")
+        print("Open chat with intent \(intent)")
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
+
 ```objective-c
 @implementation MyViewController
 
@@ -204,20 +240,20 @@ extension MyViewController: CallWindowDelegate {
 {
     if (!_callWindow)
     {
-	if (BDKCallWindow.instance)
-	{
-	    _callWindow = BDKCallWindow.instance;
-	} else
-	{
-	    //This will automatically save the new instance inside BDKCallWindow.instance.
-	    _callWindow = [[BDKCallWindow alloc] init];
-	}
-		
-	//Here we are registering as the call window delegate
-	_callWindow.callDelegate = self;
+    if (BDKCallWindow.instance)
+    {
+        _callWindow = BDKCallWindow.instance;
+    } else
+    {
+        //This will automatically save the new instance inside BDKCallWindow.instance.
+        _callWindow = [[BDKCallWindow alloc] init];
     }
-	
-    return _callWindow;	
+        
+    //Here we are registering as the call window delegate
+    _callWindow.callDelegate = self;
+    }
+    
+    return _callWindow; 
 }
 
 - (void)startOutgoingCall:(NSArray<NSString *>*)callees
@@ -241,6 +277,9 @@ extension MyViewController: CallWindowDelegate {
 
 ``` 
 
+</details>
+
+
 **That's it!** the steps you've seen are the only steps required to make an outgoing call.
 
 ## Where to go from here
@@ -253,17 +292,17 @@ The next guide [Receiving an incoming call][incoming-call-guide] will show you h
 - [Customizing user information][customizing-user-information-guide]
 
 [making-an-outgoing-call-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call-2.x
-[call-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle
-[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallClient.html
-[start-outgoing-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/StartOutgoingCallIntent.html
-[audio-video-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioVideo
-[audio-upgradable-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioUpgradable
-[audio-only-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioOnly
-[call-options-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/CallOptions.html
-[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/CallWindow.html
-[call-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKCallViewController.html
-[call-window-delegate-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/CallWindowDelegate.html
-[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
-[customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
+[call-client-lifecycle-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle-3.x
+[call-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/CallClient.html
+[start-outgoing-call-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/StartOutgoingCallIntent.html
+[audio-video-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioVideo
+[audio-upgradable-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioUpgradable
+[audio-only-call-type-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Enums/CallType.html#/c:@M@Bandyer@E@BDKCallType@BDKCallTypeAudioOnly
+[call-options-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/CallOptions.html
+[call-window-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/CallWindow.html
+[call-viewcontroller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BDKCallViewController.html
+[call-window-delegate-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/CallWindowDelegate.html
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call-3.x
+[customizing-user-information-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-3.x
 [objc-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-sample-apps]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
