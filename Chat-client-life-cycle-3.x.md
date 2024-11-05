@@ -17,6 +17,10 @@ When your app goes in background, the chat client is paused automatically, closi
 
 In order to be notified about chat client state changes, you should subscribe as a chat client observer conforming to the [ChatClientObserver][chat-client-observer-doc-ref] protocol. Here's a snippet of code showing you how to do it:
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 class MyViewController: UIViewController, ChatClientObserver {
 
@@ -25,6 +29,12 @@ class MyViewController: UIViewController, ChatClientObserver {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @interface MyViewController <BDKChatClientObserver>
@@ -40,6 +50,8 @@ class MyViewController: UIViewController, ChatClientObserver {
 @end
 ```
 
+</details>
+
 The chat client will keep a weak reference to its observers, so if you keep a strong reference to the client you can safely subscribe as an observer and you won't get a retain cycle.
 The chat client has two method overloads for adding an object as an observer, the first method is `addObserver:` (`add(observer:))` in swift) the second one is `addObserver:queue:` (`add(observer:queue:))` in swift) (the former is just a convenience method that will call the latter providing a `nil` queue reference), as stated in our code documentation if you provide a `nil` queue as the second argument of the `addObserver:queue:`, your observer will be called **synchronously** on a background private queue, whereas if you provide a queue as the second argument in the method call, the observer will be called **asynchronously** on the queue you provided. You must take that into account if you manipulate your UI from one of the observer protocol method.
 
@@ -48,10 +60,10 @@ The chat client has two method overloads for adding an object as an observer, th
 - [Opening a chat][open-chat-guide]
 - [In-app notifications][in-app-notifications-guide]
 
-[chat-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/ChatClient.html
-[chat-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Enums/ChatClientState.html
-[chat-client-state-property-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/ChatClient.html#/c:@M@Bandyer@objc(pl)BDKChatClient(py)state
-[chat-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/ChatClientObserver.html
-[open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat
-[in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
+[chat-client-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/ChatClient.html
+[chat-client-state-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Enums/ChatClientState.html
+[chat-client-state-property-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/ChatClient.html#/c:@M@Bandyer@objc(pl)BDKChatClient(py)state
+[chat-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/ChatClientObserver.html
+[open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat-3.x
+[in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications-3.x
 [chat-client-lifecycle-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Chat-client-life-cycle-2.x
