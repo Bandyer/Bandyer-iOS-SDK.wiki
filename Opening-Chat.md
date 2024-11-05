@@ -54,7 +54,7 @@ let controller = ChatViewController(intent: .chat(participant: "alice"), configu
 
 ## Presenting a ChatViewController
 
-Once you have created a [ChannelViewController][channel-viewcontroller-doc-ref] instance you can present it modally and respond to its events subscribing as its delegate.
+Once you have created a [ChatViewController][chat-controller-doc] instance you can present it modally and respond to its events subscribing as its delegate.
 
 ```swift
 final class MyViewController: UIViewController {
@@ -99,5 +99,5 @@ The next guide [In-app notifications][in-app-notifications-guide] will teach you
 [in-app-notifications-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications
 [custom-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
 [swift-samples]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
-[open-chat-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-chat-2.x
+[open-chat-guide-3.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-chat-3.x
  
