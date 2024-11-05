@@ -1,12 +1,11 @@
-The following guide will help you installing the Kaleyra Video iOS SDK in your app. Several installation methods are supported. [Cocoapods](http://cocoapods.org) is the most straightforward way to add the SDK to your project. 
+# Table of contents:
 
-## Table of contents:
+The following guide will help you installing the Kaleyra Video iOS SDK in your app. Several installation methods are supported.
 
 - [Swift package manager](#swift-package-manager)
 - [Cocoapods](#cocoapods)
 - [Carthage](#carthage)
-- [Manual Installation for XCFramework](#manual-installation-for-xcframework)
-- [Manual installation for FAT framework](#manual-installation-for-fat-framework)
+- [Manual Installation](#manual-installation)
 
 ## Swift package manager
 
