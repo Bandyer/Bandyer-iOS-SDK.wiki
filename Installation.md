@@ -10,20 +10,74 @@ The following guide will help you installing the Kaleyra Video iOS SDK in your a
 
 ## Swift package manager
 
-Starting from 3.7.0 version the SDK supports Swift package manager. In order to add the package to your app, select add package in Xcode and use this repository URL from the Xcode user interface
+Starting from 3.7.0 version the SDK supports Swift package manager. 
+
+<details>
+
+<summary>Step by step guide</summary>
+
+In order to add the package to your app, open Xcode then select the project file in the project navigator panel, then select your project in the editor sidebar on the left, finally select the "Package Dependencies" tab:
+
+![Image showing how to add an spm package using Xcode user interface](img/installation/spm-1.png)
+
+Once you are done with the steps above, you can add a new package to your project by clicking on the "+" icon. Xcode will prompt you to select the package you want to add to the project.
+
+Copy the following URL in the search field: 
+
+```
+https://github.com/KaleyraVideo/VideoiOSSDK
+```
+
+Then select the dependency rule you prefer.
+
+![Image showing how to add an spm package using Xcode user interface 2](img/installation/spm-2.png)
+
+</details>
 
 ## Cocoapods
 
-[CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects. You can install it with the following command:
+<details>
+
+<summary> Cocoapods installation </summary>
+
+You can install [CocoaPods](http://cocoapods.org) with the following command:
 
 ```bash
 $ gem install cocoapods
 ```
-If you're new to CocoaPods, the website contains lots of helpful [documentation](http://docs.cocoapods.org).
 
-### BandyerSDK 3.x
+> If you're new to CocoaPods, the website contains lots of helpful [documentation](http://docs.cocoapods.org) to get you acquainted with it.
 
-To integrate the latest SDK version into your Xcode project using Cocoapods, specify it in your `Podfile`:
+</details>
+
+<details>
+
+<summary>Version 4.x</summary>
+
+To integrate the latest major version into your Xcode project using Cocoapods, specify it in your `Podfile`:
+
+```ruby
+platform :ios, '15.0'
+use_frameworks!
+
+target '<YOUR_TARGET_NAME>' do
+    pod 'KaleyraVideoSDK', ~> '4.0.0'
+end
+```
+
+Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in the Podfile directory, run the following command:
+
+```bash
+$ pod install --repo-update
+```
+
+</details>
+
+<details>
+
+<summary>Version 3.x</summary>
+
+To integrate the 3.0 SDK version into your Xcode project using Cocoapods, specify it in your `Podfile`:
 
 ```ruby
 platform :ios, '10.0'
@@ -40,21 +94,28 @@ Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in t
 $ pod install --repo-update
 ```
 
-#### Standalone framework
+</details>
+
+
+### Standalone framework
 
 Starting from version 3.10.2 we are allowing the installation of the Kaleyra Video framework as a standalone framework without the WebRTC framework when using Cocoapods. You are supposed to use this framework only if your app happens to have another framework providing the WebRTC framework in order to avoid conflicts
 
 > [!CAUTION]
 > Beware, the WebRTC framework is still needed in order to compile and run the application. Moreover, you are responsible for using a compatible WebRTC module. WebRTC versions starting from M100 and above should be supported.
 
+<details>
+
+<summary>Podfile</summary>
+
 To integrate the standalone SDK version into your Xcode project using Cocoapods, specify it in your `Podfile`:
 
 ```ruby
-platform :ios, '10.0'
+platform :ios, '15.0'
 use_frameworks!
 
 target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer/Core', ~> '3.10.2'
+    pod 'KaleyraVideoSDK/Core', ~> '4.0.0'
 end
 ```
 Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in the Podfile directory, run the following command:
@@ -63,26 +124,15 @@ Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in t
 $ pod install --repo-update
 ```
 
-### BandyerSDK 2.x
-
-To integrate an older SDK version into your Xcode project using CocoaPods, specify it in your `Podfile`:
-
-```ruby
-platform :ios, '10.0'
-use_frameworks!
-
-target '<YOUR_TARGET_NAME>' do
-    pod 'Bandyer', '2.10.0'
-end
-```
-
-Replace '\<YOUR\_TARGET\_NAME\>' with the name of your App target and then, in the Podfile directory, run the following command:
-
-```bash
-$ pod install --repo-update
-```
+</details>
 
 ## Carthage
+
+Starting from version 4, Kaleyra Video drops support for Carthage.
+
+<details>
+
+<summary>Version 3 (legacy)</summary>
 
 The Kaleyra Video iOS SDK supports installation through Carthage dependency manager. If you are new to [Carthage][carthage] we strongly suggest you to take a look at its [documentation][carthage-doc] before continuing reading this chapter.
 In order to add the Kaleyra Video SDK to your app using [Carthage][carthage], you must update your Cartfile adding the following directive replacing "version" with the actual version you are interested in:
@@ -102,11 +152,21 @@ $ carthage update --use-xcframeworks --platform iOS
 As with all frameworks included with [Carthage][carthage], you must manually update your project configuration. These steps however are required for any dynamic framework and are explained in detail in [Carthage documentation][carthage-doc], so we are not going to 
 bothering you with a step by step guide.
 
-## Manual Installation for XCFramework
+</details>
+
+## Manual Installation
+
+<details>
+
+<summary>XCFramework</summary>
 
 Coming soon...
 
-## Manual Installation for FAT framework
+</details>
+
+<details>
+
+<summary>Fat framework (legacy)</summary>
 
 1. Clone or download the SDK
 2. Then drag and drop the following frameworks into you XCode project
@@ -150,6 +210,8 @@ Coming soon...
 
 8. Last thing, **Bandyer.framework**, **WebRTC.framework** are Fat frameworks and they contain x86 and x64 slices that must be **removed** before submitting your app to the App Store, otherwise your binary won't pass through the AppStore validation checks, and your binary **will be rejected**. 
 For an example of how to remove unsupported architecture see https://dzone.com/articles/creating-a-universal-framework-in-xcode-9
+
+</details>
 
 [carthage]: https://github.com/Carthage/Carthage
 [carthage-doc]: https://github.com/Carthage/Carthage/tree/master/Documentation
