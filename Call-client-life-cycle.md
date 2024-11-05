@@ -18,7 +18,7 @@ When your app goes in background, the call client is paused automatically, closi
 
 ## State changes
 
-In order to be notified about conference connection state changes, you can and you should subscribe as a subscriber to the conference **statePublisher**
+In order to be notified about conference connection state changes, you can and you should subscribe as a subscriber to the conference **statePublisher**.
 The following code listing will show you how to subscribe as subscriber of the [conference][conference-doc-ref] state publisher:
 
 ```swift
