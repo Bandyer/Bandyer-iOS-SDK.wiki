@@ -22,7 +22,9 @@ You are required to provide three parameters to the builder:
 
 Let's pretend we want to configure the SDK for the **sandbox** environment, in **europe** region, enabling [CallKit][callkit-guide], automatic VoIP notifications handling and enable the following tools: **chat**, **file share**, **in-app screen sharing** and the **whiteboard**. 
 
-In `Swift` you'd do like this: 
+<details>
+   
+<summary>Swift example</summary>
 
 ```swift
 import UIKit
@@ -56,8 +58,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 ```
+</details>
 
-In `Objective-c` you'd do like this: 
+<details>
+
+<summary>Objective-c example</summary>
 
 ``` objective-c
 #import <Bandyer/Bandyer.h>
@@ -91,6 +96,9 @@ In `Objective-c` you'd do like this:
 @end
 
 ```
+</details>
+
+
 As you might have noticed, once we set all the flags and configuration needed on the configuration object, we told the SDK to configure itself providing it the configuration object created previously. This step, sets up the SDK internally, but you won't start receiving incoming calls nor you can make outgoing calls yet. You must connect the SDK before you can do anything.
 
 ## Connecting the SDK
@@ -99,7 +107,11 @@ The next step you must perform in order for the SDK to start processing incoming
 The [Session][session-doc-ref] object represents the session of the user identified by the **identifier** you provide in its initialiser. You create a [Session][session-doc-ref] object providing both an user identifier and an [AccessTokenProvider][access-token-provider-doc-ref] a component the SDK will use to retrieve access tokens for the user when needed.   
 Once your app user has been authenticated you should connect the SDK calling the `connect(_:completion:)` [method][connect-method-doc-ref] on the `BandyerSDK` [singleton instance][bandyer-singleton-instance-doc-ref] providing a session object.
 
-Let's pretend we are writing an app that has some kind of authentication mechanism. After we have authenticated our user (either she/he has provided hers/his authentication credential on a login screen or we resumed her/his user session) we show her/him our wonderful app main screen. There we are going to connect the Kaleyra Video SDK.  
+Let's pretend we are writing an app that has some kind of authentication mechanism. After we have authenticated our user (either she/he has provided hers/his authentication credential on a login screen or we resumed her/his user session) we show her/him our wonderful app main screen. There we are going to connect the Kaleyra Video SDK.
+
+<details>
+   
+<summary>Swift example</summary>
 
 ```swift
 func onUserAuthenticated(_ userAlias: String) {
@@ -107,6 +119,12 @@ func onUserAuthenticated(_ userAlias: String) {
     BandyerSDK.instance.connect(session) { error in }
 }
 ```
+</details>
+
+<details>
+   
+<summary>Objective-c example</summary>
+
 ```objective-c
 - (void)onUserAuthenticated:(NSString *)userAlias
 {
@@ -116,6 +134,7 @@ func onUserAuthenticated(_ userAlias: String) {
     }];
 }
 ```
+</details>
 
 When the user signs off don't forget to call the `disconnect()` [method][disconnect-method-doc-ref] on the `BandyerSDK` [singleton instance][bandyer-singleton-instance-doc-ref]. That method will stop any running client and it will close the user session.
 
@@ -126,6 +145,10 @@ It is up to you how to retrieve the access token, however you must invoke the co
 Access tokens are generated on demand by our back-end system through a REST api, please take a look at our [REST api documentation][rest-api-doc] for more information.
 
 In the code snippets below you'll find an example of an [AccessTokenProvider][access-token-provider-doc-ref] retreving the access token from a "fake" back-end through a REST call:
+
+<details>
+   
+<summary>Swift example</summary>
 
 ```swift
 import Foundation
@@ -170,6 +193,11 @@ class RestAccessTokenProvider: AccessTokenProvider {
 }
 
 ```
+</details>
+
+<details>
+   
+<summary>Objective-c example</summary>
 
 ```objective-c
 @interface RestAccessTokenProvider : NSObject <BDKAccessTokenProvider>
@@ -201,6 +229,7 @@ class RestAccessTokenProvider: AccessTokenProvider {
 @end
 
 ```
+</details>
 
 ## Where to go from here
 
@@ -211,23 +240,23 @@ Now that you have a basic implementation that can connect to the Kaleyra Video p
 * [Making an outgoing call][outgoing-call-guide]
 * [Receiving an incoming call][incoming-call-guide]
 
-[config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/Config.html
-[config-builder-swift-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ConfigBuilder.html
-[config-builder-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ConfigBuilderObjcAdapter.html
-[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
-[session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/Session.html
-[access-token-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/AccessTokenProvider.html
-[connect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)connect:completion:
-[disconnect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)disconnect
+[config-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/Config.html
+[config-builder-swift-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/ConfigBuilder.html
+[config-builder-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/ConfigBuilderObjcAdapter.html
+[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit-3.x
+[session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/Session.html
+[access-token-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/AccessTokenProvider.html
+[connect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)connect:completion:
+[disconnect-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)disconnect
 [JWT-site]: https://jwt.io/
-[provide-access-token-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/AccessTokenProvider.html#/s:7Bandyer19AccessTokenProviderP07providebC06userId10completionySS_ys6ResultOySSs5Error_pGctF
-[provide-access-token-method-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/AccessTokenProviderObjc.html#/c:@M@Bandyer@objc(pl)BDKAccessTokenProvider(im)provideAccessTokenWithUserId:success:error:
-[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/BDKCallClientObserver.html
+[provide-access-token-method-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/AccessTokenProvider.html#/s:7Bandyer19AccessTokenProviderP07providebC06userId10completionySS_ys6ResultOySSs5Error_pGctF
+[provide-access-token-method-objc-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/AccessTokenProviderObjc.html#/c:@M@Bandyer@objc(pl)BDKAccessTokenProvider(im)provideAccessTokenWithUserId:success:error:
+[call-client-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/BDKCallClientObserver.html
 [rest-api-doc]: https://bandyer.github.io/Bandyer-RESTAPI/#generate-credentials
-[call-client-life-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle 
-[outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
-[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
+[call-client-life-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle-3.x
+[outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call-3.x
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call-3.x
 [getting-started-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Getting-Started-2.x 
-[open-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
-[bandyer-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
-[close-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession
+[open-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)openSessionWithUserId:
+[bandyer-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(cm)instance
+[close-session-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BandyerSDK.html#/c:objc(cs)BandyerSDK(im)closeSession
