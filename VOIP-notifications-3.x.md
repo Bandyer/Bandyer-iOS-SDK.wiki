@@ -71,6 +71,10 @@ You are required to provide an object conforming to the [PKPushRegistryDelegate]
 
 The following snippets of code will show you how the Kaleyra Video SDK should be configured:
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // [...] 
@@ -84,6 +88,12 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     return true
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -100,6 +110,8 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
+</details>
+
 ##### Getting the device push token
 
 Beware, VoIP device push tokens are not regular push tokens, they look the same but they are not. If your app uses regular push tokens and you are integrating VoIP push also, you are going to get two push device tokens, one for the regular push notifications (got from your app delegate's `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)
@@ -107,6 +119,10 @@ Beware, VoIP device push tokens are not regular push tokens, they look the same 
 
 The object conforming to [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] you provided during Kaleyra Video SDK configuration will be called whenever the VoIP device push token is updated by the system. It is up to you to deliver the token received to your back-end system. 
 Here a simple snippet of code showing you how the [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] looks like:
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushCredentials, for type: PKPushType) {
@@ -116,6 +132,12 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
 
 ```
 
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
+
 ```objective-c
 - (void)pushRegistry:(PKPushRegistry *)registry didUpdatePushCredentials:(PKPushCredentials *)pushCredentials forType:(PKPushType)type
 {
@@ -123,6 +145,9 @@ func pushRegistry(_ registry: PKPushRegistry, didUpdate pushCredentials: PKPushC
     //Send the device token to your notification delivery system
 }
 ```
+
+</details>
+
 Beware, the [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] methods won't be called unless the Kaleyra Video has been connected. You **MUST** connect the SDK in order to receive the device push token, calling the `configure(_:)` method on the `BandyerSDK` singleton instance is not sufficient to get the token.
 
 ##### Receiving VoIP notifications
@@ -130,17 +155,27 @@ Beware, the [PKPushRegistryDelegate][pkpushregistry-delegate-doc-ref] methods wo
 You should not do anything to receive VoIP notifications, the Kaleyra Video SDK will handle that for you. Once a VoIP notification is received, the iOS operating system will wake-up or launch your app in background (it depends whether your app is in suspended state or not), so your app delegate `application(_:didFinishLaunchingWithOptions:)` method will be called (only if the app was suspended actually), the root view controller will be loaded and installed in your app main window, your app will execute the same flow it would execute if it was launched by the user from the springboard. 
 Once the Kaleyra Video SDK call client is started, the VoIP notification will be handed to your app and processed by the Kaleyra Video SDK. The only thing you must do is present the call user interface when the [IncomingCallObserver][incoming-call-observer-doc-ref] `callClient:didReceiveIncomingCall:` method is called
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 extension MyViewController: IncomingCallObserver {
 
     func callClient(_ client: CallClient, didReceiveIncomingCall call: Call) {
         let intent = HandleIncomingCallIntent(call: call)
-	
-	//Present the call UI interface
-	//[...]
+    
+    //Present the call UI interface
+    //[...]
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @interface MyViewController() <BDKIncomingCallObserver>
@@ -153,18 +188,24 @@ extension MyViewController: IncomingCallObserver {
     BDKHandleIncomingCallIntent *intent = [[BDKHandleIncomingCallIntent alloc] initWithCall:call];
 
     //Present the call UI interface
-    //[...]	
+    //[...] 
 }
 
 @end
 
 ```
 
+</details>
+
 ##### Receiving VoIP notifications in foreground
 
 While configuring the VoIP notifications handling strategy to automatic, you can provide a boolean flag indicating whether the Kaleyra Video SDK should listen for VoIP notifications when your app is in background and when it is in foreground. By default, the Kaleyra Video SDK won't listen for VoIP notifications while your app is in foreground. However, if you want to enable this feature you can tell the SDK to do so while configuring it.
 
 The following snippets of code will how you'd do it:
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -179,6 +220,12 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     return true
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -195,6 +242,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
+</details>
 
 #### Manual strategy
 
@@ -205,6 +253,10 @@ Below you'll find the required steps you should take if you choose to opt-in for
 ##### Manual configuration
 
 Before the Kaleyra Video SDK can be initialized you must tell you want to opt-in for the manual VoIP management strategy:
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -219,6 +271,12 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     return true
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -236,20 +294,32 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
+</details>
+
 ##### VoIP notification hand over
 
 Once your app has received a VoIP notification you must hand it over to the Kaleyra Video SDK. Beware, you must call the `BandyerSDK.instance.connect(_:)` method before the push payload can be handed over to the SDK.
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 class MyNotificationHandler: PKPushRegistryDelegate {
 
     func pushRegistry(_ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload, for type: PKPushType, completion: @escaping () -> Void) {
          BandyerSDK.instance.handleNotification(payload)
-	 completion()
+     completion()
     }
 }
 
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @interface MyNotificationHandler() <PKPushRegistryDelegate>
@@ -266,6 +336,8 @@ class MyNotificationHandler: PKPushRegistryDelegate {
 @end
 
 ```
+
+</details>
 
 ##### Show the call UI
 
@@ -294,6 +366,10 @@ func foo() {
 
 II) VoIP notifications should be handled only when your app is in background. When the app is in foreground the Kaleyra Video SDK will receive incoming calls through a direct connection with our back-end. However, if you'd like to receive VoIP notifications when the app is in foreground and you'd like the SDK to not receive incoming calls from the direct connection you must tell the Kaleyra Video SDK you want so. While configuring the SDK you must call the [ConfigBuilder][config-builder-disable-incoming-calls-doc-ref] object to disable direct incoming calls.
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     // [...] 
@@ -309,6 +385,12 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     return true
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -326,7 +408,9 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
     return YES;
 }
-``` 
+```
+
+</details>
 
 ### Notification payload key path
 
@@ -418,15 +502,15 @@ You should now have a better understanding of how to integrate VoIP push notific
 
 [voip-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications-2.x 
 [callkit-doc]: https://developer.apple.com/documentation/callkit
-[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
-[rest-api-webhooks-doc]: https://bandyer.github.io/Bandyer-RESTAPI/#webhooks
-[automatic-builder-method]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/VoIPPushConfigurationBuilder.html#/s:7Bandyer28VoIPPushConfigurationBuilderC9automatic20pushRegistryDelegate34listenForNotificationsInForeground14payloadKeyPathySo06PKPushhI0_p_SbSSSgtF
+[callkit-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit-3.x
+[rest-api-webhooks-doc]: https://developers.kaleyra.io/reference/video-v2-webhooks-get
+[automatic-builder-method]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/VoIPPushConfigurationBuilder.html#/s:7Bandyer28VoIPPushConfigurationBuilderC9automatic20pushRegistryDelegate34listenForNotificationsInForeground14payloadKeyPathySo06PKPushhI0_p_SbSSSgtF
 [pkpushregistry-doc-ref]: https://developer.apple.com/documentation/pushkit/pkpushregistry
 [pkpushregistry-delegate-doc-ref]: https://developer.apple.com/documentation/pushkit/pkpushregistrydelegate
-[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/IncomingCallObserver.html
-[config-builder-disable-incoming-calls-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ConfigBuilder.html#/s:7Bandyer13ConfigBuilderC26disableDirectIncomingCallsACyF
-[config-automatically-handle-voip-property]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)automaticallyHandleVoIPNotifications
+[incoming-call-observer-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/IncomingCallObserver.html
+[config-builder-disable-incoming-calls-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/ConfigBuilder.html#/s:7Bandyer13ConfigBuilderC26disableDirectIncomingCallsACyF
+[config-automatically-handle-voip-property]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BDKConfig.html#/c:objc(cs)BDKConfig(py)automaticallyHandleVoIPNotifications
 [objective-c-sample-app]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc
 [swift-sample-app]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples
-[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
+[incoming-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call-3.x
 
