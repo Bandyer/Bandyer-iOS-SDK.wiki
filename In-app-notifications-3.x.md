@@ -20,6 +20,10 @@ In order to start showing in-app notifications to users, the [InAppNotifications
 
 The following snippets of code will show you how to start the notifications coordinator:
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 class MyViewController: UIViewController {
 
@@ -32,6 +36,12 @@ class MyViewController: UIViewController {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @implementation MyViewController
@@ -48,9 +58,15 @@ class MyViewController: UIViewController {
 @end
 ```
 
+</details>
+
 As you might have noticed we also registered the view controller as an [InAppChatNotificationTouchListener][in-app-chat-notification-touch-listener-doc-ref] and as [InAppFileShareNotificationTouchListener][in-app-fileshare-notification-touch-listener-doc-ref]. Conforming to those protocols is mandatory if you want to react to in-app notifications being touched by your users.
 Once started, in-app notifications are enabled so when a new chat message is received or a new file is ready to be downloaded your user will be presented an in-app notification when your user is not facing the chat or file sharing screen.
 Don't forget to stop the [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref] when you don't wont your user to be bothered with in-app notifications or when your user signs off. To do that the [InAppNotificationsCoordinator][in-app-notifications-coordinator-doc-ref] provides a `stop` method. The following snippets of code will stop the coordinator when the view controller is dismissed pretending the used signed off.
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 class MyViewController: UIViewController {
@@ -62,6 +78,12 @@ class MyViewController: UIViewController {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @implementation MyViewController
@@ -76,11 +98,17 @@ class MyViewController: UIViewController {
 @end
 ```
 
+</details>
+
 ## Chat notifications
 
 In-app chat notifications are presented to your user when she/he is not facing the [ChannelViewController][channel-view-controller-doc-ref] for the chat channel where the message belongs to. Whenever your user touches the notification, the [InAppChatNotificationTouchListener][in-app-chat-notification-touch-listener-doc-ref] `onTouch(_ notification: ChatNotification)` method is called. You are responsible for handling that interaction presenting a [ChannelViewController][channel-view-controller-doc-ref], if you are not acquainted with this topic please head over to our [Opening a chat guide][open-chat-guide].
 
 The following snippets of code will show you how to respond to a chat notification being touched by a user:
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 extension MyViewController: InAppChatNotificationTouchListener {
@@ -100,14 +128,20 @@ extension MyViewController: InAppChatNotificationTouchListener {
             return
         }
 
-	let channelViewController = ChannelViewController()
-	channelViewController.delegate = self
-	channelViewController.intent = intent
-	// Channel view controller configuration has been omitted to keep this snippet concise and simple. You are required to configure the controller properly before presenting it	    
+    let channelViewController = ChannelViewController()
+    channelViewController.delegate = self
+    channelViewController.intent = intent
+    // Channel view controller configuration has been omitted to keep this snippet concise and simple. You are required to configure the controller properly before presenting it       
         present(channelViewController, animated: true)
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @interface MyViewController() <BDKInAppChatNotificationTouchListener>
@@ -141,21 +175,33 @@ extension MyViewController: InAppChatNotificationTouchListener {
 @end
 ```
 
+</details>
+
 ## File sharing notifications
 
 In-app file sharing notifications are presented to your user when she/he is not facing the file sharing screen (file sharing screen is presented from the [CallViewController][call-view-controller-doc-ref] when a call is being performed). Whenever your user touches the notification, the [InAppFileShareNotificationTouchListener][in-app-fileshare-notification-touch-listener-doc-ref] `onTouch(_ notification: FileShareNotification)` method is called.
 
 The following snippets of code will show you how to respond to a file sharing notification being touched by a user:
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 extension MyViewController: InAppFileShareNotificationTouchListener {
 
     func onTouch(_ notification: FileShareNotification) {
-	// Here we are assuming the CallWindow is referenced in MyViewController
+    // Here we are assuming the CallWindow is referenced in MyViewController
         callWindow?.presentCallViewController(for: OpenDownloadsIntent())
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @interface MyViewController() <BDKInAppFileShareNotificationTouchListener>
@@ -167,7 +213,7 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 {
     if (_callWindow)
     {
-	// Here we are assuming the CallWindow is referenced in MyViewController    
+    // Here we are assuming the CallWindow is referenced in MyViewController    
         [self.callWindow presentCallViewControllerFor:[BDKOpenDownloadsIntent new] completion:^(NSError *_Nullable error) {}];
     }
 }
@@ -175,15 +221,17 @@ extension MyViewController: InAppFileShareNotificationTouchListener {
 @end
 ```
 
+</details>
+
 ## What's next
 
 - [Customizing the user information][customizing-user-info-guide]
 
 [in-app-notifications-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/In-app-notifications-2.x
-[in-app-notifications-coordinator-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/InAppNotificationsCoordinator.html
-[in-app-chat-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/InAppChatNotificationTouchListener.html
-[in-app-fileshare-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/InAppFileShareNotificationTouchListener.html
-[channel-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/ChannelViewController.html
-[call-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKCallViewController.html
-[open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat
-[customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
+[in-app-notifications-coordinator-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/InAppNotificationsCoordinator.html
+[in-app-chat-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/InAppChatNotificationTouchListener.html
+[in-app-fileshare-notification-touch-listener-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/InAppFileShareNotificationTouchListener.html
+[channel-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/ChannelViewController.html
+[call-view-controller-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BDKCallViewController.html
+[open-chat-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Opening-Chat-3.x
+[customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-3.x
