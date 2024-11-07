@@ -64,10 +64,6 @@
 
 [Stable][doc-stable]
 
-[2.10.0][2.10.0-doc]
-
-[1.7.3][1.7.3-doc]
-
 # Deprecated
 
 [Custom formatters][custom_formatters]
@@ -106,5 +102,3 @@ https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters
 [dsyms]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/dSYMs
 [doc-latest]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/index.html
 [doc-stable]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/stable/index.html 
-[1.7.3-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/1.7.3/index.html
-[2.10.0-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/2.10.0/index.html
