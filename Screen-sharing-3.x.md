@@ -1,6 +1,6 @@
 This guide is meant for the 3.0 SDK version. If you are looking for the 2.x version guide please take a look at this [document][guide-2.x] instead.
 
-## Table of contents
+# Table of contents
 
 - [In app screen sharing](#in-app-screen-sharing)
 - [Broadcast screen sharing](#broadcast-screen-sharing)
@@ -11,6 +11,10 @@ The Kaleyra Video SDK supports sharing the app screen during a video call since 
 When this tool is enabled, it will be available to the user in the "share" menu while performing a call.
 
 The following snippets of code are going to show how to enable the tool:
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 import Bandyer
@@ -32,6 +36,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 #import "AppDelegate.h"
@@ -58,6 +68,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ``` 
 
+</details>
+
 ## Broadcast screen sharing
 
 Starting from version 2.1.0 the Kaleyra Video SDK provides support for sharing the whole user's device screen during a video call. In order to enable the feature in your app, you are required to create an app extension. On iOS, only Broadcast upload app extensions can record the user's device screen, but don't worry we got you covered, in this document we will guide you through the process of creating your broadcast upload app extension and we will show you how you can enable this feature in your app with the Kaleyra Video SDK.
@@ -77,11 +89,11 @@ The first thing you must do in order to enable the **broadcast screen sharing** 
 Open your app project in Xcode and select your app project file in the project navigation panel, then click on the "+" icon in the editor lower left corner like you'd do for adding a new target. 
 The following dialog panel should have appear on your screen:
 
-![Add upload extension target](img/broadcast-target-dialog.png)
+![Add upload extension target](img/3/broadcast/broadcast-target-dialog.png)
 
 Select "Broadcast Upload Extension", then click next
 
-![Add upload extension target](img/broadcast-target-dialog-2.png)
+![Add upload extension target](img/3/broadcast/broadcast-target-dialog-2.png)
 
 Give your extension a name then click "Finish". 
 
@@ -138,8 +150,8 @@ target 'MyApp' do
   platform :ios, '10.0'
   
   pod 'Bandyer', '~> 2.1'
-  # A bunch of other dependencies
-  
+# A bunch of other dependencies
+
 end
 ```
 
@@ -151,8 +163,8 @@ target 'MyApp' do
   platform :ios, '10.0'
   
   pod 'Bandyer', '~> 2.1'
-  # A bunch of other dependencies
-  
+# A bunch of other dependencies
+
 end
 
 target 'UploadExtension' do
@@ -181,19 +193,23 @@ Security app groups allows multiple apps produced by a single development team t
 
 Open Xcode and select your project file, then in the editor panel select your app target and click on the "Signing and capabilities" tab.
 
-![Target entitlement 1](img/broadcast-entitlement-1.png)
+![Target entitlement 1](img/3/broadcast/broadcast-entitlement-1.png)
 
 Click on the "+ Capability" and select "App groups", if the "App Groups" entry is not displayed like in the image above, otherwise go to next step.
 
 If you don't have created an App group yet, click on the small "+" icon in the "App groups" entry and follow the Xcode wizard that will guide you through the process of creating an "App group". Once you've done it, the "App groups" entry should list all the app groups associated with your app, make sure at least one is selected. If everything went fine, Xcode should have created an entitlements file, or updated the existing one, adding an app group entry to the file.
 
-![Target entitlement 2](img/broadcast-entitlement-2.png)
+![Target entitlement 2](img/3/broadcast/broadcast-entitlement-2.png)
 
 Then select the app extension target and do the same thing for this target, this time tough you should not create the app group because one has been already created. Again, if everything went fine, Xcode should have created another entitlement file, this time for the app extension, listing the app group entry.
 
 #### RPBroadcastSampleHandler subclass
 
 The last step you are required to do in order to have a fully fledged broadcast upload extension is to implement a RPBroadcastSampleHandler subclass. As you might have noticed when you created the Upload extension target, Xcode added a `SampleHandler.swift` file or a `SampleHandler.h` and a `SampleHandler.m` files (depending on which programming language you have choosen when creating the target) to your project. Open your implementation file and replace the Xcode template implementation with the following:
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 import ReplayKit
@@ -225,6 +241,12 @@ class SampleHandler: RPBroadcastSampleHandler {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 #import "SampleHandler.h"
@@ -266,11 +288,17 @@ class SampleHandler: RPBroadcastSampleHandler {
 @end
 ```
 
+</details>
+
 Replace the **APP_GROUP_IDENTIFIER_GOES_HERE** string with your app group identifier and you're done!
 
 ### Broadcast screensharing tool configuration
 
 The very last step you must do in order to enable the feature in your app is to enable the **broadcast screen sharing tool** while configuring the SDK. The following snippet of code shows you how to enable the **broadcast screensharing** tool:
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 import Bandyer
@@ -293,6 +321,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 #import "AppDelegate.h"
@@ -318,6 +352,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 @end
 ```
+
+</details>
 
 Make sure to replace the app group and the extension bundle identifiers with your own.
 

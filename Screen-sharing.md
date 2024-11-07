@@ -1,6 +1,6 @@
-This guide is meant for the 3.0 SDK version. If you are looking for the 2.x version guide please take a look at this [document][guide-2.x] instead.
+This guide is meant for the 4.0 SDK version. If you are looking for the 3.x version guide please take a look at this [document][guide-3.x] instead.
 
-## Table of contents
+# Table of contents
 
 - [In app screen sharing](#in-app-screen-sharing)
 - [Broadcast screen sharing](#broadcast-screen-sharing)
@@ -10,53 +10,28 @@ This guide is meant for the 3.0 SDK version. If you are looking for the 2.x vers
 The Kaleyra Video SDK supports sharing the app screen during a video call since **1.4.0** version. This tool allows users to stream video of the app screen using and managing an Apple's RPScreenRecorder object internally. 
 When this tool is enabled, it will be available to the user in the "share" menu while performing a call.
 
-The following snippets of code are going to show how to enable the tool:
+The following snippet of code is going to show you how to enable the tool:
 
 ```swift
-import Bandyer
+import KaleyraVideoSDK
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var window: UIWindow?
-
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
-                                      .tools { tools in
-                                               tools.inAppScreenSharing()
-                                      }
-                                      .build()
-        BandyerSDK.instance.configure(config)
+        var config = Config(appID: "My app id", region: .europe, environment: .sandbox)
+
+        do {
+            try KaleyraVideo.instance.configure(config)
+            KaleyraVideo.instance.conference?.settings.tools.inAppScreenSharing = .enabled
+        } catch {
+            print("Could not configure the SDK because of \(error)")
+        }
 
         return true
     }
 }
 ```
-
-```objective-c
-#import "AppDelegate.h"
-
-#import <Bandyer/Bandyer.h>
-
-@interface AppDelegate ()
-@end
-
-@implementation AppDelegate
-
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
-                                        .tools(^(BDKToolsConfigurationBuilder *tools){
-                                              tools.inAppScreensharing()
-                                        })
-                                        .build()
-    [BandyerSDK.instance configure:config];
-
-    return YES;
-}
-
-@end
-``` 
 
 ## Broadcast screen sharing
 
@@ -66,7 +41,7 @@ The broadcast screen sharing feature is an optional feature, if you don't plan t
 ### Sections
 
 - [Broadcast upload extension](#broadcast-upload-extension)
-- [Bandyer Broadcast Extension Framework](#bandyer-broadcast-extension-framework)
+- [Broadcast Extension Framework](#broadcast-extension-framework)
 
 ### Broadcast upload extension
 
@@ -77,11 +52,11 @@ The first thing you must do in order to enable the **broadcast screen sharing** 
 Open your app project in Xcode and select your app project file in the project navigation panel, then click on the "+" icon in the editor lower left corner like you'd do for adding a new target. 
 The following dialog panel should have appear on your screen:
 
-![Add upload extension target](img/broadcast-target-dialog.png)
+![Add upload extension target](img/4/broadcast/target-dialog-1.png)
 
 Select "Broadcast Upload Extension", then click next
 
-![Add upload extension target](img/broadcast-target-dialog-2.png)
+![Add upload extension target](img/4/broadcast/target-dialog-2.png)
 
 Give your extension a name then click "Finish". 
 
@@ -96,33 +71,34 @@ Let's quickly look at an example showing how the bundle identifier of your app e
 As a final step we strongly suggest you to change the `Bundle display name` of your app extension in the `Info.plist` file to the name of your app. The value provided to that key in the `Info.plist` file will be shown to the user when she / he requests to start a screen sharing, so it is important that your user can quickly identify your app in the system provided picker.
 Congratulations, you have now created an app extension that will be shipped with your app. 
 
-### Bandyer Broadcast Extension Framework
+### Broadcast Extension Framework
 
-The Bandyer **BandyerBroadcastExtension.framework** is a standalone binary framework that enables a bidirectional communication between your Upload extension and the **Bandyer.framework** embedded in your app and viceversa. This framework must be used by your app extension, it will take care of the lifecycle of the extension responding to the extension events and it will communicate with the Kaleyra Video SDK embedded in your app coordinating the screen recording broadcasting during a video call.
+The KaleyraVideo's **BandyerBroadcastExtension.framework** is a standalone binary framework that enables a bidirectional communication between your Upload extension and the **KaleyraVideoSDK.framework** embedded in your app and viceversa. This framework must be used by your app extension, it will take care of the lifecycle of the extension responding to the extension events and it will communicate with the Kaleyra Video SDK embedded in your app coordinating the screen recording broadcasting during a video call.
 
 #### Requirements
 
-The **BandyerBroadcastExtension.framework** requires **iOS 12.0** and **Swift 5.1**. The Kaleyra Video SDK and the BandyerBroadcastExtension must have compatible versions in order to communicate properly, the following table lists every version of the BandyerSDK and its compatible BandyerBroadcastExtension version:
+The **BandyerBroadcastExtension.framework** requires **iOS 12.0** and **Swift 5.1**. The Kaleyra Video SDK and the BandyerBroadcastExtension must have compatible versions in order to communicate properly, the following table lists every version of the KaleyraVideoSDK and its compatible BandyerBroadcastExtension version:
 
-| BandyerSDK  | BroadcastExtensionFramework   |
-|-------------|-------------------------------|
-|  3.x.x      |  1.1.0                        |
-|  2.10.0     |  1.1.0                        |
-|  2.9.0      |  1.1.0                        |
-|  2.8.0      |  1.1.0                        |
-|  2.7.0      |  1.1.0                        |
-|  2.6.0      |  1.1.0                        |
-|  2.5.1      |  1.0.0                        |
-|  2.5.0      |  1.0.0                        |
-|  2.4.1      |  1.0.0                        |
-|  2.4.0      |  1.0.0                        |
-|  2.3.0      |  1.0.0                        |
-|  2.2.0      |  1.0.0                        |
-|  2.1.2      |  1.0.0                        |
-|  2.1.1      |  1.0.0                        |
-|  2.1.0      |  1.0.0                        |
-|  2.0.0      |  1.0.0-beta                   |
-|  1.x.x      |  Not supported                |
+| KaleyraVideoSDK  | BroadcastExtensionFramework   |
+|------------------|-------------------------------|
+|  4.x.x           |  1.1.0                        |
+|  3.x.x           |  1.1.0                        |
+|  2.10.0          |  1.1.0                        |
+|  2.9.0           |  1.1.0                        |
+|  2.8.0           |  1.1.0                        |
+|  2.7.0           |  1.1.0                        |
+|  2.6.0           |  1.1.0                        |
+|  2.5.1           |  1.0.0                        |
+|  2.5.0           |  1.0.0                        |
+|  2.4.1           |  1.0.0                        |
+|  2.4.0           |  1.0.0                        |
+|  2.3.0           |  1.0.0                        |
+|  2.2.0           |  1.0.0                        |
+|  2.1.2           |  1.0.0                        |
+|  2.1.1           |  1.0.0                        |
+|  2.1.0           |  1.0.0                        |
+|  2.0.0           |  1.0.0-beta                   |
+|  1.x.x           |  Not supported                |
 
 #### Installation
 
@@ -135,34 +111,32 @@ Let's pretend you have the following Podfile listing all the dependencies of you
 ```ruby
 target 'MyApp' do
   use_frameworks!
-  platform :ios, '10.0'
+  platform :ios, '15.0'
   
-  pod 'Bandyer', '~> 2.1'
-  # A bunch of other dependencies
-  
+  pod 'KaleyraVideoSDK', '~> 4.0'
+# A bunch of other dependencies
 end
 ```
 
-After you have created your app extension target (let's pretend your target is called "UploadExtension") you should update your Podfile as well:
+After you have created your app extension target (let's pretend your target is called "BroadcastExtension") you should update your Podfile as well:
 
 ```ruby
 target 'MyApp' do
   use_frameworks!
-  platform :ios, '10.0'
+  platform :ios, '15.0'
   
-  pod 'Bandyer', '~> 2.1'
-  # A bunch of other dependencies
-  
+  pod 'KaleyraVideoSDK', '~> 4.0'
+# A bunch of other dependencies
 end
 
-target 'UploadExtension' do
+target 'BroadcastExtension' do
   use_frameworks!
-  platform :ios, '12.0'
+  platform :ios, '15.0'
   
   pod 'BandyerBroadcastExtension', '~> 1.0'
 end
 ```
-Before running `pod install` in the terminal make sure you changed 'UploadExtension' with the name of your broadcast upload extension target in your `Podfile`.
+Before running `pod install` in the terminal make sure you changed 'BroadcastExtension' with the name of your broadcast upload extension target in your `Podfile`.
 Then from the terminal run the following command:
 
 ```sh
@@ -180,15 +154,11 @@ Security app groups allows multiple apps produced by a single development team t
 ##### App group entitlement
 
 Open Xcode and select your project file, then in the editor panel select your app target and click on the "Signing and capabilities" tab.
+Click on the "+ Capability" and select "App groups", if the "App Groups" entry is not displayed like in the image below, otherwise go to next step.
 
-![Target entitlement 1](img/broadcast-entitlement-1.png)
-
-Click on the "+ Capability" and select "App groups", if the "App Groups" entry is not displayed like in the image above, otherwise go to next step.
+![Target entitlement 1](img/4/broadcast/entitlement-1.png)
 
 If you don't have created an App group yet, click on the small "+" icon in the "App groups" entry and follow the Xcode wizard that will guide you through the process of creating an "App group". Once you've done it, the "App groups" entry should list all the app groups associated with your app, make sure at least one is selected. If everything went fine, Xcode should have created an entitlements file, or updated the existing one, adding an app group entry to the file.
-
-![Target entitlement 2](img/broadcast-entitlement-2.png)
-
 Then select the app extension target and do the same thing for this target, this time tough you should not create the app group because one has been already created. Again, if everything went fine, Xcode should have created another entitlement file, this time for the app extension, listing the app group entry.
 
 #### RPBroadcastSampleHandler subclass
@@ -226,46 +196,6 @@ class SampleHandler: RPBroadcastSampleHandler {
 }
 ```
 
-```objective-c
-#import "SampleHandler.h"
-
-#import <BandyerBroadcastExtension/BandyerBroadcastExtension.h>
-
-@implementation SampleHandler
-
-- (void)broadcastStartedWithSetupInfo:(NSDictionary<NSString *,NSObject *> *)setupInfo
-{
-#error "Replace APP_GROUP_IDENTIFIER_GOES_HERE placeholder with your app group identifier"
-    __weak __typeof__(self) _wself = self;
-    [BBEBroadcastExtension.instance startWithAppGroupIdentifier:@"APP_GROUP_IDENTIFIER_GOES_HERE" setupInfo:setupInfo errorHandler:^(NSError * _Nonnull error) {
-        __strong __typeof__(_wself) sself = _wself;
-        [sself finishBroadcastWithError:error];
-    }];
-}
-
-- (void)broadcastPaused
-{
-    [BBEBroadcastExtension.instance pause];
-}
-
-- (void)broadcastResumed
-{
-    [BBEBroadcastExtension.instance resume];
-}
-
-- (void)broadcastFinished
-{
-    [BBEBroadcastExtension.instance finish];
-}
-
-- (void)processSampleBuffer:(CMSampleBufferRef)sampleBuffer withType:(RPSampleBufferType)sampleBufferType
-{
-    [BBEBroadcastExtension.instance processSampleBuffer:sampleBuffer ofType:sampleBufferType];
-}
-
-@end
-```
-
 Replace the **APP_GROUP_IDENTIFIER_GOES_HERE** string with your app group identifier and you're done!
 
 ### Broadcast screensharing tool configuration
@@ -273,59 +203,32 @@ Replace the **APP_GROUP_IDENTIFIER_GOES_HERE** string with your app group identi
 The very last step you must do in order to enable the feature in your app is to enable the **broadcast screen sharing tool** while configuring the SDK. The following snippet of code shows you how to enable the **broadcast screensharing** tool:
 
 ```swift
-import Bandyer
+import KaleyraVideoSDK
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var window: UIWindow?
-
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config = try! ConfigBuilder(appID: "my app id", environment: .production, region: .europe)
-                                      .tools { tools in
-                                               tools.broadcastScreenSharing(appGroupIdentifier: "group.com.acme.Acme",
-                                                                            broadcastExtensionBundleIdentifier: "com.acme.Acme.BroadcastExtension")
-                                      }
-                                      .build()
-        BandyerSDK.instance.configure(config)
+        var config = Config(appID: "My app id", region: .europe, environment: .sandbox)
+
+        do {
+            try KaleyraVideo.instance.configure(config)
+            KaleyraVideo.instance.conference?.settings.tools.broadcastScreenSharing = .enabled(appGroupIdentifier: try! .init("group.com.acme.myapp"), extensionBundleIdentifier: "com.acme.myapp")
+        } catch {
+            print("Could not configure the SDK because of \(error)")
+        }
 
         return true
     }
 }
 ```
 
-```objective-c
-#import "AppDelegate.h"
-
-#import <Bandyer/Bandyer.h>
-
-@interface AppDelegate ()
-@end
-
-@implementation AppDelegate
-
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    BDKConfig *config = BDKConfigBuilder.create(@"My app id", BDKEnvironmentSandbox, BDKRegionIndia)
-                                        .tools(^(BDKToolsConfigurationBuilder *tools){
-                                              tools.broadcastScreensharing(@"group.com.acme.Acme", @"com.acme.Acme.BroadcastExtension")
-                                        })
-                                        .build()
-    [BandyerSDK.instance configure:config];
-
-    return YES;
-}
-
-@end
-```
-
 Make sure to replace the app group and the extension bundle identifiers with your own.
 
 ## Sample app
 
-We created two apps, one in [objective-c][objective-c-sample] and one in [swift][swift-sample] to show you how to integrate the BandyerBroadcastExtension in a real app
+Take a look at our [sample app][swift-sample], it will show you how to integrate the broadcast extension in a real app.
 
-[guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Screen-sharing-2.x
+[guide-3.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Screen-sharing-3.x
 [apple-developer-site]: https://developer.apple.com
-[objective-c-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples-Objc/tree/master/Broadcast-Example
 [swift-sample]: https://github.com/KaleyraVideo/Video-iOS-SDK-Samples/tree/master/BroadcastExample
