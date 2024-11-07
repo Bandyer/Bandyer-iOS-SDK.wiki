@@ -11,7 +11,7 @@ This guide will discuss how you can customize the appeareance of the Kaleyra Vid
 
 Kaleyra Video SDKs are designed to work with the bare minimum information about a user, this means that user contact information like her name, avatar image and so on, are not available in the SDK. We refer to a user in the Kaleyra Video platform through hers/his "userId", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, but it has one drawback, whenever the end user has to be presented with information about another user, the only information when can show her/him is an "userId".
 
-![custom-user-info-1](img/custom-user-info-1.png)
+![custom-user-info-1](img/4/customizations/user-details-1.png)
 
 As you can see from the image above, when the call user interface is presented to the user, the Kaleyra Video will show the user id of the user by default, because it doesn't have any other information to show about the user being called.
 In order for the SDK to show some other user information it must be given those information and it must be told how to present them.  
@@ -48,17 +48,17 @@ final class Provider: UserDetailsProvider {
 ```
 
 In the above snippet of code, we are pretending there's a class in our app named "AddressBook" which contains "Contact" information for any user. The class `Provider` conforms to the SDK protocol and creates an array of [UserDetails][user-details-doc-ref] getting the information from the "AddressBook" and then calls the completion block to signal the Kaleyra Video SDK it finished gathering the user information the SDK requested.
-In order for the Kaleyra Video SDK to use an instance of the "Provider" class we created, we must provide it to the `userDetailsProvider` [property][user-details-provider-property-doc-ref] on the Kaleyra Video singleton [instance][singleton-instance-doc-ref].
+In order for the Kaleyra Video SDK to use an instance of the "Provider" class we created, we must provide it to the `userDetailsProvider` property on the Kaleyra Video singleton [instance][singleton-instance-doc-ref].
 Eventually, the final result looks like this:
 
-![custom-user-info-2](img/custom-user-info-2.png)
+![custom-user-info-2](img/4/customizations/user-details-2.png)
 
 ### CallKit contact handles
 
 As you might have noticed, the [UserDetails][user-details-doc-ref] requires you to provide a [CXHandle][cxhandle-doc-ref] in its initialiser. An handle is needed by the SDK when `CallKit` support is enabled and the SDK needs to update the native system UI with user information.
 [CallKit][callkit-doc-ref] needs [CXHandle][cxhandle-doc-ref] objects to identify a contact inside the end-user's address book. When an incoming or outgoing call is going to be processed by [CallKit][callkit-doc-ref], the Kaleyra Video SDK must provide those [CXHandle][cxhandle-doc-ref] objects to it.
 
-![CallKit handle](img/callkit-handle-populated.png) 
+![CallKit handle](img/4/callkit/callkit-handle-2.png) 
 
 ## What's next
 

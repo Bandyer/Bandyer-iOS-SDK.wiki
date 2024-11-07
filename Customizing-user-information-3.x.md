@@ -11,7 +11,7 @@ This guide will discuss how you can customize the appeareance of the Kaleyra Vid
 
 Kaleyra Video SDKs are designed to work with the bare minimum information about a user, this means that user contact information like first name, last name, email and so on, are not available in the SDK. We refer to a user in the Kaleyra Video platform through hers/his "userId", which is an alphanumeric string unique within a company (you can think of it as a slug). This approach has the advantage that we don't store any user information on our back-end, nor we send user's information over the network, but it has one drawback, whenever the end user has to be presented with contact information about another user, the only information when can show her/him is an "user alias".
 
-![custom-user-info-1](img/custom-user-info-1.png)
+![custom-user-info-1](img/3/userdetails/custom-user-info-1.png)
 
 As you can see from the image above, when the call user interface is presented to the user, the Kaleyra Video will show the user id of the user by default, because it doesn't have any other information to show about the user being called.
 In order for the SDK to show some other user information it must be given those information and it must be told how to present them.  
@@ -116,7 +116,7 @@ In the above snippet of code, we are pretending there's a class in our app named
 In order for the Kaleyra Video SDK to use an instance of the "Provider" class we created, we must provide it to the `userDetailsProvider` [property][user-details-provider-property-doc-ref] on the Kaleyra Video singleton [instance][bandyersdk-singleton-instance-doc-ref].
 Eventually, the final result looks like this:
 
-![custom-user-info-2](img/custom-user-info-2.png)
+![custom-user-info-2](img/3/userdetails/custom-user-info-2.png)
 
 ## CallKit contact handles
 
@@ -208,7 +208,7 @@ class Provider: UserDetailsProvider {
 
 Eventually, the final result should look like this: 
 
-![CallKit handle](img/callkit-handle-populated.png) 
+![CallKit handle](img/3/callkit/callkit-handle-populated.png) 
 
 ## What's next
 
