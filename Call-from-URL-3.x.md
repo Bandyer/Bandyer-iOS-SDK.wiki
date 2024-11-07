@@ -1,7 +1,7 @@
 This guide will show you how to enable starting a Kaleyra Video call from an URL. At the end of this guide you should be able to tap a link on an external app like Safari, Mail, Messages, Notes, or others and get your app open starting a call from the link you just tapped.
 This guide is divided into two sections. The first section will help you enabling "universal links" in your app. The second section will help you manage the URL received from the operating system and start a call using the Kaleyra Video SDK 3.0 version. If you are using a 2.x SDK version you should take a look at this [guide][call-from-url-guide-2.x] instead.
 
-## Table of contents
+# Table of contents
 - [Universal links](#universal-links)
 	- [Overview](#overview)
 	- [Associated domains entitlement](#associated-domains-entitlement)
@@ -25,21 +25,20 @@ Universal links have been introduced in iOS 9.0. They allow to link content insi
 The first step you must do, in order to support universal links is to add an "Associated domain entitlement" to your app. 
 Open your project in Xcode, select your project file in the project navigator panel and click on the "Signing & Capabilities" tab. (In Xcode 10 and below the tab is named Capabilities). 
 
-![Universal links step 1](img/universal-links-1.png)
+![Universal links step 1](img/3/universal-links/universal-links-1.png)
 
 Click on the "+" sign near "Capability" in the upper left side of the editor and select "Associated Domains" capability
 
-![Universal links step 2](img/universal-links-2.png)
+![Universal links step 2](img/3/universal-links/universal-links-2.png)
 
 You should be seeing something like this:
 
-![Universal links step 3](img/universal-links-3.png)
+![Universal links step 3](img/3/universal-links/universal-links-3.png)
 
-Now you are ready to add all the domains your app can open links from. If your app supports different subdomains you should list them all in the "Domains" box. If your app supports a lot of dynamic subdomains you can use a wildcard. Beware, any domain you add to your entitlements file, must have a corresponding apple-app-site-association file. If you use a wildcard, your apple-app-site-association file must be reacheable on the wildcard root host (i.e. if you use *.acme.com, the apple-app-site-association file must be reacheable at https://acme.com). 
+Now you are ready to add all the domains your app can open links from. If your app supports different subdomains you should list them all in the "Domains" box. If your app supports a lot of dynamic subdomains you can use a wildcard. Beware, any domain you add to your entitlements file, must have a corresponding apple-app-site-association file. If you use a wildcard, your apple-app-site-association file must be reacheable on the wildcard root host (i.e. if you use \*.acme.com, the apple-app-site-association file must be reacheable at https://acme.com). 
 When you click on the "+" sign in near the "Domains" box a new entry is added. You must replace the placeholder value Xcode adds for you with something like "applinks:NAME OF YOUR DOMAIN". In the picture below we added a wildcard entry for any URL pointing to "acme.com"
 
-![Universal links step 4](img/universal-links-4.png)
-
+![Universal links step 4](img/3/universal-links/universal-links-4.png)
 
 ### Apple app site association file
 
@@ -69,6 +68,10 @@ Now that you have set up your "two-way" association between your app and your we
 This methow will be invoked by the operating system when a user taps on an a link with an URL your app claimed it can handle. 
 The code listing below shows you how to retrieve the URL from the [NSUserActivity][nsuseractivity-doc-ref] object provided in that method
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -84,6 +87,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 @implementation AppDelegate
@@ -104,6 +113,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 @end
 ```
+
+</details>
 
 ## Start the call
 
@@ -138,6 +149,10 @@ In order for Kaleyra Video SDK to open the URL you must make sure the URL you ar
 
 As you might recall from our [Making an outgoing call][make-outgoing-call-guide] guide, in order to start a call with the Kaleyra Video SDK you must create an intent before presenting the call user interface. Once created, the [JoinURLIntent][joinurl-intent-doc-ref] can be passed to the call window for showing the call user interface. Don't forget to connect the SDK and wait until the [call client][callclient-doc-ref] it's running before handing the intent to the window.
 The following code listing will show how to present a [call window][callwindow-doc-ref] when your app receives an open URL request from the system. We are doing it in the AppDelegate only for keeping this sample code simple and short, in a real app it is very unlikely that you are going to present the call window from the AppDelegate. 
+
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 @UIApplicationMain
@@ -183,6 +198,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
+
 ```objective-c
 @implementation AppDelegate
 
@@ -223,7 +244,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
        
     [self.callWindow presentCallViewControllerFor:intent completion:^(NSError * error) {
         if (error)
-        	NSLog(@"An error occurred while presenting the call interface %@", error);
+            NSLog(@"An error occurred while presenting the call interface %@", error);
     }];
     
     return YES;
@@ -232,7 +253,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 @end
 ```
 
-Beware, the code listing above omits any configuration code for the Kaleyra Video SDK. You are required to do it, otherwise the call won't start. So, remember to configure the Kaleyra Video SDK first, and then when you are ready to connect the SDK and wait until the call client is running, only then you can create an intent and hand it to the [call window][callwindow-doc-ref].
+</details>
+
+> [!IMPORTANT]
+> Beware, the code listing above omits any configuration code for the Kaleyra Video SDK. You are required to do it, otherwise the call won't start. So, remember to configure the Kaleyra Video SDK first, and then when you are ready to connect the SDK and wait until the call client is running, only then you can create an intent and hand it to the [call window][callwindow-doc-ref].
 
 ## What's next
 
@@ -244,8 +268,8 @@ Beware, the code listing above omits any configuration code for the Kaleyra Vide
 [uiscenedelegate-doc-ref]: https://developer.apple.com/documentation/uikit/uiscenedelegate
 [nsuseractivity-doc-ref]: https://developer.apple.com/documentation/foundation/nsuseractivity
 [make-outgoing-call-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
-[joinurl-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKJoinURLIntent.html
-[callclient-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/BCXCallClient.html
-[callwindow-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/CallWindow.html
-[customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
+[joinurl-intent-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BDKJoinURLIntent.html
+[callclient-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/BCXCallClient.html
+[callwindow-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/CallWindow.html
+[customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-3.x
 [call-from-url-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-from-URL-2.x
