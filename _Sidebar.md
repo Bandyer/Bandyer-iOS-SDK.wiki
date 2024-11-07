@@ -16,7 +16,9 @@
 
 [Access Link][access-link]
 
-[Diagnostics][diagnostics]
+# Diagnostics
+
+[Logging][logging]
 
 # Making and receiving calls
 [Conference][call_client]
@@ -78,7 +80,7 @@
 [permissions]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Device-Permissions
 [basics]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Getting-Started
 [access-link]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Access-Link
-[diagnostics]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Logging
+[logging]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Logging
 [call_client]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle
 [outgoing_call]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
 [incoming_call]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
@@ -102,6 +104,5 @@ https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters
 [migration_1_4_0_to_1_5_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
 [migration_1_2_2_to_1_3_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
 [migration_1_1_x_to_1_2_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
-[dsyms]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/dSYMs
 [doc-latest]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/index.html
 [doc-stable]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/stable/index.html 
