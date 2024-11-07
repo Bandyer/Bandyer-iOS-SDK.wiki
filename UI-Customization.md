@@ -3,7 +3,7 @@ This guide will show you how to customize the UI using the SDK 4.0 version. If y
 # Table of contents:
 
 - [Overview](#overview)
-- [Server side integration][#server-side-integration]
+- [Server side integration](#server-side-integration)
 - [Client side integration](#client-side-integration)
 - [What's next](#whats-next)
 
