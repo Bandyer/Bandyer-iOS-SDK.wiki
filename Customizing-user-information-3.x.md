@@ -21,6 +21,10 @@ In order for the SDK to show some other user information it must be given those 
 The Kaleyra Video provides a protocol named [UserDetailsProvider][user-details-provider-doc-ref] which serve the purpose of "retrieving" the user information to be displayed when the call or the chat user interface is displayed to the end-user. In order for the Kaleyra Video to use it, you must conform one of your class to the [UserDetailsProvider][user-details-provider-doc-ref] protocol and provide an instance of that class to the Kaleyra Video SDK before initializing it or to the call (or chat) view controller configuration object before presenting it. 
 The following snippet of code shows how the [UserDetailsProvider][user-details-provider-doc-ref] protocol can be implemented:
 
+<details>
+
+<summary>Swift example</summary>
+
 ```swift
 import Foundation
 import CallKit
@@ -45,11 +49,17 @@ class Provider: UserDetailsProvider {
     }
     
     func provideHandle(_ userIds: [String], completion: @escaping (CXHandle) -> Void) {
-		[...]
+        [...]
     }
 
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 #import "Provider.h"
@@ -93,12 +103,14 @@ class Provider: UserDetailsProvider {
 
 - (void)provideHandle:(NSArray<NSString *> *)userIds completion:(void (^)(CXHandle * _Nonnull))completion
 {
-	[...]
+    [...]
 }
 
 @end
 
 ```
+
+</details>
 
 In the above snippet of code, we are pretending there's a class in our app named "AddressBook" which contains "Contact" information for any user. The class `Provider` conforms to the SDK protocol and creates an array of [UserDetails][user-details-doc-ref] getting the information from the "AddressBook" and then calls the completion block to signal the Kaleyra Video SDK it finished gathering the user information the SDK requested.
 In order for the Kaleyra Video SDK to use an instance of the "Provider" class we created, we must provide it to the `userDetailsProvider` [property][user-details-provider-property-doc-ref] on the Kaleyra Video singleton [instance][bandyersdk-singleton-instance-doc-ref].
@@ -111,6 +123,9 @@ Eventually, the final result looks like this:
 As you might have noticed, the [UserDetailsProvider][user-details-provider-doc-ref] requires you to implement two methods. The `provideHandle(_:, completion:)` method is needed by the SDK when `CallKit` support is enabled and the SDK needs to update the native system UI with user information.
 [CallKit][callkit-doc-ref] needs [CXHandle][cxhandle-doc-ref] objects to identify a contact inside the end-user address book. When an incoming or outgoing call is going to be processed by [CallKit][callkit-doc-ref], the Bandyer SDK must provide those [CXHandle][cxhandle-doc-ref] objects to it. In order to create [CXHandle][cxhandle-doc-ref] objects with meaningful user information, the SDK must be provided an [UserDetailsProvider][user-details-provider-doc-ref] object that is able to create [CXHandle][cxhandle-doc-ref] objects from "user aliases". The following snippets of code will show you how your class conforming to the [UserDetailsProvider][user-details-provider-doc-ref] might create those [CXHandle][cxhandle-doc-ref] objects.
 
+<details>
+
+<summary>Swift example</summary>
 
 ```swift
 import Foundation
@@ -125,7 +140,7 @@ class Provider: UserDetailsProvider {
     }
 
     func provideDetails(_ userIds: [String], completion: @escaping ([UserDetails]) -> Void) {
-		[...]
+        [...]
     }
     
     func provideHandle(_ userIds: [String], completion: @escaping (CXHandle) -> Void) {
@@ -137,6 +152,12 @@ class Provider: UserDetailsProvider {
 
 }
 ```
+
+</details>
+
+<details>
+
+<summary>Objective-c example</summary>
 
 ```objective-c
 #import "Provider.h"
@@ -162,11 +183,11 @@ class Provider: UserDetailsProvider {
 
 - (void)provideDetails:(NSArray<NSString *> *)userIds completion:(void (^)(NSArray<BDKUserDetails *> * _Nonnull))completion
 {
-	[...]
+    [...]
 }
 
 - (void)provideHandle:(NSArray<NSString *> *) userIds completion:(void (^)(CXHandle * _Nonnull))completion
-{	
+{   
     NSArray<Contact*> *contacts = [self.addressBook findContactsByUserIds: userIds];
     NSMutableArray<NSString*> *names = [NSMutableArray array];
     for (Contact *contact in contacts) {
@@ -183,6 +204,8 @@ class Provider: UserDetailsProvider {
 
 ```
 
+</details>
+
 Eventually, the final result should look like this: 
 
 ![CallKit handle](img/callkit-handle-populated.png) 
@@ -192,12 +215,12 @@ Eventually, the final result should look like this:
 - [CallKit][callkit-guide-ref]
 - [VoIP notifications][voip-notifications-guide-ref]
 
-[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Protocols/UserDetailsProvider.html
-[user-details-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/UserDetails.html
-[bandyersdk-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BandyerSDK.html
+[user-details-provider-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Protocols/UserDetailsProvider.html
+[user-details-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/UserDetails.html
+[bandyersdk-singleton-instance-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/3.12.1/Classes/BandyerSDK.html
 [callkit-doc-ref]: https://developer.apple.com/documentation/callkit
 [cxhandle-doc-ref]: https://developer.apple.com/documentation/callkit/cxhandle
-[callkit-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit
-[contact-handles-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit#contact-handles
-[voip-notifications-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications
+[callkit-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit-3.x
+[contact-handles-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/CallKit-3.x#contact-handles
+[voip-notifications-guide-ref]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/VOIP-notifications-3.x
 [customizing-user-information-guide-2.x]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information-2.x
