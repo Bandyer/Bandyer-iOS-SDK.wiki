@@ -24,7 +24,8 @@ After the user has voted a thank you card is displayed:
 
 ## Configuration
 
-In order to enable this feature you must tell the SDK to show the rating UI at the end of a call through the [CallViewController.Configuration][configuration-doc-ref] object. When you create the configuration value for the [CallViewController][controller-doc-ref] you can tell it you want to present the rating UI at the end of the call
+In order to enable this feature you must tell the SDK to show the rating UI at the end of a call through the [CallViewController.Configuration][configuration-doc-ref] object. When you create the configuration value for the [CallViewController][controller-doc-ref] you can tell it you want to present the rating UI at the end of the call.
+
 Let's take a look at an example:
 
 ```swift
