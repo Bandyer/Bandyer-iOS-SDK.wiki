@@ -62,7 +62,7 @@ Beware, the json file must be named "apple-app-site-association" without the fil
 
 ## Start the call
 
-Now that you have set up your "two-way" association between your app and your website by means of your app entitlements and the apple-app-site-association file, you should be ready to open URLs pointing to resources of your website in your app. In your [SceneDelegate](uiscenedelegate-doc-ref) you must implement the 'scene(\_, continue:)' method.
+Now that you have set up your "two-way" association between your app and your website by means of your app entitlements and the apple-app-site-association file, you should be ready to open URLs pointing to resources of your website in your app. In your [SceneDelegate](uiscenedelegate-doc-ref) you must implement the 'scene(\_:, continue:)' method.
 This methow will be invoked by the operating system when a user taps on an a link with an URL your app claimed it can handle. 
 
 ```swift
