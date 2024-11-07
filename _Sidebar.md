@@ -38,8 +38,6 @@
 
 [Customizing user information][user_details]
 
-[Custom formatters][custom_formatters]
-
 [CallKit][callkit]
 
 [Call from URL][join_url]
@@ -70,6 +68,9 @@
 
 [1.7.3][1.7.3-doc]
 
+# Deprecated
+
+[Custom formatters][custom_formatters]
 
 [home]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki
 [features]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Features
