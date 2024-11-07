@@ -18,7 +18,7 @@ This guide shows you how to enable VoIP push notifications while using the Kaley
 			- [VoIP notification hand over](#voip-notification-hand-over)
 			- [Show the call UI](#show-the-call-ui)
 			- [Requirements](#requirements)
-	- [Notification payload key path](#notification-payload-key-path)
+	- [Notification payload](#notification-payload)
 - [Sample apps](#sample-apps)
 - [Where to go from here](#where-to-go-from-here)
 
@@ -209,7 +209,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
-### Notification payload key path
+### Notification payload
 
 The voip push notification payload received by your app is just a simple dictionary containing the information your server sent to APNS. 
 It looks like this:
@@ -254,9 +254,7 @@ It looks like this:
 }
 ```
 
-When a VoIP notification is received, the Kaleyra Video SDK will search for the actual payload it needs to create an incoming call. It'll do that automatically, but you can help it out giving it the path it must look for the actual incoming call payload, through the APIs provided on the VoIP configuration builders.  
-You are not required to provide this value, but if you do it, the Kaleyra Video SDK will use the keypath provided when searching for the actual notification payload. 
-
+When a VoIP notification is received, the Kaleyra Video SDK will search for the actual payload it needs to create an incoming call.
 The Kaleyra Video SDK cares about information in the following format:
 
 ```json
