@@ -16,6 +16,8 @@
 
 [Access Link][access-link]
 
+[Diagnostics][diagnostics]
+
 # Making and receiving calls
 [Conference][call_client]
 
@@ -76,6 +78,7 @@
 [permissions]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Device-Permissions
 [basics]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Getting-Started
 [access-link]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Access-Link
+[diagnostics]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Logging
 [call_client]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-client-life-cycle
 [outgoing_call]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Making-an-outgoing-call
 [incoming_call]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Receiving-an-incoming-call
