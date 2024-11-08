@@ -12,7 +12,7 @@ This guide will show you the basic steps you need to make in order to integrate 
 - [Access token provider](#access-token-provider)
 
 ## SDK configuration
-The first thing we need to do in order to use the Kaleyra Video iOS SDK is configuring and initializing it. In the code samples below, we are going to initialize the Kaleyra Video iOS SDK in our sample AppDelegate. We do it there for convenience, but you are not required to do so, you can initialize the Kaleyra Video iOS SDK in anywhere you want in your code, just make sure to do it only once.
+The first thing we need to do in order to use the Kaleyra Video iOS SDK is configuring and initializing it. In the code samples below, we are going to initialize the Kaleyra Video iOS SDK in our sample AppDelegate. We do it there for convenience, but you are not required to do so, you can initialize the Kaleyra Video iOS SDK anywhere you want in your code, just make sure to do it only once.
 You must create a [configuration value][config-doc-ref] the SDK will read to configure itself during initialization.
 You are required to provide three parameters to the value:
 
