@@ -57,12 +57,6 @@
 
 [Migrating from 2.x to 3.0.0][mig_2_to_3]
 
-[Migrating from 2.x to 2.5.0][migration_2_x_to_2_5_0]
-
-[Migrating from 1.7.x to 2.0.0][migration_1_7_x_to_2_0_0]
-
-[Migrating from 1.4.0 to 1.5.0][migration_1_4_0_to_1_5_0]
-
 # Documentation
 [Latest][doc-latest]
 
@@ -99,10 +93,5 @@ https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters
 [call-feedback-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-rating
 [mig_3_to_4]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Migration-guide-from-3.x-to-4.0
 [mig_2_to_3]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-2.x-to-3.0.0
-[migration_2_x_to_2_5_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-2.x-to-2.5.0
-[migration_1_7_x_to_2_0_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.7.x-to-2.0.0
-[migration_1_4_0_to_1_5_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.4.0-to-1.5.0
-[migration_1_2_2_to_1_3_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.2.2-to-1.3.0
-[migration_1_1_x_to_1_2_0]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-1.1.1-to-1.2.0
 [doc-latest]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/index.html
 [doc-stable]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/stable/index.html 
