@@ -73,15 +73,15 @@ Congratulations, you have now created an app extension that will be shipped with
 
 ### Broadcast Extension Framework
 
-The KaleyraVideo's **BandyerBroadcastExtension.framework** is a standalone binary framework that enables a bidirectional communication between your Upload extension and the **KaleyraVideoSDK.framework** embedded in your app and viceversa. This framework must be used by your app extension, it will take care of the lifecycle of the extension responding to the extension events and it will communicate with the Kaleyra Video SDK embedded in your app coordinating the screen recording broadcasting during a video call.
+The KaleyraVideo's **KaleyraVideoBroadcastExtension.framework** is a standalone binary framework that enables a bidirectional communication between your Upload extension and the **KaleyraVideoSDK.framework** embedded in your app and viceversa. This framework must be used by your app extension, it will take care of the lifecycle of the extension responding to the extension events and it will communicate with the Kaleyra Video SDK embedded in your app coordinating the screen recording broadcasting during a video call.
 
 #### Requirements
 
-The **BandyerBroadcastExtension.framework** requires **iOS 12.0** and **Swift 5.1**. The Kaleyra Video SDK and the BandyerBroadcastExtension must have compatible versions in order to communicate properly, the following table lists every version of the KaleyraVideoSDK and its compatible BandyerBroadcastExtension version:
+The **KaleyraVideoBroadcastExtension.framework** requires **iOS 15.0** and **Swift 5.1**. The Kaleyra Video SDK and the KaleyraVideoBroadcastExtension must have compatible versions in order to communicate properly, the following table lists every version of the KaleyraVideoSDK and its compatible KaleyraVideoBroadcastExtension version:
 
 | KaleyraVideoSDK  | BroadcastExtensionFramework   |
 |------------------|-------------------------------|
-|  4.x.x           |  1.1.0                        |
+|  4.x.x           |  1.1.0 and above              |
 |  3.x.x           |  1.1.0                        |
 |  2.10.0          |  1.1.0                        |
 |  2.9.0           |  1.1.0                        |
@@ -102,7 +102,11 @@ The **BandyerBroadcastExtension.framework** requires **iOS 12.0** and **Swift 5.
 
 #### Installation
 
-The **BandyerBroadcastExtension.framework** must be linked to your app extension and embedded in your app bundle. Several installation methods are supported. Cocoapods is the most straightforward way to add the framework to your project.
+The **KaleyraVideoBroadcastExtension.framework** must be linked to your app extension and embedded in your app bundle. Several installation methods are supported.
+
+##### SPM
+
+The most straightforward way to add the extension to your app is through SPM. Just add a new package using this url: https://github.com/KaleyraVideo/VideoiOSBroadcastExtension. Please make sure the framework is embedded into your app target, not into your extension target. Please also make sure your extension target is linking the framework.
 
 ##### Cocoapods
 
@@ -133,7 +137,7 @@ target 'BroadcastExtension' do
   use_frameworks!
   platform :ios, '15.0'
   
-  pod 'BandyerBroadcastExtension', '~> 1.0'
+  pod 'KaleyraVideoBroadcastExtension', '~> 2.0'
 end
 ```
 Before running `pod install` in the terminal make sure you changed 'BroadcastExtension' with the name of your broadcast upload extension target in your `Podfile`.
@@ -145,7 +149,7 @@ pod install
 
 #### App group
 
-The Kaleyra Video SDK and the BandyerBroadcastExtension must have access to a shared app group in order to be able to communicate. If your app does not have one, you must create it from your account on the Apple developer site or from Xcode. 
+The Kaleyra Video SDK and the KaleyraVideoBroadcastExtension must have access to a shared app group in order to be able to communicate. If your app does not have one, you must create it from your account on the Apple developer site or from Xcode. 
 
 ##### What's an app group?
 
@@ -167,14 +171,20 @@ The last step you are required to do in order to have a fully fledged broadcast 
 
 ```swift
 import ReplayKit
-import BandyerBroadcastExtension
+import KaleyraVideoBroadcastExtension
 
 class SampleHandler: RPBroadcastSampleHandler {
 
     override func broadcastStarted(withSetupInfo setupInfo: [String : NSObject]?) {
+        BroadcastExtension.logLevel = .all
+
         #error("Please replace APP_GROUP_IDENTIFIER_GOES_HERE placeholder with your app group identifier")
-        BroadcastExtension.instance.start(appGroupIdentifier: "APP_GROUP_IDENTIFIER_GOES_HERE", setupInfo: setupInfo) { [weak self] error in
-            self?.finishBroadcastWithError(error)
+        do {
+            BroadcastExtension.instance.start(appGroupIdentifier: try .init("APP_GROUP_IDENTIFIER_GOES_HERE"), setupInfo: setupInfo) { [weak self] error in
+                self?.perform(#selector(finishBroadcastWithError(_:)), with: error)
+            }    
+        } catch {
+            finishBroadcastWithError(error)
         }
     }
     
