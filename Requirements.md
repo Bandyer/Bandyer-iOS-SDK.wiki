@@ -18,6 +18,7 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 4.0.1                  | 05/12/2024     | -                | -                   |
 | 4.0.0                  | 08/11/2024     | -                | -                   |
 | 4.0.0-beta.1           | 04/11/2024     | -                | -                   |
 | 4.0.0-alpha.1          | 29/08/2024     | -                | -                   |
@@ -135,6 +136,7 @@ Below you will find a table specifying which version of the KaleyraVideoSDK modu
 
 | Module version         | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 4.0.1                  | 5.1           | 5.10                   | 15.3          |
 | 4.0.0                  | 5.1           | 5.10                   | 15.3          |
 | 4.0.0-beta.1           | 5.1           | 5.10                   | 15.3          |
 | 4.0.0-alpha.1          | 5.1           | 5.10                   | 15.3          |
