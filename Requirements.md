@@ -85,6 +85,7 @@
 
 | Version                | Release date   | Deprecation date | End of support date |  
 |------------------------|----------------|------------------|---------------------|
+| 2.0.0                  | 05/12/2024     | -                | -                   |
 | 1.2.0                  | 27/06/2022     | -                | -                   |
 | 1.1.0                  | 17/12/2021     | -                | -                   |
 | 1.0.1                  | 12/10/2021     | -                | -                   |
@@ -105,6 +106,11 @@ The Kaleyra Video iOS SDK supports iOS platform only. It requires **iOS 15.0** o
 ### BroadcastExtension
 
 The KaleyraVideoBroadcastExtension framework supports iOS platform only. It requires **iOS 12.0** or above.
+
+| Version                | Platform | Minimum deployment target (compile time) | Runtime target |  
+|------------------------|----------|------------------------------------------|----------------|
+| 2.x.x                  | iOS      | 15.0                                     | 15.0           |
+| 1.x.x                  | iOS      | 12.0                                     | 12.0           |
 
 ## Swift
 
@@ -197,6 +203,7 @@ Below you will find a table specifying which version of the KaleyraVideoSDK modu
 
 | Module version         | Swift version | Swift compiler version | Xcode version | 
 |------------------------|---------------|------------------------|---------------|
+| 2.0.0                  | 5.1           | 5.10                   | 15.3          |
 | 1.1.0                  | 5.1           | 5.3                    | 12.0          |
 | 1.0.1                  | 5.1           | 5.3                    | 12.0          |
 | 1.0.0                  | 5.1           | 5.4.2                  | 12.5.1        |
