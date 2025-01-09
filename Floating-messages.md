@@ -16,6 +16,10 @@ controller.present(message: message)
 > [!CAUTION]
 > Capturing the controller or **self** in the action closure may result in memory leaks. If you need to capture **self** or the controller instance make sure to capture a weak reference.
 
+Here's the result:
+
+![Floating message example](img/4/floating-messages/Floating-message.png)
+
 # Dismissing a message
 
 Once presented you can change the body of the message as well as its button. If you want to dismiss the presented floating message you can do so by calling the dismiss method on the controller object
