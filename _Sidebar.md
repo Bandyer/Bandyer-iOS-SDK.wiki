@@ -52,6 +52,8 @@
 
 [Call feedback][call-feedback-guide]
 
+[Floating messages][floating-messages-guide]
+
 # Migration guides
 [Migrating from 3.x to 4.0.0][mig_3_to_4]
 
@@ -91,6 +93,7 @@ https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters
 [call-tools-selection-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Tools-selection-guide
 [screen-sharing-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Screen-sharing
 [call-feedback-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-rating
+[floating-messages-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Floating-messages
 [mig_3_to_4]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Migration-guide-from-3.x-to-4.0
 [mig_2_to_3]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-2.x-to-3.0.0
 [doc-latest]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/index.html
