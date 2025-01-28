@@ -42,7 +42,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 - [Customizing user information][customizing-user-info-guide] 
 
-[theme-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/Classes/BDKTheme.html
+[theme-doc-ref]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.1.0/documentation/kaleyravideosdk/theme
 [logo-endpoint]: https://developers.kaleyra.io/reference/video-v2-companythemelogo-put
 [theme-endpoint]: https://developers.kaleyra.io/reference/video-v2-companytheme-put
 [customizing-user-info-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Customizing-user-information
