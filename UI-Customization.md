@@ -1,4 +1,4 @@
-This guide will show you how to customize the UI using the SDK 4.0 version. If you are targeting a previous version you should take a look at this [guide](ui-customization-guide-3.x) instead.
+This guide will show you how to customize the UI using the SDK 4.0 version. If you are targeting a previous version you should take a look at this [guide][ui-customization-guide-3.x] instead.
 
 # Table of contents:
 
