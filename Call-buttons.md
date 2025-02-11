@@ -49,7 +49,7 @@ Here's an image representation showing you how adding the file share button to t
 <table>
 <tr>
 <th> Default </th>
-<th> Customised </th>
+<th> Customized </th>
 </tr>
 <tr>
 <td>
@@ -59,7 +59,7 @@ Here's an image representation showing you how adding the file share button to t
 </td>
 <td>
 
-![Customised buttons adding file share button](img/4/call-buttons/voice-file-share.png)
+![Customized buttons adding file share button](img/4/call-buttons/voice-file-share.png)
 
 </td>
 </tr>
@@ -92,6 +92,34 @@ class MyViewController: UIViewController {
 ```
 
 # Custom buttons
+
+The Kaleyra Video SDK allows you to add custom buttons to the call controls interface. Here's an example:
+
+```swift
+import UIKit
+import KaleyraVideoSDK
+
+class MyViewController: UIViewController {
+
+    lazy var callWindow: CallWindow = .init(windowScene: view.window!.windowScene!)
+  
+    private func present(call: Call) {
+        let controller = CallViewController(call: call, configuration: .init())
+        controller.delegate = self
+        controller.buttonsProvider = { defaults in
+            var buttons = defaults
+            buttons.append(.custom(config: .init(text: "map", icon: UIImage(systemName: "map")!, action: {
+                debugPrint("Touched!")
+            })))
+            return buttons
+        }
+        callWindow.makeKeyAndVisible()
+        callWindow.set(rootViewController: controller, animated: true)
+    }
+}
+```
+
+When you add a custom button you are required to provide a string representing the button's title and the button's icon. If you keep a reference to the [Config][call-button-config-doc] object provided to the [CallButton][call-button-doc] custom value, and you change one of its properties, those changes will be reflected immediately on screen.
 
 # Buttons layout
 
@@ -128,3 +156,4 @@ As you can see from the image above the "main" section of the call controls is f
 [callviewcontroller-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.2.0/documentation/kaleyravideosdk/callviewcontroller
 [buttons-provider-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.2.0/documentation/kaleyravideosdk/callviewcontroller/buttonsprovider
 [call-button-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.2.0/documentation/kaleyravideosdk/callbutton
+[call-button-config-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.2.0/documentation/kaleyravideosdk/callbutton/config
