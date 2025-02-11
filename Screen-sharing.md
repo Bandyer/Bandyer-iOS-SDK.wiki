@@ -13,22 +13,23 @@ When this tool is enabled, it will be available to the user in the "share" menu 
 The following snippet of code is going to show you how to enable the tool:
 
 ```swift
+import UIKit
 import KaleyraVideoSDK
 
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class MyViewController: UIViewController {
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        var config = Config(appID: "My app id", region: .europe, environment: .sandbox)
-
-        do {
-            try KaleyraVideo.instance.configure(config)
-            KaleyraVideo.instance.conference?.settings.tools.inAppScreenSharing = .enabled
-        } catch {
-            print("Could not configure the SDK because of \(error)")
+    lazy var callWindow: CallWindow = .init(windowScene: view.window!.windowScene!)
+  
+    private func present(call: Call) {
+        let controller = CallViewController(call: call, configuration: .init())
+        controller.delegate = self
+        controller.buttonsProvider = { defaults in
+            var buttons = defaults
+            buttons.append(.screenShare(onTap: .recordAppOnly))
+            return buttons
         }
-
-        return true
+        callWindow.makeKeyAndVisible()
+        callWindow.set(rootViewController: controller, animated: true)
     }
 }
 ```
@@ -222,13 +223,37 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         var config = Config(appID: "My app id", region: .europe, environment: .sandbox)
 
         do {
+            config.broadcast = .init(appGroupIdentifier: try .init("group.com.acme.myapp"), extensionBundleIdentifier: "com.acme.myapp")
             try KaleyraVideo.instance.configure(config)
-            KaleyraVideo.instance.conference?.settings.tools.broadcastScreenSharing = .enabled(appGroupIdentifier: try! .init("group.com.acme.myapp"), extensionBundleIdentifier: "com.acme.myapp")
         } catch {
             print("Could not configure the SDK because of \(error)")
         }
 
         return true
+    }
+}
+```
+
+And then when you want the tool to be available during a call
+
+```swift
+import UIKit
+import KaleyraVideoSDK
+
+class MyViewController: UIViewController {
+
+    lazy var callWindow: CallWindow = .init(windowScene: view.window!.windowScene!)
+  
+    private func present(call: Call) {
+        let controller = CallViewController(call: call, configuration: .init())
+        controller.delegate = self
+        controller.buttonsProvider = { defaults in
+            var buttons = defaults
+            buttons.append(.screenShare(onTap: .recordEntireScreen))
+            return buttons
+        }
+        callWindow.makeKeyAndVisible()
+        callWindow.set(rootViewController: controller, animated: true)
     }
 }
 ```
