@@ -153,6 +153,25 @@ Then the SDK will try to fit as many buttons as it can in the main section of th
 
 As you can see from the image above the "main" section of the call controls is filled with the first 4 buttons found in the array returned by the buttonsProvider. The remaining buttons appear in the "concealed" section displayed left to right from top to bottom.
 
+## Sorting Buttons
+
+Starting from version 4.5.0, the Kaleyra Video iOS SDK provides the ability to sort call buttons using a SortComparator provided by the SDK.
+
+### Overview
+
+By using the CallButtonSortComparator supplied by the SDK, you can easily sort the call buttons according to what we have identified as the most effective and intuitive layout during a call. This helps improve the user experience by ensuring that the most relevant actions are more accessible.
+
+The comparator can be applied to any sequence of call buttons (e.g., an array) to achieve the recommended order.
+
+An instance of this comparator can be created using the static property named 'default'.
+
+### Example Usage
+
+```swift
+var buttons: [CallButton] = [.hangUp, .camera, .microphone, .settings]
+buttons.sort(using: .default)
+```
+
 [callviewcontroller-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.2.0/documentation/kaleyravideosdk/callviewcontroller
 [buttons-provider-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.2.0/documentation/kaleyravideosdk/callviewcontroller/buttonsprovider
 [call-button-doc]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/4.2.0/documentation/kaleyravideosdk/callbutton
