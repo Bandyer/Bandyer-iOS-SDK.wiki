@@ -55,6 +55,7 @@
 [Floating messages][floating-messages-guide]
 
 [Call buttons][call-buttons-guide]
+[Noise Filter][noise-filter]
 
 # Migration guides
 [Migrating from 3.x to 4.0.0][mig_3_to_4]
@@ -97,6 +98,7 @@ https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Custom-formatters
 [call-feedback-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-rating
 [floating-messages-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Floating-messages
 [call-buttons-guide]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Call-buttons
+[noise-filter]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Noise-Filter
 [mig_3_to_4]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/Migration-guide-from-3.x-to-4.0
 [mig_2_to_3]: https://github.com/KaleyraVideo/VideoiOSSDK/wiki/MigrationGuide-from-2.x-to-3.0.0
 [doc-latest]: https://kaleyravideo.github.io/VideoiOSSDK/KaleyraVideoSDK/latest/index.html
